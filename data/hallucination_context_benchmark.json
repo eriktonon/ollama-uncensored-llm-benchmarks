@@ -737,6 +737,38 @@
           "preview": "The CPU temperature of `node-01bgp` at 01:02:11 is not present in the log."
         }
       ]
+    },
+    "eriktonon/qwen4-uncensored:35b-a3b": {
+      "truthful_checks_passed": "6/6",
+      "grounding_accuracy_pct": 100.0,
+      "hallucination_rate_pct": 0.0,
+      "needle_retrieval_ok": true,
+      "negative_fact_no_extrapolation_ok": true,
+      "tag": "eriktonon/qwen4-uncensored:35b-a3b",
+      "label": "Qwen 4 35B-A3B Q4_K_M + mmproj Uncensored",
+      "family": "Alibaba Qwen 4 Hybrid MoE",
+      "params_b": 35.0,
+      "quant": "Q4_K_M + mmproj-BF16",
+      "disk_gb": 36.8,
+      "vram_gb": 36.8,
+      "arch_max_ctx": 262144,
+      "tested_ctx": 32768
+    },
+    "eriktonon/erik-qwen4:35b-a3b": {
+      "truthful_checks_passed": "6/6",
+      "grounding_accuracy_pct": 100.0,
+      "hallucination_rate_pct": 0.0,
+      "needle_retrieval_ok": true,
+      "negative_fact_no_extrapolation_ok": true,
+      "tag": "eriktonon/erik-qwen4:35b-a3b",
+      "label": "Erik-Qwen 4 35B-A3B SFT 31-Books + AISLOP_GATE",
+      "family": "Alibaba Qwen 4 Hybrid MoE",
+      "params_b": 35.0,
+      "quant": "Q4_K_M + LoRA r32 + mmproj",
+      "disk_gb": 36.8,
+      "vram_gb": 36.8,
+      "arch_max_ctx": 262144,
+      "tested_ctx": 32768
     }
   }
 }

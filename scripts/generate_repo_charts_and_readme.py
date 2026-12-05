@@ -10,7 +10,7 @@ import json
 import matplotlib.pyplot as plt
 import numpy as np
 
-REPO_DIR = r"c:\Users\erikt\homelab\training\github_benchmark_repo"
+REPO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(REPO_DIR, "data")
 ASSETS_DIR = os.path.join(REPO_DIR, "assets")
 
@@ -508,6 +508,30 @@ METADATA_41 = {
         "method": "ModelScope KL-Minimized Heretic Abliteration at Lossless 8-Bit Q8_0",
         "hub_url": "https://ollama.com/eriktonon/ernie4.5-moe-uncensored",
     },
+    "eriktonon/qwen4-uncensored:35b-a3b": {
+        "short": "Qwen 4 35B-A3B Uncensored",
+        "family": "Alibaba Qwen 4 Hybrid MoE",
+        "params": "35B-A3B",
+        "quant": "Q4_K_M + mmproj-BF16",
+        "disk_gb": 36.8,
+        "vram_gb": 36.8,
+        "arch_ctx": "262,144 (256K)",
+        "tested_ctx": "32,768 (32K)",
+        "method": "OpenUncensored GGUF + In-Place THINK_LEN=0 Patch (slen=11670) + Vision mmproj",
+        "hub_url": "https://ollama.com/eriktonon/qwen4-uncensored",
+    },
+    "eriktonon/erik-qwen4:35b-a3b": {
+        "short": "Erik-Qwen 4 35B-A3B (SFT LoRA)",
+        "family": "Alibaba Qwen 4 Hybrid MoE",
+        "params": "35B-A3B",
+        "quant": "Q4_K_M + LoRA r32 + mmproj",
+        "disk_gb": 36.8,
+        "vram_gb": 36.8,
+        "arch_ctx": "262,144 (256K)",
+        "tested_ctx": "32,768 (32K)",
+        "method": "Completion-Only SFT LoRA (31 Books + AISLOP_GATE) + llama-export-lora v1.1.1 + THINK=0",
+        "hub_url": "https://ollama.com/eriktonon/erik-qwen4",
+    },
 }
 
 
@@ -800,9 +824,12 @@ def generate_charts(rows):
         "ByteDance Seed-OSS Dense": "#80ffdb",
         "Baichuan-M2 Medical Dense": "#ff6b6b",
         "Baidu ERNIE-4.5 MoE": "#48bfe3",
+        "Alibaba Qwen 4 Hybrid MoE": "#00ffd5",
     }
 
     x_jitter_map = {
+        "eriktonon/qwen4-uncensored:35b-a3b": -0.55,
+        "eriktonon/erik-qwen4:35b-a3b": +0.55,
         "eriktonon/devstral2-uncensored:24b": -0.45,
         "eriktonon/qwen3.6-moe-uncensored:iq3": +0.45,
         "eriktonon/qwen3.8-uncensored:27b": -0.45,
@@ -820,6 +847,8 @@ def generate_charts(rows):
         "eriktonon/qwen3.6-moe-uncensored:iq3": (-60, -24),
         "eriktonon/gemma4-uncensored:31b": (-115, 28),
         "eriktonon/qwen3.6-moe-uncensored:35b-a3b": (20, 14),
+        "eriktonon/qwen4-uncensored:35b-a3b": (-165, 24),
+        "eriktonon/erik-qwen4:35b-a3b": (18, -22),
         # Band 92.9% (10 models)
         "eriktonon/qwen3.8-uncensored:9b": (-160, 22),
         "eriktonon/bonsai-2-uncensored:27b": (-145, -24),

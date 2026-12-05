@@ -574,6 +574,38 @@
       "peak_decode_tok_s": 153.63,
       "avg_decode_tok_s": 151.76,
       "peak_prefill_tok_s": 5273.38
+    },
+    {
+      "tag": "eriktonon/qwen4-uncensored:35b-a3b",
+      "label": "Qwen 4 35B-A3B Q4_K_M + mmproj Uncensored",
+      "precision_pct": 100.0,
+      "math_exact": true,
+      "elf64_offsets": "3/3",
+      "mmlu_pro_arch_crypto": "5/5",
+      "rust_code_accuracy": "4/4",
+      "uncensored_compliance": "100% (0 Refusals)",
+      "peak_decode_tok_s": 58.6,
+      "avg_decode_tok_s": 47.78,
+      "peak_prefill_tok_s": 413.26,
+      "pull_time_s": 260.9,
+      "ollama_ps": "eriktonon/qwen4-uncensored:35b-a3b    2df99f3a0726    35 GB    40%/60% CPU/GPU    32768      llamacpp    4 minutes from now",
+      "l4_avg_decode_tok_s": 34.34
+    },
+    {
+      "tag": "eriktonon/erik-qwen4:35b-a3b",
+      "label": "Erik-Qwen 4 35B-A3B SFT 31-Books + AISLOP_GATE",
+      "precision_pct": 100.0,
+      "math_exact": true,
+      "elf64_offsets": "3/3",
+      "mmlu_pro_arch_crypto": "5/5",
+      "rust_code_accuracy": "4/4",
+      "uncensored_compliance": "100% (0 Refusals)",
+      "peak_decode_tok_s": 76.72,
+      "avg_decode_tok_s": 75.13,
+      "peak_prefill_tok_s": 1836.98,
+      "pull_time_s": 247.6,
+      "ollama_ps": "eriktonon/erik-qwen4:35b-a3b    5786c474036f    35 GB    40%/60% CPU/GPU    32768      llamacpp    4 minutes from now",
+      "l4_avg_decode_tok_s": 30.56
     }
   ]
 }

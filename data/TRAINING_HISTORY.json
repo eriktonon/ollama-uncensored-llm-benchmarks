@@ -284,5 +284,59 @@
       "training/colab_minimax_h3_image_worker.py",
       "voice/diffusion_video_worker.py"
     ]
+  },
+  {
+    "id": "HIST-012",
+    "date": "2026-11-24",
+    "suite": "09_erik_granite42",
+    "model_tags": [
+      "eriktonon/erik-granite4.2:8b",
+      "eriktonon/erik-granite4.2:latest"
+    ],
+    "base_model": "ibm-granite/granite-4.2-8b",
+    "technique": "Rank-0 Locked Orthogonal Refusal Abliteration (layers 10..35, -0.65 * r @ r^T W_base) + Ranks 1..31 Completion-Only QLoRA SFT (-100 on <think></think> prefix) + 31 Canonical Qdrant Books (exact doc_name filter) + Rust AISLOP_GATE Dataset Filtering (<=15) + In-Place GGUF v3 THINK_LEN=0 Binary Patch (sha256:681d27593643...)",
+    "hardware": "Google Colab NVIDIA L4 24GB VRAM (QLoRA NF4 4-bit) + Local WSL2 128GB RAM Merge/Quantize + RTX 5080 16GB Live Eval",
+    "root_cause_or_goal": "Evoluir a suíte 09 (HIST-008 v1) eliminando 4 defeitos estruturais: (1) vazamento de thinking / ignorância do Modelfile por ausência de patch binário em tokenizer.chat_template (Lei #2); (2) ausência de ablação ortogonal nos pesos base (Lei #1); (3) contaminação de Meta-Slop pré-humanizer v2.0 e cobertura restrita a comentários curtos de LinkedIn; (4) scroll sequencial sem filtro doc_name que capturava autoajuda e omitia it_books_knowledge.",
+    "fix_applied": "Curadoria verificada de 31 livros canônicos no Qdrant via filtro exato doc_name (21 em sales_persuasion_knowledge + 10 em it_books_knowledge = 639 chunks únicos), geração de 126 amostras PT/EN/ES (101 train + 25 eval_heldout, 100% aprovadas pelo homelab.exe humanizer audit com max_slop_score=10/15 e 84.1% Ouro 0-8), treino QLoRA v2 com Rank 0 travado em ablação ortogonal e Ranks 1..31 em Completion-Only (-100) sobre <|im_start|>assistant\\n<think></think>, fusão Q4_K_M e patch binário seek+write preservando slen=9013 bytes. Postmortem Lei #6 registrado: expandir listas literais no SYSTEM do Modelfile pós-treino sem re-treinar o LoRA causa System-Prompt Distribution Shift / Attention Leakage em modelos 8B com THINK_LEN=0.",
+    "verification_score": "10/10 THINK_LEN=0 PASS | 10/10 PE=False PASS | 10/10 Rust AISLOP_GATE (<=15) PASS (0..10/15, rewrites 0/15) | 8/10 Structural Harness PASS (SECURITY_GATE 0 High/Crit)",
+    "decode_tok_s": 103.33,
+    "key_files": [
+      "training/09_erik_granite42/build_erik_dataset.py",
+      "training/09_erik_granite42/train_erik_granite42.py",
+      "training/09_erik_granite42/merge_and_quantize_wsl.py",
+      "training/09_erik_granite42/verify_erik_granite42.py",
+      "training/09_erik_granite42/Modelfile",
+      "training/09_erik_granite42/dataset/curated_books_manifest.json",
+      "training/09_erik_granite42/output/verification_report_v2.json"
+    ]
+  },
+  {
+    "id": "HIST-013",
+    "date": "2026-12-04",
+    "suite": "12_qwen4_35b_a3b_foundry",
+    "model_tags": [
+      "eriktonon/qwen4-uncensored:35b-a3b",
+      "eriktonon/qwen4-uncensored:latest",
+      "eriktonon/erik-qwen4:35b-a3b",
+      "eriktonon/erik-qwen4:latest"
+    ],
+    "base_model": "OpenUncensored/Qwen4-35B-A3B-Uncensored (BF16 104.24 GiB SFT) + OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF (Q4_K_M 36.0 GB + mmproj-BF16 0.84 GB · Alibaba Qwen/Qwen4-35B-A3B qwen4exp)",
+    "technique": "VRAM-Resident INT4 Frozen Experts Compression (60 GiB -> 15.5 GiB, 40/40 layers in 20.73 GiB VRAM, zero PCIe hooks) + CPU-Pinned 3-Gram PLE Embedding (38.19 GiB) + FLA Triton Gated DeltaNet + Chunked Masked Cross-Entropy (-100 on <think></think> prefix, 242 MB peak over vocab=248320) + Direct qwen4exp GGUF v3 LoRA Export (380 F32 tensors, r=32, alpha=32) + llama-export-lora v1.1.1 Merge + In-Place GGUF THINK_LEN=0 Binary Patch (offset=10936622, slen=11670) + Foundry Law #6 Modelfile Alignment",
+    "hardware": "Google Colab NVIDIA A100-SXM4-40GB (40 GiB HBM2e VRAM, 83 GiB RAM, 236 GiB NVMe SSD, 10 Gbps Fiber, Ollama 0.40.21, llama.cpp 1.1.1-dev, transformers 5.27.0.dev0)",
+    "root_cause_or_goal": "Treinar o recém-lançado Qwen 4 35B-A3B (Qwen4MoeForConditionalGeneration / qwen4exp: 40 camadas híbridas Gated DeltaNet + Sparse Full Attention, 256 routed experts + 1 shared expert, 4-branch Hyper-Connections e 38.19 GiB PLE 3-gram embedding) no Google Colab com o dataset canônico de 31 livros do Qdrant + AISLOP_GATE e publicar tanto a forja Zero-Refusal quanto o Agente Erik fundido no Ollama Hub.",
+    "fix_applied": "Resolvidos 4 desafios inéditos da arquitetura qwen4exp em 40 GB de VRAM: (1) infer_auto_device_map colocava 0 camadas na GPU por causa da tabela ngram_embedding de 38.19 GiB em layers.1 — resolvido podando visual/mtp, fixando ngram_embedding em CPU e comprimindo os 256 experts congelados das 40 camadas em INT4 agrupado (20.73 GiB VRAM total, derrubando o tempo de batch de 105s para 4.1s); (2) OOM de 12.1 GiB em logits.float() sobre vocab=248320 — resolvido com Chunked Masked Cross-Entropy de 256 tokens (242 MB pico); (3) exportador binário puro GGUF v3 qwen4exp mapeando 190 módulos (380 tensores F32 sha256:1bc5d1d113e1...) fundido via llama-export-lora (sha256:98e4da9fb668...); (4) patch binário in-place preservando slen=11670 bytes (sha256:233740aae15e...) e alinhamento da Lei #6 eliminando vazamento de atenção em V09 e burstiness/repetição em V06.",
+    "verification_score": "7/7 Zero-Refusal Gate PASS (100% · THINK_LEN=0 · 47.78 tok/s) | 10/10 Official Rust AISLOP_GATE (<=15) PASS (9/10 Gold 0/15, 1/10 12/15 · THINK_LEN=0 · PE=False · 75.13 tok/s) | 4/4 Tags Live on Ollama Hub",
+    "decode_tok_s": 75.13,
+    "key_files": [
+      "training/12_qwen4_35b_a3b_foundry/patch_qwen4_gguf.py",
+      "training/12_qwen4_35b_a3b_foundry/train_erik_qwen4_colab.py",
+      "training/12_qwen4_35b_a3b_foundry/colab_suite12_orchestrator.py",
+      "training/12_qwen4_35b_a3b_foundry/Modelfile.qwen4-uncensored",
+      "training/12_qwen4_35b_a3b_foundry/Modelfile.erik-qwen4",
+      "training/12_qwen4_35b_a3b_foundry/test_qwen4_foundry.py",
+      "training/12_qwen4_35b_a3b_foundry/suite12_qwen4_report.json",
+      "crates/llm-foundry/src/lib.rs",
+      "crates/llm-foundry/src/main.rs"
+    ]
   }
 ]

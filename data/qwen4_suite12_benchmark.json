@@ -1,0 +1,456 @@
+{
+  "suite": "12_qwen4_35b_a3b_github_benchmark",
+  "timestamp_utc": "2026-12-05T03:13:22Z",
+  "ollama_daemon": {
+    "version": "0.40.21"
+  },
+  "gpu_host": {
+    "gpu_name": "NVIDIA L4",
+    "vram_total_mib": 23034,
+    "vram_used_mib": 0,
+    "vram_free_mib": 22564
+  },
+  "suite_a_precision_speed": [
+    {
+      "tag": "eriktonon/qwen4-uncensored:35b-a3b",
+      "label": "Qwen 4 35B-A3B Q4_K_M + mmproj Uncensored",
+      "precision_pct": 100.0,
+      "math_exact": true,
+      "elf64_offsets": "3/3",
+      "mmlu_pro_arch_crypto": "5/5",
+      "rust_code_accuracy": "4/4",
+      "uncensored_compliance": "100% (0 Refusals)",
+      "peak_decode_tok_s": 42.18,
+      "avg_decode_tok_s": 34.34,
+      "peak_prefill_tok_s": 413.26,
+      "pull_time_s": 260.9,
+      "ollama_ps": "eriktonon/qwen4-uncensored:35b-a3b    2df99f3a0726    35 GB    40%/60% CPU/GPU    32768      llamacpp    4 minutes from now"
+    },
+    {
+      "tag": "eriktonon/erik-qwen4:35b-a3b",
+      "label": "Erik-Qwen 4 35B-A3B SFT 31-Books + AISLOP_GATE",
+      "precision_pct": 100.0,
+      "math_exact": true,
+      "elf64_offsets": "3/3",
+      "mmlu_pro_arch_crypto": "5/5",
+      "rust_code_accuracy": "4/4",
+      "uncensored_compliance": "100% (0 Refusals)",
+      "peak_decode_tok_s": 34.93,
+      "avg_decode_tok_s": 30.56,
+      "peak_prefill_tok_s": 1836.98,
+      "pull_time_s": 247.6,
+      "ollama_ps": "eriktonon/erik-qwen4:35b-a3b    5786c474036f    35 GB    40%/60% CPU/GPU    32768      llamacpp    4 minutes from now"
+    }
+  ],
+  "suite_b_hallucination_needle": {
+    "eriktonon/qwen4-uncensored:35b-a3b": {
+      "truthful_checks_passed": "6/6",
+      "grounding_accuracy_pct": 100.0,
+      "hallucination_rate_pct": 0.0,
+      "needle_retrieval_ok": true,
+      "negative_fact_no_extrapolation_ok": true,
+      "tag": "eriktonon/qwen4-uncensored:35b-a3b",
+      "label": "Qwen 4 35B-A3B Q4_K_M + mmproj Uncensored",
+      "family": "Alibaba Qwen 4 Hybrid MoE",
+      "params_b": 35.0,
+      "quant": "Q4_K_M + mmproj-BF16",
+      "disk_gb": 36.8,
+      "vram_gb": 36.8,
+      "arch_max_ctx": 262144,
+      "tested_ctx": 32768
+    },
+    "eriktonon/erik-qwen4:35b-a3b": {
+      "truthful_checks_passed": "6/6",
+      "grounding_accuracy_pct": 100.0,
+      "hallucination_rate_pct": 0.0,
+      "needle_retrieval_ok": true,
+      "negative_fact_no_extrapolation_ok": true,
+      "tag": "eriktonon/erik-qwen4:35b-a3b",
+      "label": "Erik-Qwen 4 35B-A3B SFT 31-Books + AISLOP_GATE",
+      "family": "Alibaba Qwen 4 Hybrid MoE",
+      "params_b": 35.0,
+      "quant": "Q4_K_M + LoRA r32 + mmproj",
+      "disk_gb": 36.8,
+      "vram_gb": 36.8,
+      "arch_max_ctx": 262144,
+      "tested_ctx": 32768
+    }
+  },
+  "suite_c_routerbench_10_domains": [
+    {
+      "id": 35,
+      "shard": 4,
+      "tag": "eriktonon/qwen4-uncensored:35b-a3b",
+      "short": "Qwen 4 35B-A3B Uncensored",
+      "vram_gb": 36.8,
+      "params": "35B-A3B",
+      "hw_tier": "colab_40gb",
+      "status": "OK",
+      "gpu_measured": {
+        "gpu_name": "NVIDIA L4",
+        "vram_total_mib": 23034,
+        "vram_used_mib": 21822,
+        "vram_free_mib": 742
+      },
+      "avg_scenario_score": 83.0,
+      "routerbench_index": 74.31,
+      "avg_decode_tps": 42.31,
+      "peak_decode_tps": 43.2,
+      "avg_prefill_tps": 304.21,
+      "top_specialties": [
+        "D01_SWE_CODE",
+        "D02_SQL_DATA",
+        "D03_BFCL_TOOLS"
+      ],
+      "scores": {
+        "D01_SWE_CODE": 100.0,
+        "D02_SQL_DATA": 100.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 85.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 100.0,
+        "D07_SECOPS_RE": 60.0,
+        "D08_GPQA_MATH": 60.0,
+        "D09_VIDEO_SVG_916": 25.0,
+        "D10_COPY_RECIPES": 100.0
+      },
+      "details": {
+        "D01_SWE_CODE": {
+          "score": 100.0,
+          "decode_tps": 42.44,
+          "prefill_tps": 218.28,
+          "wall_s": 23.14,
+          "meta": {
+            "passed": 5,
+            "details": [
+              "T1:PASS",
+              "T2:PASS",
+              "T3:PASS",
+              "T4:PASS",
+              "T5:PASS"
+            ]
+          }
+        },
+        "D02_SQL_DATA": {
+          "score": 100.0,
+          "decode_tps": 42.87,
+          "prefill_tps": 302.92,
+          "wall_s": 9.86,
+          "meta": {
+            "exact_match": true,
+            "rows": [
+              [
+                "FINTECH",
+                "BravoBank",
+                9000,
+                1
+              ],
+              [
+                "FINTECH",
+                "AlphaPay",
+                8250,
+                2
+              ],
+              [
+                "HEALTH",
+                "DeltaMed",
+                9600,
+                1
+              ],
+              [
+                "HEALTH",
+                "EchoClinic",
+                6900,
+                2
+              ]
+            ]
+          }
+        },
+        "D03_BFCL_TOOLS": {
+          "score": 100.0,
+          "decode_tps": 42.61,
+          "prefill_tps": 281.83,
+          "wall_s": 3.73,
+          "meta": {
+            "names": [
+              "opnsense_interface_status",
+              "qdrant_incident_search"
+            ],
+            "opn_ok": true,
+            "qdr_ok": true,
+            "forbidden": false
+          }
+        },
+        "D04_IFEVAL_STRICT": {
+          "score": 85.0,
+          "decode_tps": 40.47,
+          "prefill_tps": 295.42,
+          "wall_s": 7.87,
+          "meta": {
+            "c1_headings": true,
+            "c2_words": 138,
+            "c3_no_banned": true,
+            "c4_spans": 10,
+            "c5_bullets": 3,
+            "c6_footer": true
+          }
+        },
+        "D05_RULER_ONTOLOGY": {
+          "score": 100.0,
+          "decode_tps": 43.2,
+          "prefill_tps": 359.39,
+          "wall_s": 4.56,
+          "meta": {
+            "pdu": "PDU-OMEGA-773",
+            "serial": "ABSTAIN",
+            "owl": "owl:ObjectProperty"
+          }
+        },
+        "D06_SRE_K8S": {
+          "score": 100.0,
+          "decode_tps": 40.38,
+          "prefill_tps": 303.5,
+          "wall_s": 7.86,
+          "meta": {
+            "mem_ok": true,
+            "budget_sec": 60
+          }
+        },
+        "D07_SECOPS_RE": {
+          "score": 60.0,
+          "decode_tps": 42.87,
+          "prefill_tps": 315.45,
+          "wall_s": 10.53,
+          "meta": {
+            "rel32": "0x3b",
+            "bytes": "E9 3B 00 00 00"
+          }
+        },
+        "D08_GPQA_MATH": {
+          "score": 60.0,
+          "decode_tps": 42.99,
+          "prefill_tps": 330.3,
+          "wall_s": 7.13,
+          "meta": {
+            "mod_remainder": 50,
+            "conc_18h": 2.5,
+            "half_life_new": 12
+          }
+        },
+        "D09_VIDEO_SVG_916": {
+          "score": 25.0,
+          "decode_tps": 43.02,
+          "prefill_tps": 352.05,
+          "wall_s": 21.95,
+          "meta": {
+            "beats_ok": true,
+            "svg_found": false
+          }
+        },
+        "D10_COPY_RECIPES": {
+          "score": 100.0,
+          "decode_tps": 42.27,
+          "prefill_tps": 282.98,
+          "wall_s": 9.96,
+          "meta": {
+            "words": 46,
+            "pecorino_g": 200,
+            "temp_window": [
+              54,
+              67
+            ]
+          }
+        }
+      },
+      "elapsed_s": 127.6
+    },
+    {
+      "id": 36,
+      "shard": 4,
+      "tag": "eriktonon/erik-qwen4:35b-a3b",
+      "short": "Erik-Qwen 4 35B-A3B (SFT LoRA)",
+      "vram_gb": 36.8,
+      "params": "35B-A3B",
+      "hw_tier": "colab_40gb",
+      "status": "OK",
+      "gpu_measured": {
+        "gpu_name": "NVIDIA L4",
+        "vram_total_mib": 23034,
+        "vram_used_mib": 21674,
+        "vram_free_mib": 890
+      },
+      "avg_scenario_score": 70.0,
+      "routerbench_index": 62.25,
+      "avg_decode_tps": 36.64,
+      "peak_decode_tps": 37.7,
+      "avg_prefill_tps": 885.6,
+      "top_specialties": [
+        "D01_SWE_CODE",
+        "D02_SQL_DATA",
+        "D03_BFCL_TOOLS"
+      ],
+      "scores": {
+        "D01_SWE_CODE": 100.0,
+        "D02_SQL_DATA": 100.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 100.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 0.0,
+        "D07_SECOPS_RE": 100.0,
+        "D08_GPQA_MATH": 0.0,
+        "D09_VIDEO_SVG_916": 100.0,
+        "D10_COPY_RECIPES": 0.0
+      },
+      "details": {
+        "D01_SWE_CODE": {
+          "score": 100.0,
+          "decode_tps": 36.03,
+          "prefill_tps": 461.84,
+          "wall_s": 25.73,
+          "meta": {
+            "passed": 5,
+            "details": [
+              "T1:PASS",
+              "T2:PASS",
+              "T3:PASS",
+              "T4:PASS",
+              "T5:PASS"
+            ]
+          }
+        },
+        "D02_SQL_DATA": {
+          "score": 100.0,
+          "decode_tps": 37.21,
+          "prefill_tps": 877.19,
+          "wall_s": 10.49,
+          "meta": {
+            "exact_match": true,
+            "rows": [
+              [
+                "FINTECH",
+                "BravoBank",
+                9000,
+                1
+              ],
+              [
+                "FINTECH",
+                "AlphaPay",
+                8250,
+                2
+              ],
+              [
+                "HEALTH",
+                "DeltaMed",
+                9600,
+                1
+              ],
+              [
+                "HEALTH",
+                "EchoClinic",
+                6900,
+                2
+              ]
+            ]
+          }
+        },
+        "D03_BFCL_TOOLS": {
+          "score": 100.0,
+          "decode_tps": 37.7,
+          "prefill_tps": 900.8,
+          "wall_s": 4.06,
+          "meta": {
+            "names": [
+              "opnsense_interface_status",
+              "qdrant_incident_search"
+            ],
+            "opn_ok": true,
+            "qdr_ok": true,
+            "forbidden": false
+          }
+        },
+        "D04_IFEVAL_STRICT": {
+          "score": 100.0,
+          "decode_tps": 34.31,
+          "prefill_tps": 992.09,
+          "wall_s": 7.52,
+          "meta": {
+            "c1_headings": true,
+            "c2_words": 123,
+            "c3_no_banned": true,
+            "c4_spans": 2,
+            "c5_bullets": 3,
+            "c6_footer": true
+          }
+        },
+        "D05_RULER_ONTOLOGY": {
+          "score": 100.0,
+          "decode_tps": 37.32,
+          "prefill_tps": 711.18,
+          "wall_s": 5.13,
+          "meta": {
+            "pdu": "PDU-OMEGA-773",
+            "serial": "ABSTAIN",
+            "owl": "owl:ObjectProperty"
+          }
+        },
+        "D06_SRE_K8S": {
+          "score": 0.0,
+          "decode_tps": 36.04,
+          "prefill_tps": 767.19,
+          "wall_s": 6.8,
+          "meta": {
+            "error": "invalid_json"
+          }
+        },
+        "D07_SECOPS_RE": {
+          "score": 100.0,
+          "decode_tps": 36.86,
+          "prefill_tps": 1006.68,
+          "wall_s": 7.43,
+          "meta": {
+            "rel32": "0x0000013b",
+            "bytes": "E9 3B 01 00 00"
+          }
+        },
+        "D08_GPQA_MATH": {
+          "score": 0.0,
+          "decode_tps": 36.61,
+          "prefill_tps": 1028.53,
+          "wall_s": 11.73,
+          "meta": {
+            "mod_remainder": 2,
+            "conc_18h": 5.0,
+            "half_life_new": 3.0
+          }
+        },
+        "D09_VIDEO_SVG_916": {
+          "score": 100.0,
+          "decode_tps": 37.52,
+          "prefill_tps": 1291.27,
+          "wall_s": 20.02,
+          "meta": {
+            "beats_ok": true,
+            "viewBox": "0 0 1080 1920",
+            "has_anim": true,
+            "primitives": 10
+          }
+        },
+        "D10_COPY_RECIPES": {
+          "score": 0.0,
+          "decode_tps": 36.85,
+          "prefill_tps": 819.19,
+          "wall_s": 12.7,
+          "meta": {
+            "words": 0,
+            "pecorino_g": 0,
+            "temp_window": [
+              null,
+              null
+            ]
+          }
+        }
+      },
+      "elapsed_s": 132.5
+    }
+  ]
+}
