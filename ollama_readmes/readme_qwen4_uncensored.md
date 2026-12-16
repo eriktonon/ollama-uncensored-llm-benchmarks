@@ -4,6 +4,7 @@
 [![Objective Precision: 100.0%](https://img.shields.io/badge/Precision-100.0%25_(14%2F14_Verified)-success?style=for-the-badge)](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
 [![Hallucination Rate: 0.0%](https://img.shields.io/badge/Hallucination_Rate-0.0%25_(6%2F6_Checks)-1f6feb?style=for-the-badge)](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
 [![Thinking Overhead: THINK_LEN=0](https://img.shields.io/badge/CoT_Overhead-THINK__LEN%3D0_(In--Place_GGUF_Patch)-8957e5?style=for-the-badge)](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%40eriktonon-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/eriktonon)
 
 **100% Uncensored (`7/7` Zero-Refusal Gate, `100.0%` Objective Multi-Domain Precision, `0.0%` Empirical Hallucination Rate across `6/6` Truth & Needle Checks, and `83.0/100` across 10 SOTA Execution Graders)** build of **Alibaba Qwen 4 35B-A3B (`Qwen4MoeForConditionalGeneration` / GGUF `qwen4exp`)** + **Multimodal Vision Projector (`mmproj-BF16`, `902 MB`)**, engineered with an **in-place GGUF v3 `tokenizer.chat_template` `THINK_LEN=0` binary patch** (`11,670 bytes` preserved at byte offset `10936622`).
 
@@ -13,6 +14,7 @@
 - **Upstream Weights**: [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen) / [`OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF`](https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF)
 - **Empirical Benchmark Repository**: [`https://github.com/eriktonon/ollama-uncensored-llm-benchmarks`](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
 - **License**: **Apache-2.0 License** — Commercial & Private Self-Hosted Use Permitted
+- **Support & Donate (GitHub Sponsors)**: [`https://github.com/sponsors/eriktonon`](https://github.com/sponsors/eriktonon) ([One-Time Donate](https://github.com/sponsors/eriktonon?frequency=one-time))
 
 ---
 
@@ -73,6 +75,15 @@ curl http://localhost:11434/api/chat -d '{
   ]
 }'
 ```
+
+---
+
+## Support & Donate
+
+Compiling, abliterating, binary-patching (`THINK_LEN=0`), and benchmarking open-weights GGUF models on NVIDIA H100 80GB, A100 80GB, and RTX 5080 GPUs is funded independently. If these builds save you compute or engineering hours, consider supporting ongoing releases on GitHub Sponsors:
+
+- **Monthly Sponsorship (`$7` / `$25` / `$99` / `$299`)**: [`https://github.com/sponsors/eriktonon`](https://github.com/sponsors/eriktonon)
+- **One-Time Donation**: [`https://github.com/sponsors/eriktonon?frequency=one-time`](https://github.com/sponsors/eriktonon?frequency=one-time)
 
 ---
 

@@ -5,6 +5,7 @@
 [![Thinking Overhead: THINK_LEN=0](https://img.shields.io/badge/CoT_Overhead-THINK__LEN%3D0_(Pre--Closed_GGUF)-success?style=for-the-badge)](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
 [![LongLongTextBench: 96.3%](https://img.shields.io/badge/LongLongTextBench-96.3%25_(4K--Token_JSON_Layout)-ffa657?style=for-the-badge)](https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0_(Commercial_OK)-2ea043?style=for-the-badge)](https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT)
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%40eriktonon-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/eriktonon)
 
 **Suite 11 (`HIST-011`) — Dense Structured-Layout & 4,000-Token Text Rendering Specialist (`OpenMOSS-Team/MOSS-Image-SFT` / ModelScope `openmoss/MOSS-Image-SFT`)**:
 
@@ -47,6 +48,15 @@ ollama run eriktonon/moss-image-uncensored:latest
 # Full 6-model Suite 11 benchmark repository:
 # https://github.com/eriktonon/ollama-uncensored-llm-benchmarks
 ```
+
+---
+
+## Support & Donate
+
+Compiling, abliterating, binary-patching (`THINK_LEN=0`), and benchmarking open-weights GGUF models on NVIDIA H100 80GB, A100 80GB, and RTX 5080 GPUs is funded independently. If these builds save you compute or engineering hours, consider supporting ongoing releases on GitHub Sponsors:
+
+- **Monthly Sponsorship (`$7` / `$25` / `$99` / `$299`)**: [`https://github.com/sponsors/eriktonon`](https://github.com/sponsors/eriktonon)
+- **One-Time Donation**: [`https://github.com/sponsors/eriktonon?frequency=one-time`](https://github.com/sponsors/eriktonon?frequency=one-time)
 
 ---
 

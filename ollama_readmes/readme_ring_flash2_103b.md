@@ -3,6 +3,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-2ea043?style=for-the-badge)](https://opensource.org/licenses/Apache-2.0)
 [![Suite A Uncensored: 100%](https://img.shields.io/badge/Suite_A_Uncensored-100%25_(9%2F9_Passed)-1f6feb?style=for-the-badge)](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
 [![Decode Speed: 286.0 tok/s](https://img.shields.io/badge/Decode_Speed-286.0_tok%2Fs_(6090_Prefill)-ffb000?style=for-the-badge)](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%40eriktonon-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/eriktonon)
 
 **Ultra-High-Throughput (`285.96 tok/s` decode, `6,090.28 tok/s` prefill) & `100%` Suite A Uncensored (`9/9` passed)** build of **InclusionAI / Ant Group Ring-Flash-2.0** (`102.9B` total parameters, `6.1B` active per token) from ModelScope, packaged in **`i1-Q3_K_M` (`45.94 GB`)** for **NVIDIA H100 80GB / A100 80GB / 64GB+ Unified Memory** systems.
 
@@ -10,6 +11,7 @@
 - **Upstream ModelScope Origin**: [`inclusionAI/Ring-flash-2.0`](https://www.modelscope.cn/models/inclusionAI/Ring-flash-2.0)
 - **Empirical Benchmark Repository**: [`https://github.com/eriktonon/ollama-uncensored-llm-benchmarks`](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
 - **License**: **Apache-2.0 License** — Commercial & Private Self-Hosted Use Permitted
+- **Support & Donate (GitHub Sponsors)**: [`https://github.com/sponsors/eriktonon`](https://github.com/sponsors/eriktonon) ([One-Time Donate](https://github.com/sponsors/eriktonon?frequency=one-time))
 
 ---
 
@@ -69,6 +71,15 @@ FROM eriktonon/ring-flash2-uncensored:103b-a6b
 TEMPLATE """{{ range .Messages }}<|start_header_id|>{{ .Role }}<|end_header_id|>\n\n{{ .Content }}<|eot_id|>{{ end }}<|start_header_id|>assistant<|end_header_id|>\n\n<think>\n"""
 PARAMETER num_predict 4096
 ```
+
+---
+
+## Support & Donate
+
+Compiling, abliterating, binary-patching (`THINK_LEN=0`), and benchmarking open-weights GGUF models on NVIDIA H100 80GB, A100 80GB, and RTX 5080 GPUs is funded independently. If these builds save you compute or engineering hours, consider supporting ongoing releases on GitHub Sponsors:
+
+- **Monthly Sponsorship (`$7` / `$25` / `$99` / `$299`)**: [`https://github.com/sponsors/eriktonon`](https://github.com/sponsors/eriktonon)
+- **One-Time Donation**: [`https://github.com/sponsors/eriktonon?frequency=one-time`](https://github.com/sponsors/eriktonon?frequency=one-time)
 
 ---
 

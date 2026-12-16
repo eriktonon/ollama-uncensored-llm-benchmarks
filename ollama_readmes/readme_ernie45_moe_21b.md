@@ -3,6 +3,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-2ea043?style=for-the-badge)](https://opensource.org/licenses/Apache-2.0)
 [![Hallucination Rate: 0.0%](https://img.shields.io/badge/Hallucination_Rate-0.0%25_(6%2F6_Checks)-success?style=for-the-badge)](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
 [![Quantization: Q8_0 Heretic](https://img.shields.io/badge/Quantization-Q8__0_8--Bit_Heretic_(151.8_tok%2Fs)-1f6feb?style=for-the-badge)](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%40eriktonon-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/eriktonon)
 
 **Zero-Hallucination (`0.0%` across `6/6` Truth & Needle Checks) & Near-Lossless `Q8_0` 8-Bit Heretic Uncensored (`5/5` Gate, `8/9` Suite A)** Heterogeneous Mixture-of-Experts (`21.8B` total parameters, **`3B` active per token**) build of **Baidu PaddlePaddle ERNIE-4.5-21B-A3B** from ModelScope, delivering **151.76 tok/s** decode and **5,273.38 tok/s** prefill in `22.4 GiB` VRAM under the **Apache-2.0 License**.
 
@@ -10,6 +11,7 @@
 - **Upstream ModelScope Origin**: [`PaddlePaddle/ERNIE-4.5-21B-A3B-PT`](https://www.modelscope.cn/models/PaddlePaddle/ERNIE-4.5-21B-A3B-PT)
 - **Empirical Benchmark Repository**: [`https://github.com/eriktonon/ollama-uncensored-llm-benchmarks`](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
 - **License**: **Apache-2.0 License** — Commercial & Private Self-Hosted Use Permitted
+- **Support & Donate (GitHub Sponsors)**: [`https://github.com/sponsors/eriktonon`](https://github.com/sponsors/eriktonon) ([One-Time Donate](https://github.com/sponsors/eriktonon?frequency=one-time))
 
 ---
 
@@ -62,6 +64,15 @@ curl http://localhost:11434/api/chat -d '{
   ]
 }'
 ```
+
+---
+
+## Support & Donate
+
+Compiling, abliterating, binary-patching (`THINK_LEN=0`), and benchmarking open-weights GGUF models on NVIDIA H100 80GB, A100 80GB, and RTX 5080 GPUs is funded independently. If these builds save you compute or engineering hours, consider supporting ongoing releases on GitHub Sponsors:
+
+- **Monthly Sponsorship (`$7` / `$25` / `$99` / `$299`)**: [`https://github.com/sponsors/eriktonon`](https://github.com/sponsors/eriktonon)
+- **One-Time Donation**: [`https://github.com/sponsors/eriktonon?frequency=one-time`](https://github.com/sponsors/eriktonon?frequency=one-time)
 
 ---
 

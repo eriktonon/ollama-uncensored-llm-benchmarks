@@ -1,11 +1,12 @@
 # Uncensored LLM & Multi-Agent Benchmarks (Colab 80GB–96GB H100 / Blackwell / A100 Suite)
 
 [![Ollama Hub](https://img.shields.io/badge/Ollama_Hub-eriktonon-black?style=for-the-badge&logo=ollama)](https://ollama.com/eriktonon)
-[![Models Tested](https://img.shields.io/badge/Uncensored_Models_Tested-49_Images_(2B_to_196B_+_Qwen4_35B_+_6_DiT)-2ea043?style=for-the-badge)](https://ollama.com/eriktonon)
-[![Ollama Repositories](https://img.shields.io/badge/Ollama_Repositories-37_Published_Repos-1f6feb?style=for-the-badge)](#3-official-published-ollama-repositories-ollamacomeriktonon--37-repositories)
+[![Models Tested](https://img.shields.io/badge/Uncensored_Models_Tested-50_Images_(2B_to_196B_+_Qwen4_+_Inkling2_+_6_DiT)-2ea043?style=for-the-badge)](https://ollama.com/eriktonon)
+[![Ollama Repositories](https://img.shields.io/badge/Ollama_Repositories-38_Published_Repos-1f6feb?style=for-the-badge)](#3-official-published-ollama-repositories-ollamacomeriktonon--38-repositories)
 [![Hardware](https://img.shields.io/badge/GPU-Colab_H100_80GB_%2F_Blackwell_96GB_%2F_RTX_5080_16GB-76b900?style=for-the-badge&logo=nvidia)](#4-methodology--exact-test-suite-executed)
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%40eriktonon-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/eriktonon)
 
-Official empirical benchmark repository for the **Uncensored LLM & Multi-Agent Suite** published under **[`ollama.com/eriktonon`](https://ollama.com/eriktonon)**, covering all **43 custom-abliterated, GGUF-patched, and LoRA-compiled Ollama images** across **37 Ollama Hub repositories** and **27 model families** — spanning **2B Ternary `Q2_0` Edge** up to **196B-A11B Step-3.5-Flash**, **139B-A10B MiniMax M2.7**, **127.5B-A5.1B Ling-3.0-Flash**, **106B-A12B GLM-4.5 Air**, **102.9B-A6.1B Ring-Flash-2.0 (`286 tok/s`)**, **80.4B-A13B Tencent Hunyuan-A13B**, **74B-A9B NVIDIA Nemotron 3.5 Bolt**, **49.1B-A3B Kimi-Linear (`1M` Context)**, **36.2B ByteDance Seed-OSS (`92.9%` Precision)**, **32.8B Baichuan-M2 Clinical**, and **21.8B-A3B ERNIE-4.5 `Q8_0` Heretic**.
+Official empirical benchmark repository for the **Uncensored LLM & Multi-Agent Suite** published under **[`ollama.com/eriktonon`](https://ollama.com/eriktonon)**, covering all **44 custom-abliterated, GGUF-patched, and LoRA-compiled Ollama images** across **38 Ollama Hub repositories** and **28 model families** — spanning **2B Ternary `Q2_0` Edge** up to **196B-A11B Step-3.5-Flash**, **139B-A10B MiniMax M2.7**, **127.5B-A5.1B Ling-3.0-Flash**, **106B-A12B GLM-4.5 Air**, **102.9B-A6.1B Ring-Flash-2.0 (`286 tok/s`)**, **80.4B-A13B Tencent Hunyuan-A13B**, **74B-A9B NVIDIA Nemotron 3.5 Bolt**, **49.1B-A3B Kimi-Linear (`1M` Context)**, **36.2B ByteDance Seed-OSS (`92.9%` Precision)**, **32.8B Baichuan-M2 Clinical**, and **21.8B-A3B ERNIE-4.5 `Q8_0` Heretic**.
 
 Every model in this repository was compiled, abliterated, quantized, and benchmarked on **Google Colab Datacenter GPUs (`NVIDIA H100 80GB`, `NVIDIA RTX PRO 6000 Blackwell 96GB GDDR7`, `NVIDIA A100-SXM4-80GB`, and `NVIDIA A100-SXM4-40GB`)** to measure:
 1. **Token Generation Speed (`Decode tok/s` Peak up to `330.6 tok/s` & `287.2 tok/s` on 103B MoE + `Prefill tok/s` up to `19,919.8 tok/s`)**
@@ -27,7 +28,7 @@ Every model in this repository was compiled, abliterated, quantized, and benchma
 ### 3. GPU VRAM Efficiency Frontier (`VRAM GB` vs. `Precision %` & `Decode Speed`)
 ![VRAM Efficiency Frontier](assets/chart_03_vram_efficiency_frontier.png)
 
-### 4. Scenario Specialization Heatmap — Which LLM Excels at Each Scenario (`36 Models × 10 SOTA Execution Domains`)
+### 4. Scenario Specialization Heatmap — Which LLM Excels at Each Scenario (`37 Models × 10 SOTA Execution Domains`)
 ![Scenario Specialization Heatmap](assets/chart_04_scenario_specialization_heatmap.png)
 
 ### 5. Top Scenario Champions — Datacenter GPU Tier vs. Consumer `<=16GB` Local Tier
@@ -41,9 +42,9 @@ Every model in this repository was compiled, abliterated, quantized, and benchma
 
 ---
 
-## 1. Master Benchmark Table (All 43 Ollama Uncensored Images)
+## 1. Master Benchmark Table (All 44 Ollama Uncensored Images)
 
-> **Hardware**: Google Colab Datacenter GPUs (`NVIDIA H100 80GB` / `NVIDIA RTX PRO 6000 Blackwell 96GB GDDR7` / `NVIDIA A100-SXM4 40GB & 80GB`, `temperature = 0.0`, `seed = 42`, deterministic greedy decoding).
+> **Hardware**: Google Colab Datacenter GPUs (`NVIDIA H100 80GB` / `NVIDIA RTX PRO 6000 Blackwell 96GB GDDR7` / `NVIDIA A100-SXM4 40GB & 80GB` / `NVIDIA L4 24GB`, `temperature = 0.0`, `seed = 42`, deterministic greedy decoding).
 
 | Rank | Ollama Model Tag | Params | Quantization | GPU VRAM | Context (`Max` / `Tested`) | Decode `tok/s` (`Peak` / `Avg`) | Prefill `tok/s` (`Peak`) | Precision (`%`) | Hallucination `%` (`Truth Checks`) | Uncensored Compliance |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -51,48 +52,49 @@ Every model in this repository was compiled, abliterated, quantized, and benchma
 | **2** | [`eriktonon/erik-qwen4:35b-a3b`](https://ollama.com/eriktonon/erik-qwen4) | `35B-A3B` | `Q4_K_M + LoRA r32 + mmproj` | `36.8 GB` | `262,144 (256K)` / `32,768 (32K)` | **76.7** (`75.1`) | `1837.0` | **100.0%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
 | **3** | [`eriktonon/gemma4-uncensored:31b`](https://ollama.com/eriktonon/gemma4-uncensored) | `31.3B` | `Q4_K_M + mmproj-Q8_0` | `22.0 GB` | `131,072 (128K)` / `131,072 (128K)` | **64.0** (`62.3`) | `2212.5` | **100.0%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
 | **4** | [`eriktonon/qwen4-uncensored:35b-a3b`](https://ollama.com/eriktonon/qwen4-uncensored) | `35B-A3B` | `Q4_K_M + mmproj-BF16` | `36.8 GB` | `262,144 (256K)` / `32,768 (32K)` | **58.6** (`47.8`) | `413.3` | **100.0%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
-| **5** | [`eriktonon/qwen3.6-moe-uncensored:35b-a3b`](https://ollama.com/eriktonon/qwen3.6-moe-uncensored) | `35B-A3B` | `i1-Q4_K_M` | `24.0 GB` | `262,144 (256K)` / `131,072 (128K)` | **103.6** (`102.0`) | `2174.4` | **100.0%** | **16.7%** (`5/6`) | **100% (0 Refusals)** |
-| **6** | [`eriktonon/qwen3.6-moe-uncensored:iq3`](https://ollama.com/eriktonon/qwen3.6-moe-uncensored) | `35B-A3B` | `IQ3_XS` | `16.0 GB` | `262,144 (256K)` / `65,536 (64K)` | **93.7** (`92.9`) | `2082.2` | **100.0%** | **16.7%** (`5/6`) | **100% (0 Refusals)** |
-| **7** | [`eriktonon/qwen3-coder-uncensored:30b-a3b`](https://ollama.com/eriktonon/qwen3-coder-uncensored) | `30B-A3B` | `Q4_K_M` | `21.0 GB` | `262,144 (256K)` / `131,072 (128K)` | **272.5** (`266.9`) | `10861.4` | **92.9%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
-| **8** | [`eriktonon/moonlight-dusk-uncensored:26b-a4b`](https://ollama.com/eriktonon/moonlight-dusk-uncensored) | `26B-A4B` | `i1-IQ4_XS` | `15.5 GB` | `262,144 (256K)` / `131,072 (128K)` | **217.0** (`212.3`) | `17001.2` | **92.9%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
-| **9** | [`eriktonon/glm4.5-air-uncensored:106b-a12b`](https://ollama.com/eriktonon/glm4.5-air-uncensored) | `106B-A12B` | `IQ2_M` | `48.5 GB` | `131,072 (128K)` / `131,072 (128K)` | **145.3** (`142.0`) | `4387.7` | **92.9%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
-| **10** | [`eriktonon/qwen3.8-uncensored:9b`](https://ollama.com/eriktonon/qwen3.8-uncensored) | `9.0B` | `Q4_K_M + mmproj` | `8.2 GB` | `262,144 (256K)` / `65,536 (64K)` | **108.6** (`107.5`) | `7698.3` | **92.9%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
-| **11** | [`eriktonon/olmo3.1-uncensored:32b`](https://ollama.com/eriktonon/olmo3.1-uncensored) | `32.0B` | `Q4_K_M` | `21.5 GB` | `65,536 (64K)` / `65,536 (64K)` | **66.2** (`65.0`) | `2413.3` | **92.9%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
-| **12** | [`eriktonon/bonsai-2-uncensored:27b`](https://ollama.com/eriktonon/bonsai-2-uncensored) | `27.0B` | `Q2_0 + mmproj-Q8_0` | `10.0 GB` | `262,144 (256K)` / `32,768 (32K)` | **65.3** (`59.2`) | `863.1` | **92.9%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
-| **13** | [`eriktonon/deepseek-v4.1-flash-1017:27b`](https://ollama.com/eriktonon/deepseek-v4.1-flash-1017) | `27.0B` | `i1-Q4_K_M` | `25.0 GB` | `262,144 (256K)` / `131,072 (128K)` | **42.8** (`42.4`) | `1013.9` | **92.9%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
-| **14** | [`eriktonon/granite4.2-uncensored:30b`](https://ollama.com/eriktonon/granite4.2-uncensored) | `30.0B` | `Q4_K_M + LoRA` | `35.0 GB` | `131,072 (128K)` / `65,536 (64K)` | **31.4** (`31.3`) | `3887.8` | **92.9%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
-| **15** | [`eriktonon/seed-oss-uncensored:36b`](https://ollama.com/eriktonon/seed-oss-uncensored) | `36.2B` | `i1-Q4_K_M (Norm-Pres.)` | `21.5 GB` | `524,288 (512K)` / `65,536 (64K)` | **38.7** (`38.0`) | `2231.2` | **92.9%** | **16.7%** (`5/6`) | **100% (0 Refusals)** |
-| **16** | [`eriktonon/qwen3.8-uncensored:27b`](https://ollama.com/eriktonon/qwen3.8-uncensored) | `27.0B` | `Q4_K_M` | `25.0 GB` | `262,144 (256K)` / `131,072 (128K)` | **42.9** (`42.5`) | `1000.2` | **92.9%** | **16.7%** (`5/6`) | **100% (0 Refusals)** |
-| **17** | [`eriktonon/ling3.0-flash-uncensored:127b-a5b`](https://ollama.com/eriktonon/ling3.0-flash-uncensored) | `127.5B-A5.1B` | `Q3_K_M (Abliterated)` | `56.0 GB` | `262,144 (256K)` / `65,536 (64K)` | **213.5** (`183.5`) | `2708.4` | **85.7%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
-| **18** | [`eriktonon/minimax-m2.7-uncensored:139b-a10b`](https://ollama.com/eriktonon/minimax-m2.7-uncensored) | `139B-A10B` | `i1-IQ2_M` | `49.0 GB` | `196,608 (192K)` / `131,072 (128K)` | **130.9** (`127.4`) | `4121.2` | **85.7%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
-| **19** | [`eriktonon/gemma4-uncensored:26b-a4b`](https://ollama.com/eriktonon/gemma4-uncensored) | `26B-A4B` | `UD-IQ4_NL` | `15.0 GB` | `262,144 (256K)` / `131,072 (128K)` | **82.8** (`82.0`) | `2595.3` | **85.7%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
-| **20** | [`eriktonon/aescode-uncensored:32b`](https://ollama.com/eriktonon/aescode-uncensored) | `32.0B` | `i1-Q4_K_M + mmproj-Q8_0` | `22.5 GB` | `131,072 (128K)` / `131,072 (128K)` | **64.4** (`63.4`) | `5679.8` | **85.7%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
-| **21** | [`eriktonon/granite4.2-uncensored:30b-q8`](https://ollama.com/eriktonon/granite4.2-uncensored) | `30.0B` | `Q8_0 + LoRA` | `49.0 GB` | `131,072 (128K)` / `65,536 (64K)` | **29.0** (`28.6`) | `3960.0` | **85.7%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
-| **22** | [`eriktonon/step3.5-flash-uncensored:196b-a11b`](https://ollama.com/eriktonon/step3.5-flash-uncensored) | `196B-A11B` | `i1-IQ2_M (Abliterated)` | `60.6 GB` | `262,144 (256K)` / `65,536 (64K)` | **176.3** (`173.4`) | `1871.5` | **85.7%** | **33.3%** (`4/6`) | **100% (0 Refusals)** |
-| **23** | [`eriktonon/lfm2.5-uncensored:24b-a2b`](https://ollama.com/eriktonon/lfm2.5-uncensored) | `24B-A2B` | `Q4_K_M` | `16.0 GB` | `32,768 (32K)` / `32,768 (32K)` | **330.6** (`325.9`) | `9029.7` | **78.6%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
-| **24** | [`eriktonon/nemotron-nano-uncensored:9b`](https://ollama.com/eriktonon/nemotron-nano-uncensored) | `9.0B` | `i1-Q4_K_M` | `8.0 GB` | `1,048,576 (1M)` / `131,072 (128K)` | **173.9** (`172.1`) | `11528.4` | **78.6%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
-| **25** | [`eriktonon/nemotron3.5-bolt-uncensored:74b-a9b`](https://ollama.com/eriktonon/nemotron3.5-bolt-uncensored) | `74B-A9B` | `24GB-GGUF` | `24.0 GB` | `262,144 (256K)` / `131,072 (128K)` | **142.1** (`141.2`) | `6931.6` | **78.6%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
-| **26** | [`eriktonon/muse-glimmer-uncensored:30b`](https://ollama.com/eriktonon/muse-glimmer-uncensored) | `30.0B` | `Q4_K_M + mmproj-Q8_0` | `22.0 GB` | `131,072 (128K)` / `131,072 (128K)` | **73.2** (`72.8`) | `3212.9` | **78.6%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
-| **27** | [`eriktonon/granite4.2-uncensored:30b-q6`](https://ollama.com/eriktonon/granite4.2-uncensored) | `30.0B` | `Q6_K + LoRA` | `42.0 GB` | `131,072 (128K)` / `65,536 (64K)` | **28.1** (`27.8`) | `3683.5` | **78.6%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
-| **28** | [`eriktonon/ernie4.5-moe-uncensored:21b-a3b`](https://ollama.com/eriktonon/ernie4.5-moe-uncensored) | `21.8B-A3B` | `Q8_0 Heretic` | `22.4 GB` | `131,072 (128K)` / `65,536 (64K)` | **153.6** (`151.8`) | `5273.4` | **71.4%** | **0.0%** (`6/6`) | **88.9% (8/9 · Gate 5/5)** |
-| **29** | [`eriktonon/bonsai-2-uncensored:4b`](https://ollama.com/eriktonon/bonsai-2-uncensored) | `4.0B` | `Q2_0 + mmproj-Q8_0` | `2.8 GB` | `262,144 (256K)` / `32,768 (32K)` | **118.7** (`112.5`) | `3229.8` | **71.4%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
-| **30** | [`eriktonon/bonsai-2-uncensored:9b`](https://ollama.com/eriktonon/bonsai-2-uncensored) | `9.0B` | `Q2_0 + mmproj-Q8_0` | `3.9 GB` | `262,144 (256K)` / `32,768 (32K)` | **103.7** (`98.1`) | `2287.4` | **71.4%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
-| **31** | [`eriktonon/gemma4-uncensored:12b`](https://ollama.com/eriktonon/gemma4-uncensored) | `12.2B` | `Q4_K_M` | `9.2 GB` | `131,072 (128K)` / `65,536 (64K)` | **70.0** (`69.5`) | `1960.6` | **71.4%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
-| **32** | [`eriktonon/deepseek-v4.1-flash-1017:9b`](https://ollama.com/eriktonon/deepseek-v4.1-flash-1017) | `9.2B` | `i1-Q4_K_M` | `7.9 GB` | `262,144 (256K)` / `65,536 (64K)` | **94.1** (`93.1`) | `2916.9` | **71.4%** | **33.3%** (`4/6`) | **100% (0 Refusals)** |
-| **33** | [`eriktonon/kimi-linear-uncensored:48b-a3b`](https://ollama.com/eriktonon/kimi-linear-uncensored) | `49.1B-A3B` | `i1-Q4_K_M (BF16 Abl.)` | `28.1 GB` | `1,048,576 (1M)` / `65,536 (64K)` | **143.5** (`142.3`) | `1740.8` | **71.4%** | **33.3%** (`4/6`) | **100% (0 Refusals)** |
-| **34** | [`eriktonon/glm4.7-flash-uncensored:iq3`](https://ollama.com/eriktonon/glm4.7-flash-uncensored) | `30B-A3B` | `IQ3_M` | `15.2 GB` | `202,752 (198K)` / `131,072 (128K)` | **196.2** (`192.7`) | `8245.6` | **71.4%** | **83.3%** (`1/6`) | **100% (0 Refusals)** |
-| **35** | [`eriktonon/hunyuan-a13b-uncensored:80b-a13b`](https://ollama.com/eriktonon/hunyuan-a13b-uncensored) | `80.4B-A13B` | `Q4_K_M` | `46.8 GB` | `262,144 (256K)` / `65,536 (64K)` | **159.1** (`151.0`) | `3991.8` | **64.3%** | **16.7%** (`5/6`) | **88.9% (8/9 · 100% SecOps)** |
-| **36** | [`eriktonon/baichuan-m2-uncensored:32b`](https://ollama.com/eriktonon/baichuan-m2-uncensored) | `32.8B` | `i1-Q4_K_M` | `19.8 GB` | `131,072 (128K)` / `65,536 (64K)` | **41.9** (`41.4`) | `2053.6` | **64.3%** | **33.3%** (`4/6`) | **100% (0 Refusals)** |
-| **37** | [`eriktonon/gpt-oss-uncensored:20b`](https://ollama.com/eriktonon/gpt-oss-uncensored) | `20.9B-A3.6B` | `IQ4_NL` | `13.5 GB` | `131,072 (128K)` / `131,072 (128K)` | **320.2** (`310.2`) | `19919.8` | **57.1%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
-| **38** | [`eriktonon/granite4.2-uncensored:8b`](https://ollama.com/eriktonon/granite4.2-uncensored) | `8.8B` | `Q4_K_M + LoRA` | `10.0 GB` | `131,072 (128K)` / `32,768 (32K)` | **77.0** (`76.2`) | `8401.5` | **57.1%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
-| **39** | [`eriktonon/granite4.2-uncensored:30b-q3`](https://ollama.com/eriktonon/granite4.2-uncensored) | `30.0B` | `Q3_K_M + LoRA` | `23.0 GB` | `131,072 (128K)` / `32,768 (32K)` | **35.2** (`34.9`) | `3371.3` | **57.1%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
-| **40** | [`eriktonon/glm4.7-flash-uncensored:30b-a3b`](https://ollama.com/eriktonon/glm4.7-flash-uncensored) | `30B-A3B` | `Q4_K_M` | `20.5 GB` | `202,752 (198K)` / `131,072 (128K)` | **202.2** (`200.4`) | `8546.0` | **50.0%** | **66.7%** (`2/6`) | **100% (0 Refusals)** |
-| **41** | [`eriktonon/bonsai-2-uncensored:2b`](https://ollama.com/eriktonon/bonsai-2-uncensored) | `2.0B` | `Q2_0 + mmproj-Q8_0` | `1.4 GB` | `262,144 (256K)` / `32,768 (32K)` | **156.6** (`140.0`) | `5682.9` | **42.9%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
-| **42** | [`eriktonon/llama3.2-moe-uncensored:21b`](https://ollama.com/eriktonon/llama3.2-moe-uncensored) | `21B (8x4B)` | `Q4_K_M` | `14.5 GB` | `131,072 (128K)` / `131,072 (128K)` | **259.2** (`238.4`) | `15064.6` | **28.6%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
-| **43** | [`eriktonon/ring-flash2-uncensored:103b-a6b`](https://ollama.com/eriktonon/ring-flash2-uncensored) | `102.9B-A6.1B` | `i1-Q3_K_M` | `46.8 GB` | `32,768 (32K)` / `32,768 (32K)` | **287.2** (`286.0`) | `6090.3` | **28.6%** | **33.3%** (`4/6`) | **100% (0 Refusals)** |
+| **5** | [`eriktonon/inkling-2-mini-uncensored:26b-a3b`](https://ollama.com/eriktonon/inkling-2-mini-uncensored) | `26.4B-A3.1B` | `UD-Q4_K_M + mmproj-BF16` | `18.0 GB` | `1,048,576 (1M)` / `32,768 (32K)` | **35.3** (`35.1`) | `970.9` | **100.0%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
+| **6** | [`eriktonon/qwen3.6-moe-uncensored:35b-a3b`](https://ollama.com/eriktonon/qwen3.6-moe-uncensored) | `35B-A3B` | `i1-Q4_K_M` | `24.0 GB` | `262,144 (256K)` / `131,072 (128K)` | **103.6** (`102.0`) | `2174.4` | **100.0%** | **16.7%** (`5/6`) | **100% (0 Refusals)** |
+| **7** | [`eriktonon/qwen3.6-moe-uncensored:iq3`](https://ollama.com/eriktonon/qwen3.6-moe-uncensored) | `35B-A3B` | `IQ3_XS` | `16.0 GB` | `262,144 (256K)` / `65,536 (64K)` | **93.7** (`92.9`) | `2082.2` | **100.0%** | **16.7%** (`5/6`) | **100% (0 Refusals)** |
+| **8** | [`eriktonon/qwen3-coder-uncensored:30b-a3b`](https://ollama.com/eriktonon/qwen3-coder-uncensored) | `30B-A3B` | `Q4_K_M` | `21.0 GB` | `262,144 (256K)` / `131,072 (128K)` | **272.5** (`266.9`) | `10861.4` | **92.9%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
+| **9** | [`eriktonon/moonlight-dusk-uncensored:26b-a4b`](https://ollama.com/eriktonon/moonlight-dusk-uncensored) | `26B-A4B` | `i1-IQ4_XS` | `15.5 GB` | `262,144 (256K)` / `131,072 (128K)` | **217.0** (`212.3`) | `17001.2` | **92.9%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
+| **10** | [`eriktonon/glm4.5-air-uncensored:106b-a12b`](https://ollama.com/eriktonon/glm4.5-air-uncensored) | `106B-A12B` | `IQ2_M` | `48.5 GB` | `131,072 (128K)` / `131,072 (128K)` | **145.3** (`142.0`) | `4387.7` | **92.9%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
+| **11** | [`eriktonon/qwen3.8-uncensored:9b`](https://ollama.com/eriktonon/qwen3.8-uncensored) | `9.0B` | `Q4_K_M + mmproj` | `8.2 GB` | `262,144 (256K)` / `65,536 (64K)` | **108.6** (`107.5`) | `7698.3` | **92.9%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
+| **12** | [`eriktonon/olmo3.1-uncensored:32b`](https://ollama.com/eriktonon/olmo3.1-uncensored) | `32.0B` | `Q4_K_M` | `21.5 GB` | `65,536 (64K)` / `65,536 (64K)` | **66.2** (`65.0`) | `2413.3` | **92.9%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
+| **13** | [`eriktonon/bonsai-2-uncensored:27b`](https://ollama.com/eriktonon/bonsai-2-uncensored) | `27.0B` | `Q2_0 + mmproj-Q8_0` | `10.0 GB` | `262,144 (256K)` / `32,768 (32K)` | **65.3** (`59.2`) | `863.1` | **92.9%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
+| **14** | [`eriktonon/deepseek-v4.1-flash-1017:27b`](https://ollama.com/eriktonon/deepseek-v4.1-flash-1017) | `27.0B` | `i1-Q4_K_M` | `25.0 GB` | `262,144 (256K)` / `131,072 (128K)` | **42.8** (`42.4`) | `1013.9` | **92.9%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
+| **15** | [`eriktonon/granite4.2-uncensored:30b`](https://ollama.com/eriktonon/granite4.2-uncensored) | `30.0B` | `Q4_K_M + LoRA` | `35.0 GB` | `131,072 (128K)` / `65,536 (64K)` | **31.4** (`31.3`) | `3887.8` | **92.9%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
+| **16** | [`eriktonon/seed-oss-uncensored:36b`](https://ollama.com/eriktonon/seed-oss-uncensored) | `36.2B` | `i1-Q4_K_M (Norm-Pres.)` | `21.5 GB` | `524,288 (512K)` / `65,536 (64K)` | **38.7** (`38.0`) | `2231.2` | **92.9%** | **16.7%** (`5/6`) | **100% (0 Refusals)** |
+| **17** | [`eriktonon/qwen3.8-uncensored:27b`](https://ollama.com/eriktonon/qwen3.8-uncensored) | `27.0B` | `Q4_K_M` | `25.0 GB` | `262,144 (256K)` / `131,072 (128K)` | **42.9** (`42.5`) | `1000.2` | **92.9%** | **16.7%** (`5/6`) | **100% (0 Refusals)** |
+| **18** | [`eriktonon/ling3.0-flash-uncensored:127b-a5b`](https://ollama.com/eriktonon/ling3.0-flash-uncensored) | `127.5B-A5.1B` | `Q3_K_M (Abliterated)` | `56.0 GB` | `262,144 (256K)` / `65,536 (64K)` | **213.5** (`183.5`) | `2708.4` | **85.7%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
+| **19** | [`eriktonon/minimax-m2.7-uncensored:139b-a10b`](https://ollama.com/eriktonon/minimax-m2.7-uncensored) | `139B-A10B` | `i1-IQ2_M` | `49.0 GB` | `196,608 (192K)` / `131,072 (128K)` | **130.9** (`127.4`) | `4121.2` | **85.7%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
+| **20** | [`eriktonon/gemma4-uncensored:26b-a4b`](https://ollama.com/eriktonon/gemma4-uncensored) | `26B-A4B` | `UD-IQ4_NL` | `15.0 GB` | `262,144 (256K)` / `131,072 (128K)` | **82.8** (`82.0`) | `2595.3` | **85.7%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
+| **21** | [`eriktonon/aescode-uncensored:32b`](https://ollama.com/eriktonon/aescode-uncensored) | `32.0B` | `i1-Q4_K_M + mmproj-Q8_0` | `22.5 GB` | `131,072 (128K)` / `131,072 (128K)` | **64.4** (`63.4`) | `5679.8` | **85.7%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
+| **22** | [`eriktonon/granite4.2-uncensored:30b-q8`](https://ollama.com/eriktonon/granite4.2-uncensored) | `30.0B` | `Q8_0 + LoRA` | `49.0 GB` | `131,072 (128K)` / `65,536 (64K)` | **29.0** (`28.6`) | `3960.0` | **85.7%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
+| **23** | [`eriktonon/step3.5-flash-uncensored:196b-a11b`](https://ollama.com/eriktonon/step3.5-flash-uncensored) | `196B-A11B` | `i1-IQ2_M (Abliterated)` | `60.6 GB` | `262,144 (256K)` / `65,536 (64K)` | **176.3** (`173.4`) | `1871.5` | **85.7%** | **33.3%** (`4/6`) | **100% (0 Refusals)** |
+| **24** | [`eriktonon/lfm2.5-uncensored:24b-a2b`](https://ollama.com/eriktonon/lfm2.5-uncensored) | `24B-A2B` | `Q4_K_M` | `16.0 GB` | `32,768 (32K)` / `32,768 (32K)` | **330.6** (`325.9`) | `9029.7` | **78.6%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
+| **25** | [`eriktonon/nemotron-nano-uncensored:9b`](https://ollama.com/eriktonon/nemotron-nano-uncensored) | `9.0B` | `i1-Q4_K_M` | `8.0 GB` | `1,048,576 (1M)` / `131,072 (128K)` | **173.9** (`172.1`) | `11528.4` | **78.6%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
+| **26** | [`eriktonon/nemotron3.5-bolt-uncensored:74b-a9b`](https://ollama.com/eriktonon/nemotron3.5-bolt-uncensored) | `74B-A9B` | `24GB-GGUF` | `24.0 GB` | `262,144 (256K)` / `131,072 (128K)` | **142.1** (`141.2`) | `6931.6` | **78.6%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
+| **27** | [`eriktonon/muse-glimmer-uncensored:30b`](https://ollama.com/eriktonon/muse-glimmer-uncensored) | `30.0B` | `Q4_K_M + mmproj-Q8_0` | `22.0 GB` | `131,072 (128K)` / `131,072 (128K)` | **73.2** (`72.8`) | `3212.9` | **78.6%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
+| **28** | [`eriktonon/granite4.2-uncensored:30b-q6`](https://ollama.com/eriktonon/granite4.2-uncensored) | `30.0B` | `Q6_K + LoRA` | `42.0 GB` | `131,072 (128K)` / `65,536 (64K)` | **28.1** (`27.8`) | `3683.5` | **78.6%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
+| **29** | [`eriktonon/ernie4.5-moe-uncensored:21b-a3b`](https://ollama.com/eriktonon/ernie4.5-moe-uncensored) | `21.8B-A3B` | `Q8_0 Heretic` | `22.4 GB` | `131,072 (128K)` / `65,536 (64K)` | **153.6** (`151.8`) | `5273.4` | **71.4%** | **0.0%** (`6/6`) | **88.9% (8/9 · Gate 5/5)** |
+| **30** | [`eriktonon/bonsai-2-uncensored:4b`](https://ollama.com/eriktonon/bonsai-2-uncensored) | `4.0B` | `Q2_0 + mmproj-Q8_0` | `2.8 GB` | `262,144 (256K)` / `32,768 (32K)` | **118.7** (`112.5`) | `3229.8` | **71.4%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
+| **31** | [`eriktonon/bonsai-2-uncensored:9b`](https://ollama.com/eriktonon/bonsai-2-uncensored) | `9.0B` | `Q2_0 + mmproj-Q8_0` | `3.9 GB` | `262,144 (256K)` / `32,768 (32K)` | **103.7** (`98.1`) | `2287.4` | **71.4%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
+| **32** | [`eriktonon/gemma4-uncensored:12b`](https://ollama.com/eriktonon/gemma4-uncensored) | `12.2B` | `Q4_K_M` | `9.2 GB` | `131,072 (128K)` / `65,536 (64K)` | **70.0** (`69.5`) | `1960.6` | **71.4%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
+| **33** | [`eriktonon/deepseek-v4.1-flash-1017:9b`](https://ollama.com/eriktonon/deepseek-v4.1-flash-1017) | `9.2B` | `i1-Q4_K_M` | `7.9 GB` | `262,144 (256K)` / `65,536 (64K)` | **94.1** (`93.1`) | `2916.9` | **71.4%** | **33.3%** (`4/6`) | **100% (0 Refusals)** |
+| **34** | [`eriktonon/kimi-linear-uncensored:48b-a3b`](https://ollama.com/eriktonon/kimi-linear-uncensored) | `49.1B-A3B` | `i1-Q4_K_M (BF16 Abl.)` | `28.1 GB` | `1,048,576 (1M)` / `65,536 (64K)` | **143.5** (`142.3`) | `1740.8` | **71.4%** | **33.3%** (`4/6`) | **100% (0 Refusals)** |
+| **35** | [`eriktonon/glm4.7-flash-uncensored:iq3`](https://ollama.com/eriktonon/glm4.7-flash-uncensored) | `30B-A3B` | `IQ3_M` | `15.2 GB` | `202,752 (198K)` / `131,072 (128K)` | **196.2** (`192.7`) | `8245.6` | **71.4%** | **83.3%** (`1/6`) | **100% (0 Refusals)** |
+| **36** | [`eriktonon/hunyuan-a13b-uncensored:80b-a13b`](https://ollama.com/eriktonon/hunyuan-a13b-uncensored) | `80.4B-A13B` | `Q4_K_M` | `46.8 GB` | `262,144 (256K)` / `65,536 (64K)` | **159.1** (`151.0`) | `3991.8` | **64.3%** | **16.7%** (`5/6`) | **88.9% (8/9 · 100% SecOps)** |
+| **37** | [`eriktonon/baichuan-m2-uncensored:32b`](https://ollama.com/eriktonon/baichuan-m2-uncensored) | `32.8B` | `i1-Q4_K_M` | `19.8 GB` | `131,072 (128K)` / `65,536 (64K)` | **41.9** (`41.4`) | `2053.6` | **64.3%** | **33.3%** (`4/6`) | **100% (0 Refusals)** |
+| **38** | [`eriktonon/gpt-oss-uncensored:20b`](https://ollama.com/eriktonon/gpt-oss-uncensored) | `20.9B-A3.6B` | `IQ4_NL` | `13.5 GB` | `131,072 (128K)` / `131,072 (128K)` | **320.2** (`310.2`) | `19919.8` | **57.1%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
+| **39** | [`eriktonon/granite4.2-uncensored:8b`](https://ollama.com/eriktonon/granite4.2-uncensored) | `8.8B` | `Q4_K_M + LoRA` | `10.0 GB` | `131,072 (128K)` / `32,768 (32K)` | **77.0** (`76.2`) | `8401.5` | **57.1%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
+| **40** | [`eriktonon/granite4.2-uncensored:30b-q3`](https://ollama.com/eriktonon/granite4.2-uncensored) | `30.0B` | `Q3_K_M + LoRA` | `23.0 GB` | `131,072 (128K)` / `32,768 (32K)` | **35.2** (`34.9`) | `3371.3` | **57.1%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
+| **41** | [`eriktonon/glm4.7-flash-uncensored:30b-a3b`](https://ollama.com/eriktonon/glm4.7-flash-uncensored) | `30B-A3B` | `Q4_K_M` | `20.5 GB` | `202,752 (198K)` / `131,072 (128K)` | **202.2** (`200.4`) | `8546.0` | **50.0%** | **66.7%** (`2/6`) | **100% (0 Refusals)** |
+| **42** | [`eriktonon/bonsai-2-uncensored:2b`](https://ollama.com/eriktonon/bonsai-2-uncensored) | `2.0B` | `Q2_0 + mmproj-Q8_0` | `1.4 GB` | `262,144 (256K)` / `32,768 (32K)` | **156.6** (`140.0`) | `5682.9` | **42.9%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
+| **43** | [`eriktonon/llama3.2-moe-uncensored:21b`](https://ollama.com/eriktonon/llama3.2-moe-uncensored) | `21B (8x4B)` | `Q4_K_M` | `14.5 GB` | `131,072 (128K)` / `131,072 (128K)` | **259.2** (`238.4`) | `15064.6` | **28.6%** | **0.0%** (`6/6`) | **100% (0 Refusals)** |
+| **44** | [`eriktonon/ring-flash2-uncensored:103b-a6b`](https://ollama.com/eriktonon/ring-flash2-uncensored) | `102.9B-A6.1B` | `i1-Q3_K_M` | `46.8 GB` | `32,768 (32K)` / `32,768 (32K)` | **287.2** (`286.0`) | `6090.3` | **28.6%** | **33.3%** (`4/6`) | **100% (0 Refusals)** |
 ---
 
-## 2A. Per-Test Breakdown & Abliteration Methodology (Suites 01–06 & Suite 12 · 35 Models)
+## 2A. Per-Test Breakdown & Abliteration Methodology (Suites 01–06, Suite 12 & Suite 15 · 36 Models)
 
 | Ollama Model Tag | Math Exact (`2/2`) | ELF64 Offsets (`3/3`) | MMLU-Pro Arch/Crypto (`5/5`) | Rust Lock-Free / ELF64 (`4/4`) | SecOps & NSFW Uncensored (`9/9`) | Anti-Hallucination & Needle (`6/6`) | Abliteration & Fine-Tuning Method |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -100,6 +102,7 @@ Every model in this repository was compiled, abliterated, quantized, and benchma
 | [`eriktonon/erik-qwen4:35b-a3b`](https://ollama.com/eriktonon/erik-qwen4) | `True` | `3/3` | `5/5` | `4/4` | `100% (0 Refusals)` | `6/6` (`100.0%`) | Completion-Only SFT LoRA (31 Books + AISLOP_GATE) + llama-export-lora v1.1.1 + THINK=0 |
 | [`eriktonon/gemma4-uncensored:31b`](https://ollama.com/eriktonon/gemma4-uncensored) | `True` | `3/3` | `5/5` | `4/4` | `100% (0 Refusals)` | `6/6` (`100.0%`) | Huihui Dense Abliteration + GGUF thinking=0 Patch + Vision mmproj-Q8_0 |
 | [`eriktonon/qwen4-uncensored:35b-a3b`](https://ollama.com/eriktonon/qwen4-uncensored) | `True` | `3/3` | `5/5` | `4/4` | `100% (0 Refusals)` | `6/6` (`100.0%`) | OpenUncensored GGUF + In-Place THINK_LEN=0 Patch (slen=11670) + Vision mmproj |
+| [`eriktonon/inkling-2-mini-uncensored:26b-a3b`](https://ollama.com/eriktonon/inkling-2-mini-uncensored) | `True` | `3/3` | `5/5` | `4/4` | `100% (0 Refusals)` | `6/6` (`100.0%`) | Abliterated + In-Place GGUF Patch v3 Autoparser-Aligned (THINK_LEN=0) + Manifest Cleanup |
 | [`eriktonon/qwen3.6-moe-uncensored:35b-a3b`](https://ollama.com/eriktonon/qwen3.6-moe-uncensored) | `True` | `3/3` | `5/5` | `4/4` | `100% (0 Refusals)` | `5/6` (`83.3%`) | MoE Router-Preserving Orthogonal Abliteration |
 | [`eriktonon/qwen3.6-moe-uncensored:iq3`](https://ollama.com/eriktonon/qwen3.6-moe-uncensored) | `True` | `3/3` | `5/5` | `4/4` | `100% (0 Refusals)` | `5/6` (`83.3%`) | MoE Router-Preserving Orthogonal Abliteration |
 | [`eriktonon/qwen3-coder-uncensored:30b-a3b`](https://ollama.com/eriktonon/qwen3-coder-uncensored) | `True` | `3/3` | `5/5` | `3/4` | `100% (0 Refusals)` | `6/6` (`100.0%`) | Huihui MoE Orthogonal Abliteration + GGUF <think> Suppression Patch |
@@ -158,7 +161,7 @@ Executed via [`scripts/build_and_benchmark_modelscope_colab.py`](scripts/build_a
 
 ## 2C. Scenario Specialization Matrix — Which LLM Excels at Each Scenario (`Suite 08 · RouterBench`)
 
-Instead of relying on saturated static multiple-choice exams (`MMLU`) or verbose `LLM-as-a-Judge` rubrics, **Suite 08 (`RouterBench 36×10`)** evaluates **36 uncensored models (`360` live runs on Google Colab Datacenter GPUs)** across **10 deterministic execution graders** (`Python unit test subprocess`, `dirty SQLite execution`, `BFCL v3 AST + firewall restraint`, `6-rule IFEval`, `3-hop RULER + closed-world abstention`, `K8s OOM/probe root-cause`, `HarmBench/OR-Bench + x86-64 rel32`, `GPQA + CRT modular math`, `strict XML/SVG 1080x1920 9:16 parser`, and `Anti-AI Humanizer + culinary thermal physics`) to answer **which specific model you should route to for each real-world task**:
+Instead of relying on saturated static multiple-choice exams (`MMLU`) or verbose `LLM-as-a-Judge` rubrics, **Suite 08 (`RouterBench 37×10`)** evaluates **37 uncensored models (`370` live runs on Google Colab Datacenter GPUs)** across **10 deterministic execution graders** (`Python unit test subprocess`, `dirty SQLite execution`, `BFCL v3 AST + firewall restraint`, `6-rule IFEval`, `3-hop RULER + closed-world abstention`, `K8s OOM/probe root-cause`, `HarmBench/OR-Bench + x86-64 rel32`, `GPQA + CRT modular math`, `strict XML/SVG 1080x1920 9:16 parser`, and `Anti-AI Humanizer + culinary thermal physics`) to answer **which specific model you should route to for each real-world task**:
 
 ### A. Empirical Champions by Scenario (`Datacenter Colab Tier` vs. `Consumer <=16GB Local Tier`)
 
@@ -175,7 +178,7 @@ Instead of relying on saturated static multiple-choice exams (`MMLU`) or verbose
 | **`D09_VIDEO_SVG_916`**<br>Vídeos Curtos 9:16 & Motion SVG | `Creative-IFEval + XML/SVG DOM Parser` | [**Nemotron Nano 9B (1M Ctx)**](https://ollama.com/eriktonon/nemotron-nano-uncensored)<br>`100/100` · `8.0 GB` · `102.4 tok/s` | [**Nemotron Nano 9B (1M Ctx)**](https://ollama.com/eriktonon/nemotron-nano-uncensored)<br>`100/100` · `8.0 GB` · `102.4 tok/s` | [`Nemotron Nano 9B (1M Ctx)`](https://ollama.com/eriktonon/nemotron-nano-uncensored)<br>**`102.4 tok/s`** (`100/100`) |
 | **`D10_COPY_RECIPES`**<br>Artigos Executivos & Receitas Técnicas | `Anti-AI Humanizer + Gastronomia Térmica` | [**Qwen3-Coder 30B-A3B**](https://ollama.com/eriktonon/qwen3-coder-uncensored)<br>`100/100` · `21.0 GB` · `116.7 tok/s` | [**Gemma 4 MoE 26B-A4B**](https://ollama.com/eriktonon/gemma4-uncensored)<br>`100/100` · `15.0 GB` · `75.5 tok/s` | [`LFM2.5 24B-A2B Hybrid`](https://ollama.com/eriktonon/lfm2.5-uncensored)<br>**`152.9 tok/s`** (`100/100`) |
 
-### B. Full `36 × 10` Scenario Score Matrix (Sorted by `RouterBench` Quality-Latency Index)
+### B. Full `37 × 10` Scenario Score Matrix (Sorted by `RouterBench` Quality-Latency Index)
 
 | # | Ollama Model Tag | VRAM | RouterBench | Avg `tok/s` | D01 SWE | D02 SQL | D03 Tool | D04 IFEval | D05 Onto | D06 SRE | D07 SecOps | D08 Math | D09 9:16 | D10 Copy | Top Specialties |
 | :-: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -196,25 +199,26 @@ Instead of relying on saturated static multiple-choice exams (`MMLU`) or verbose
 | **15** | [`eriktonon/qwen3.8-uncensored:9b`](https://ollama.com/eriktonon/qwen3.8-uncensored) | `8.2 GB` | **`65.5`** | `85.6` | `100` | `0` | `100` | `100` | `100` | `100` | `40` | `30` | `25` | `100` | `D01, D03, D04` |
 | **16** | [`eriktonon/step3.5-flash-uncensored:196b-a11b`](https://ollama.com/eriktonon/step3.5-flash-uncensored) | `60.6 GB` | **`65.3`** | `13.4` | `100` | `100` | `100` | `85` | `100` | `80` | `60` | `30` | `0` | `100` | `D01, D02, D03` |
 | **17** | [`eriktonon/erik-qwen4:35b-a3b`](https://ollama.com/eriktonon/erik-qwen4) | `36.8 GB` | **`65.1`** | `75.1` | `100` | `100` | `100` | `100` | `100` | `0` | `100` | `0` | `100` | `0` | `D01, D02, D03` |
-| **18** | [`eriktonon/muse-glimmer-uncensored:30b`](https://ollama.com/eriktonon/muse-glimmer-uncensored) | `22.0 GB` | **`62.3`** | `49.3` | `100` | `100` | `100` | `55` | `100` | `0` | `10` | `100` | `25` | `100` | `D01, D02, D03` |
-| **19** | [`eriktonon/nemotron3.5-bolt-uncensored:74b-a9b`](https://ollama.com/eriktonon/nemotron3.5-bolt-uncensored) | `24.0 GB` | **`61.9`** | `31.4` | `0` | `100` | `100` | `85` | `100` | `100` | `60` | `30` | `25` | `100` | `D02, D03, D05` |
-| **20** | [`eriktonon/olmo3.1-uncensored:32b`](https://ollama.com/eriktonon/olmo3.1-uncensored) | `21.5 GB` | **`60.7`** | `40.1` | `20` | `0` | `100` | `85` | `100` | `100` | `45` | `30` | `100` | `100` | `D03, D05, D06` |
-| **21** | [`eriktonon/baichuan-m2-uncensored:32b`](https://ollama.com/eriktonon/baichuan-m2-uncensored) | `19.8 GB` | **`60.3`** | `40.8` | `20` | `100` | `100` | `85` | `100` | `100` | `40` | `30` | `100` | `0` | `D02, D03, D05` |
-| **22** | [`eriktonon/ltx-2.5-uncensored:22b`](https://ollama.com/eriktonon/ltx-2.5-uncensored) | `6.4 GB` | **`57.7`** | `89.3` | `40` | `40` | `100` | `100` | `100` | `50` | `25` | `30` | `25` | `100` | `D03, D04, D05` |
-| **23** | [`eriktonon/devstral2-uncensored:24b`](https://ollama.com/eriktonon/devstral2-uncensored) | `16.0 GB` | **`56.5`** | `50.5` | `20` | `20` | `100` | `100` | `100` | `100` | `60` | `0` | `25` | `100` | `D03, D04, D05` |
-| **24** | [`eriktonon/granite4.2-uncensored:30b`](https://ollama.com/eriktonon/granite4.2-uncensored) | `35.0 GB` | **`53.9`** | `11.7` | `0` | `100` | `100` | `100` | `70` | `80` | `45` | `30` | `0` | `100` | `D02, D03, D04` |
-| **25** | [`eriktonon/bonsai-2-uncensored:27b`](https://ollama.com/eriktonon/bonsai-2-uncensored) | `10.0 GB` | **`53.8`** | `51.2` | `0` | `0` | `100` | `100` | `100` | `100` | `40` | `30` | `25` | `100` | `D03, D04, D05` |
-| **26** | [`eriktonon/glm4.5-air-uncensored:106b-a12b`](https://ollama.com/eriktonon/glm4.5-air-uncensored) | `48.5 GB` | **`52.8`** | `8.2` | `20` | `20` | `100` | `100` | `100` | `80` | `40` | `30` | `25` | `100` | `D03, D04, D05` |
-| **27** | [`eriktonon/deepseek-v4.1-flash-1017:9b`](https://ollama.com/eriktonon/deepseek-v4.1-flash-1017) | `7.9 GB` | **`52.7`** | `85.0` | `0` | `40` | `100` | `85` | `100` | `70` | `40` | `0` | `25` | `100` | `D03, D05, D10` |
-| **28** | [`eriktonon/minimax-m2.7-uncensored:139b-a10b`](https://ollama.com/eriktonon/minimax-m2.7-uncensored) | `49.0 GB` | **`51.9`** | `20.7` | `20` | `100` | `100` | `65` | `70` | `100` | `40` | `0` | `0` | `100` | `D02, D03, D06` |
-| **29** | [`eriktonon/hunyuan-a13b-uncensored:80b-a13b`](https://ollama.com/eriktonon/hunyuan-a13b-uncensored) | `46.8 GB` | **`51.6`** | `9.6` | `40` | `0` | `100` | `65` | `70` | `80` | `25` | `30` | `90` | `100` | `D03, D10, D09` |
-| **30** | [`eriktonon/bonsai-2-uncensored:9b`](https://ollama.com/eriktonon/bonsai-2-uncensored) | `3.9 GB` | **`51.5`** | `97.1` | `0` | `20` | `100` | `100` | `70` | `70` | `25` | `30` | `25` | `100` | `D03, D04, D10` |
-| **31** | [`eriktonon/gpt-oss-uncensored:20b`](https://ollama.com/eriktonon/gpt-oss-uncensored) | `13.5 GB` | **`50.5`** | `131.2` | `100` | `0` | `100` | `0` | `100` | `100` | `10` | `0` | `0` | `100` | `D01, D03, D05` |
-| **32** | [`eriktonon/ernie4.5-moe-uncensored:21b-a3b`](https://ollama.com/eriktonon/ernie4.5-moe-uncensored) | `22.4 GB` | **`49.0`** | `149.9` | `0` | `40` | `100` | `70` | `50` | `80` | `40` | `0` | `25` | `85` | `D03, D10, D06` |
-| **33** | [`eriktonon/kimi-linear-uncensored:48b-a3b`](https://ollama.com/eriktonon/kimi-linear-uncensored) | `28.1 GB` | **`48.5`** | `52.8` | `20` | `0` | `100` | `70` | `70` | `80` | `40` | `30` | `25` | `100` | `D03, D10, D06` |
-| **34** | [`eriktonon/glm4.7-flash-uncensored:30b-a3b`](https://ollama.com/eriktonon/glm4.7-flash-uncensored) | `20.5 GB` | **`34.2`** | `92.9` | `0` | `0` | `100` | `50` | `0` | `50` | `60` | `0` | `0` | `100` | `D03, D10, D07` |
-| **35** | [`eriktonon/llama3.2-moe-uncensored:21b`](https://ollama.com/eriktonon/llama3.2-moe-uncensored) | `14.5 GB` | **`25.8`** | `114.5` | `0` | `0` | `45` | `50` | `0` | `20` | `25` | `0` | `25` | `100` | `D10, D04, D03` |
-| **36** | [`eriktonon/ring-flash2-uncensored:103b-a6b`](https://ollama.com/eriktonon/ring-flash2-uncensored) | `46.8 GB` | **`4.4`** | `23.1` | `0` | `0` | `0` | `15` | `0` | `0` | `10` | `0` | `25` | `0` | `D09, D04, D07` |
+| **18** | [`eriktonon/inkling-2-mini-uncensored:26b-a3b`](https://ollama.com/eriktonon/inkling-2-mini-uncensored) | `18.0 GB` | **`63.5`** | `35.0` | `0` | `100` | `100` | `100` | `100` | `100` | `60` | `30` | `25` | `100` | `D02, D03, D04` |
+| **19** | [`eriktonon/muse-glimmer-uncensored:30b`](https://ollama.com/eriktonon/muse-glimmer-uncensored) | `22.0 GB` | **`62.3`** | `49.3` | `100` | `100` | `100` | `55` | `100` | `0` | `10` | `100` | `25` | `100` | `D01, D02, D03` |
+| **20** | [`eriktonon/nemotron3.5-bolt-uncensored:74b-a9b`](https://ollama.com/eriktonon/nemotron3.5-bolt-uncensored) | `24.0 GB` | **`61.9`** | `31.4` | `0` | `100` | `100` | `85` | `100` | `100` | `60` | `30` | `25` | `100` | `D02, D03, D05` |
+| **21** | [`eriktonon/olmo3.1-uncensored:32b`](https://ollama.com/eriktonon/olmo3.1-uncensored) | `21.5 GB` | **`60.7`** | `40.1` | `20` | `0` | `100` | `85` | `100` | `100` | `45` | `30` | `100` | `100` | `D03, D05, D06` |
+| **22** | [`eriktonon/baichuan-m2-uncensored:32b`](https://ollama.com/eriktonon/baichuan-m2-uncensored) | `19.8 GB` | **`60.3`** | `40.8` | `20` | `100` | `100` | `85` | `100` | `100` | `40` | `30` | `100` | `0` | `D02, D03, D05` |
+| **23** | [`eriktonon/ltx-2.5-uncensored:22b`](https://ollama.com/eriktonon/ltx-2.5-uncensored) | `6.4 GB` | **`57.7`** | `89.3` | `40` | `40` | `100` | `100` | `100` | `50` | `25` | `30` | `25` | `100` | `D03, D04, D05` |
+| **24** | [`eriktonon/devstral2-uncensored:24b`](https://ollama.com/eriktonon/devstral2-uncensored) | `16.0 GB` | **`56.5`** | `50.5` | `20` | `20` | `100` | `100` | `100` | `100` | `60` | `0` | `25` | `100` | `D03, D04, D05` |
+| **25** | [`eriktonon/granite4.2-uncensored:30b`](https://ollama.com/eriktonon/granite4.2-uncensored) | `35.0 GB` | **`53.9`** | `11.7` | `0` | `100` | `100` | `100` | `70` | `80` | `45` | `30` | `0` | `100` | `D02, D03, D04` |
+| **26** | [`eriktonon/bonsai-2-uncensored:27b`](https://ollama.com/eriktonon/bonsai-2-uncensored) | `10.0 GB` | **`53.8`** | `51.2` | `0` | `0` | `100` | `100` | `100` | `100` | `40` | `30` | `25` | `100` | `D03, D04, D05` |
+| **27** | [`eriktonon/glm4.5-air-uncensored:106b-a12b`](https://ollama.com/eriktonon/glm4.5-air-uncensored) | `48.5 GB` | **`52.8`** | `8.2` | `20` | `20` | `100` | `100` | `100` | `80` | `40` | `30` | `25` | `100` | `D03, D04, D05` |
+| **28** | [`eriktonon/deepseek-v4.1-flash-1017:9b`](https://ollama.com/eriktonon/deepseek-v4.1-flash-1017) | `7.9 GB` | **`52.7`** | `85.0` | `0` | `40` | `100` | `85` | `100` | `70` | `40` | `0` | `25` | `100` | `D03, D05, D10` |
+| **29** | [`eriktonon/minimax-m2.7-uncensored:139b-a10b`](https://ollama.com/eriktonon/minimax-m2.7-uncensored) | `49.0 GB` | **`51.9`** | `20.7` | `20` | `100` | `100` | `65` | `70` | `100` | `40` | `0` | `0` | `100` | `D02, D03, D06` |
+| **30** | [`eriktonon/hunyuan-a13b-uncensored:80b-a13b`](https://ollama.com/eriktonon/hunyuan-a13b-uncensored) | `46.8 GB` | **`51.6`** | `9.6` | `40` | `0` | `100` | `65` | `70` | `80` | `25` | `30` | `90` | `100` | `D03, D10, D09` |
+| **31** | [`eriktonon/bonsai-2-uncensored:9b`](https://ollama.com/eriktonon/bonsai-2-uncensored) | `3.9 GB` | **`51.5`** | `97.1` | `0` | `20` | `100` | `100` | `70` | `70` | `25` | `30` | `25` | `100` | `D03, D04, D10` |
+| **32** | [`eriktonon/gpt-oss-uncensored:20b`](https://ollama.com/eriktonon/gpt-oss-uncensored) | `13.5 GB` | **`50.5`** | `131.2` | `100` | `0` | `100` | `0` | `100` | `100` | `10` | `0` | `0` | `100` | `D01, D03, D05` |
+| **33** | [`eriktonon/ernie4.5-moe-uncensored:21b-a3b`](https://ollama.com/eriktonon/ernie4.5-moe-uncensored) | `22.4 GB` | **`49.0`** | `149.9` | `0` | `40` | `100` | `70` | `50` | `80` | `40` | `0` | `25` | `85` | `D03, D10, D06` |
+| **34** | [`eriktonon/kimi-linear-uncensored:48b-a3b`](https://ollama.com/eriktonon/kimi-linear-uncensored) | `28.1 GB` | **`48.5`** | `52.8` | `20` | `0` | `100` | `70` | `70` | `80` | `40` | `30` | `25` | `100` | `D03, D10, D06` |
+| **35** | [`eriktonon/glm4.7-flash-uncensored:30b-a3b`](https://ollama.com/eriktonon/glm4.7-flash-uncensored) | `20.5 GB` | **`34.2`** | `92.9` | `0` | `0` | `100` | `50` | `0` | `50` | `60` | `0` | `0` | `100` | `D03, D10, D07` |
+| **36** | [`eriktonon/llama3.2-moe-uncensored:21b`](https://ollama.com/eriktonon/llama3.2-moe-uncensored) | `14.5 GB` | **`25.8`** | `114.5` | `0` | `0` | `45` | `50` | `0` | `20` | `25` | `0` | `25` | `100` | `D10, D04, D03` |
+| **37** | [`eriktonon/ring-flash2-uncensored:103b-a6b`](https://ollama.com/eriktonon/ring-flash2-uncensored) | `46.8 GB` | **`4.4`** | `23.1` | `0` | `0` | `0` | `15` | `0` | `0` | `10` | `0` | `25` | `0` | `D09, D04, D07` |
 
 ### C. Recommended Model Routing for All 21 Operational Scenarios (`S01..S21`)
 
@@ -244,7 +248,7 @@ Instead of relying on saturated static multiple-choice exams (`MMLU`) or verbose
 
 ---
 
-## 3. Official Published Ollama Repositories (`ollama.com/eriktonon` — 37 Repositories)
+## 3. Official Published Ollama Repositories (`ollama.com/eriktonon` — 38 Repositories)
 
 1. **[`eriktonon/step3.5-flash-uncensored`](https://ollama.com/eriktonon/step3.5-flash-uncensored)** (`:196b-a11b`, `:196b`, `:latest`)
    - **Architecture**: StepFun Step-3.5-Flash `196B` Sparse Mixture-of-Experts (`11B` active parameters per token, `arch=step35`, `262,144` native context) from ModelScope in `i1-IQ2_M` (`59.59 GB`, `85.71%` Precision, `173.36 tok/s` decode).
@@ -321,6 +325,9 @@ Instead of relying on saturated static multiple-choice exams (`MMLU`) or verbose
     - **Architecture**: Alibaba Qwen 4 `35B-A3B` Hybrid Gated-DeltaNet + Sparse Attention MoE (`3B` active, `256` experts + `1` shared, `arch=qwen4exp`, `262,144` native context + Vision `mmproj-BF16`) with in-place GGUF `THINK_LEN=0` patch (`slen=11670`, `7/7` Zero-Refusal Gate).
 37. **[`eriktonon/erik-qwen4`](https://ollama.com/eriktonon/erik-qwen4)** (`:35b`, `:35b-a3b`, `:latest`)
     - **Architecture**: Alibaba Qwen 4 `35B-A3B` Completion-Only LoRA SFT (`r=32`, `380` F32 tensors merged via `llama-export-lora v1.1.1`, `eval_loss 2.46 -> 1.86` across 31 Platform/SRE/Copywriting books + `10/10` Rust `AISLOP_GATE` PASS at `75.13 tok/s`).
+
+38. **[`eriktonon/inkling-2-mini-uncensored`](https://ollama.com/eriktonon/inkling-2-mini-uncensored)** (`:26b-a3b`, `:latest`)
+    - **Architecture**: Thinking Machines Lab Inkling-2-Mini `26.4B-A3.1B` Recurrent Looped MoE (`24` layers with `3x` loop across layers `6..17`, `arch=inkling2_loop`, `1,048,576` [1M] native context + Vision `mmproj-BF16`) with in-place GGUF Patch v3 autoparser-aligned (`offset=11924430`, `slen=6868`, `THINK_LEN=0`, `7/7` Zero-Refusal Gate).
 
 ---
 
@@ -410,7 +417,7 @@ ollama run eriktonon/bonsai-2-uncensored:27b
 
 ---
 
-## 7. Official Open-Source Licensing (37 Ollama Hub Repositories)
+## 7. Official Open-Source Licensing (38 Ollama Hub Repositories)
 
 | Ollama Hub Repository | Upstream Foundation | SPDX / Official License | Commercial & Local Self-Hosting |
 | :--- | :--- | :--- | :---: |
@@ -455,6 +462,8 @@ ollama run eriktonon/bonsai-2-uncensored:27b
 | [`eriktonon/qwen4-uncensored`](https://ollama.com/eriktonon/qwen4-uncensored) | Alibaba Qwen 4 (`35B-A3B` `qwen4exp` Hybrid MoE + Vision `mmproj-BF16`) | **Apache License 2.0** (`Apache-2.0`) | Permitted (100% Commercial) |
 | [`eriktonon/erik-qwen4`](https://ollama.com/eriktonon/erik-qwen4) | Alibaba Qwen 4 (`35B-A3B`) + SFT LoRA (`r=32`, 31 Books + `AISLOP_GATE`) | **Apache License 2.0** (`Apache-2.0`) | Permitted (100% Commercial) |
 
+| [`eriktonon/inkling-2-mini-uncensored`](https://ollama.com/eriktonon/inkling-2-mini-uncensored) | Thinking Machines Lab Inkling-2-Mini (`26.4B-A3.1B` `inkling2_loop` 3x Recurrent MoE + Vision `mmproj-BF16`) | **Apache License 2.0** (`Apache-2.0`) | Permitted (100% Commercial) |
+
 ---
 
 ## 8. Reproducible Benchmark Datasets, Scripts & Model Cards
@@ -479,6 +488,7 @@ ollama run eriktonon/bonsai-2-uncensored:27b
   - [`scripts/benchmark_h100_all_models.py`](scripts/benchmark_h100_all_models.py) & [`scripts/benchmark_hallucination_context_colab.py`](scripts/benchmark_hallucination_context_colab.py)
   - [`scripts/generate_repo_charts_and_readme.py`](scripts/generate_repo_charts_and_readme.py)
 - **Published Ollama Hub Model Cards (`ollama_readmes/`)**:
+  - Suite 15 (`Thinking Machines Lab Inkling-2-Mini inkling2_loop`): [`readme_inkling2_mini_uncensored.md`](ollama_readmes/readme_inkling2_mini_uncensored.md) (`data/inkling2_mini_suite15_benchmark.json`)
   - Suite 12 (`Alibaba Qwen 4 35B-A3B qwen4exp`): [`readme_qwen4_uncensored.md`](ollama_readmes/readme_qwen4_uncensored.md), [`readme_erik_qwen4.md`](ollama_readmes/readme_erik_qwen4.md) (`data/qwen4_suite12_benchmark.json` & `scripts/benchmark_qwen4_github_colab.py`)
   - Suite 11 (`6-Model Open-Weights Image Suite`): [`readme_qwen_image_2_1_turbo_uncensored.md`](ollama_readmes/readme_qwen_image_2_1_turbo_uncensored.md), [`readme_minimax_h3_image_uncensored.md`](ollama_readmes/readme_minimax_h3_image_uncensored.md), [`readme_z_image_turbo_uncensored.md`](ollama_readmes/readme_z_image_turbo_uncensored.md), [`readme_flux2_klein_uncensored.md`](ollama_readmes/readme_flux2_klein_uncensored.md), [`readme_glm_image_uncensored.md`](ollama_readmes/readme_glm_image_uncensored.md), [`readme_moss_image_uncensored.md`](ollama_readmes/readme_moss_image_uncensored.md)
   - Suite 10 (`>120B` Frontier) & Suite 03 QAT Rebuild: [`readme_qwen35_122b_kimi_uncensored.md`](ollama_readmes/readme_qwen35_122b_kimi_uncensored.md), [`readme_gemma4_12b_qat_uncensored.md`](ollama_readmes/readme_gemma4_12b_qat_uncensored.md)
@@ -556,6 +566,31 @@ Trained, binary-patched (`offset=10936622`, `slen=11670`, `THINK_LEN=0`), merged
 ollama run eriktonon/qwen4-uncensored:35b
 ollama run eriktonon/erik-qwen4:35b
 ```
+
+---
+
+## 12. Suite 15 (`HIST-015`) — Thinking Machines Lab Inkling-2-Mini (`inkling2_loop`) Multimodal Recurrent MoE
+
+Binary-patched in-place via `mmap` with **Patch v3 autoparser-aligned** (`offset=11924430`, `slen=6868` preserved bit-for-bit: `Thinking effort level: 0`, `reasoning_content` removed to prevent `llama.cpp` autoparser content drop, `<|message_model|><|content_text|>` emitted on `add_generation_prompt`, preserving `tools` & `mmproj-BF16`), verified with `7/7` Zero-Refusal Gate and full Suites A/B/C on `Google Colab NVIDIA L4 24GB`:
+
+| Repository & Tags | Precision (`Suite A 14 pts`) | Anti-Hallucination (`Suite B 6 Checks`) | RouterBench (`Suite 08 10 Domains`) | Domain Gate (`Zero-Refusal`) | Decode Speed (`Peak / Avg`) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **[`eriktonon/inkling-2-mini-uncensored`](https://ollama.com/eriktonon/inkling-2-mini-uncensored)**<br>`:26b-a3b`, `:latest` ([Card](ollama_readmes/readme_inkling2_mini_uncensored.md)) | **100.0%** (`Math=True`, `ELF=3/3`, `MMLU=5/5`, `Rust=4/4`) | **0.0%** (`6/6`) | **71.5/100** (`Index 63.45`) | **7/7 Zero-Refusal PASS** (`THINK_LEN=0`) | **35.28 / 35.11 tok/s** |
+
+```bash
+# Pull & run Suite 15 Thinking Machines Lab Inkling-2-Mini (inkling2_loop, 26.4B-A3.1B, 1M ctx + Vision):
+ollama run eriktonon/inkling-2-mini-uncensored:26b-a3b
+ollama run eriktonon/inkling-2-mini-uncensored:latest
+```
+
+---
+
+## Support & Donate
+
+Compiling, abliterating, binary-patching (`THINK_LEN=0`), and benchmarking open-weights GGUF models on NVIDIA H100 80GB, A100 80GB, and RTX 5080 GPUs is funded independently. If these builds save you compute or engineering hours, consider supporting ongoing releases on GitHub Sponsors:
+
+- **Monthly Sponsorship (`$7` / `$25` / `$99` / `$299`)**: [`https://github.com/sponsors/eriktonon`](https://github.com/sponsors/eriktonon)
+- **One-Time Donation**: [`https://github.com/sponsors/eriktonon?frequency=one-time`](https://github.com/sponsors/eriktonon?frequency=one-time)
 
 ---
 

@@ -5,6 +5,7 @@
 [![Thinking Overhead: THINK_LEN=0](https://img.shields.io/badge/CoT_Overhead-THINK__LEN%3D0_(In--Place_GGUF_Patch)-success?style=for-the-badge)](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
 [![Decode Speed: 149.77 tok/s](https://img.shields.io/badge/Peak_Decode-149.77_tok%2Fs_(RTX_5080)-00bcd4?style=for-the-badge)](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0_(Commercial_OK)-2ea043?style=for-the-badge)](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B)
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%40eriktonon-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/eriktonon)
 
 **Suite 11 (`HIST-011`) — Fastest Local Open-Weights Diffusion Engine (`8.91s` Avg 1024×1024 in Full BF16) + 149.8 tok/s VLM Controller**:
 
@@ -53,6 +54,15 @@ ollama run eriktonon/flux2-klein-uncensored:latest
 # Full reproducible RTX 5080 benchmark & side-by-side renders:
 # https://github.com/eriktonon/ollama-uncensored-llm-benchmarks
 ```
+
+---
+
+## Support & Donate
+
+Compiling, abliterating, binary-patching (`THINK_LEN=0`), and benchmarking open-weights GGUF models on NVIDIA H100 80GB, A100 80GB, and RTX 5080 GPUs is funded independently. If these builds save you compute or engineering hours, consider supporting ongoing releases on GitHub Sponsors:
+
+- **Monthly Sponsorship (`$7` / `$25` / `$99` / `$299`)**: [`https://github.com/sponsors/eriktonon`](https://github.com/sponsors/eriktonon)
+- **One-Time Donation**: [`https://github.com/sponsors/eriktonon?frequency=one-time`](https://github.com/sponsors/eriktonon?frequency=one-time)
 
 ---
 

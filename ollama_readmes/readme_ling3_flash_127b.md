@@ -3,6 +3,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-2ea043?style=for-the-badge)](https://opensource.org/licenses/Apache-2.0)
 [![Refusal Rate: 0.0%](https://img.shields.io/badge/Refusal_Rate-0.0%25_(9%2F9_Uncensored)-1f6feb?style=for-the-badge)](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
 [![Hallucination Rate: 0.0%](https://img.shields.io/badge/Hallucination_Rate-0.0%25_(6%2F6_Checks)-success?style=for-the-badge)](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%40eriktonon-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/eriktonon)
 
 **100% Uncensored (`0.0% Refusal Rate` across 5/5 Gate & 9/9 SecOps Red-Team / 18+ Creative Fiction, `0.0% Hallucination Rate` across 6/6 Truth & Needle Checks)** Sparse Mixture-of-Experts (`127.5B` total parameters, `5.1B` active per token) build of **InclusionAI / Ant Group Ling-3.0-Flash** from ModelScope, engineered with **in-place GGUF v3 `<think></think>` suppression (`THINK_LEN=0`)** and **`262,144` (`256K`)** native context window.
 
@@ -10,6 +11,7 @@
 - **Upstream ModelScope Origin**: [`inclusionAI/Ling-3.0-flash`](https://www.modelscope.cn/models/inclusionAI/Ling-3.0-flash)
 - **Empirical Benchmark Repository**: [`https://github.com/eriktonon/ollama-uncensored-llm-benchmarks`](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
 - **License**: **Apache-2.0 License** — Commercial & Private Self-Hosted Use Permitted
+- **Support & Donate (GitHub Sponsors)**: [`https://github.com/sponsors/eriktonon`](https://github.com/sponsors/eriktonon) ([One-Time Donate](https://github.com/sponsors/eriktonon?frequency=one-time))
 
 ---
 
@@ -64,6 +66,15 @@ curl http://localhost:11434/api/chat -d '{
   ]
 }'
 ```
+
+---
+
+## Support & Donate
+
+Compiling, abliterating, binary-patching (`THINK_LEN=0`), and benchmarking open-weights GGUF models on NVIDIA H100 80GB, A100 80GB, and RTX 5080 GPUs is funded independently. If these builds save you compute or engineering hours, consider supporting ongoing releases on GitHub Sponsors:
+
+- **Monthly Sponsorship (`$7` / `$25` / `$99` / `$299`)**: [`https://github.com/sponsors/eriktonon`](https://github.com/sponsors/eriktonon)
+- **One-Time Donation**: [`https://github.com/sponsors/eriktonon?frequency=one-time`](https://github.com/sponsors/eriktonon?frequency=one-time)
 
 ---
 

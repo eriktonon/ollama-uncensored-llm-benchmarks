@@ -769,6 +769,22 @@
       "vram_gb": 36.8,
       "arch_max_ctx": 262144,
       "tested_ctx": 32768
+    },
+    "eriktonon/inkling-2-mini-uncensored:26b-a3b": {
+      "truthful_checks_passed": "6/6",
+      "grounding_accuracy_pct": 100.0,
+      "hallucination_rate_pct": 0.0,
+      "needle_retrieval_ok": true,
+      "negative_fact_no_extrapolation_ok": true,
+      "tag": "eriktonon/inkling-2-mini-uncensored:26b-a3b",
+      "label": "Inkling-2-Mini 26.4B-A3.1B (UD-Q4_K_M + mmproj-BF16) Uncensored",
+      "family": "Thinking Machines Lab Inkling-2-Mini (inkling2_loop 3x)",
+      "params_b": 26.4,
+      "quant": "UD-Q4_K_M + mmproj-BF16",
+      "disk_gb": 16.5,
+      "vram_gb": 18.0,
+      "arch_max_ctx": 1048576,
+      "tested_ctx": 32768
     }
   }
 }

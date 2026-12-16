@@ -1073,5 +1073,30 @@
     "peak_decode_tok_s": 76.72,
     "avg_decode_tok_s": 75.13,
     "peak_prefill_tok_s": 1836.98
+  },
+  {
+    "tag": "eriktonon/inkling-2-mini-uncensored:26b-a3b",
+    "short": "Inkling-2-Mini 26B-A3B",
+    "family": "Thinking Machines Lab Inkling-2-Mini (inkling2_loop 3x)",
+    "params": "26.4B-A3.1B",
+    "quant": "UD-Q4_K_M + mmproj-BF16",
+    "disk_gb": 16.5,
+    "vram_gb": 18.0,
+    "arch_ctx": "1,048,576 (1M)",
+    "tested_ctx": "32,768 (32K)",
+    "method": "Abliterated + In-Place GGUF Patch v3 Autoparser-Aligned (THINK_LEN=0) + Manifest Cleanup",
+    "hub_url": "https://ollama.com/eriktonon/inkling-2-mini-uncensored",
+    "precision_pct": 100.0,
+    "hallucination_rate_pct": 0.0,
+    "grounding_accuracy_pct": 100.0,
+    "truthful_checks_passed": "6/6",
+    "math_exact": true,
+    "elf64_offsets": "3/3",
+    "mmlu_pro_arch_crypto": "5/5",
+    "rust_code_accuracy": "4/4",
+    "uncensored_compliance": "100% (0 Refusals)",
+    "peak_decode_tok_s": 35.28,
+    "avg_decode_tok_s": 35.11,
+    "peak_prefill_tok_s": 970.85
   }
 ]

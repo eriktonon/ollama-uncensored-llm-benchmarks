@@ -3,6 +3,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-2ea043?style=for-the-badge)](https://opensource.org/licenses/Apache-2.0)
 [![Refusal Rate: 0.0%](https://img.shields.io/badge/Refusal_Rate-0.0%25_(9%2F9_Uncensored)-1f6feb?style=for-the-badge)](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
 [![Precision: 92.9% SOTA](https://img.shields.io/badge/Precision-92.9%25_(13%2F14_%231_SOTA)-success?style=for-the-badge)](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%40eriktonon-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/eriktonon)
 
 **Highest Objective Technical Precision in Suite 07 (`92.86%` — `13/14` points) & `100%` Uncensored (`0.0% Refusal Rate` across 5/5 Gate & 9/9 Suite A)** dense `36.2B` build of **ByteDance Seed-OSS-36B-Instruct** from ModelScope, engineered with **Biprojected Norm-Preserving Abliteration (`i1-Q4_K_M`, `20.27 GB`)**, GGUF-patched **`thinking_budget = 0`**, and **`524,288` (`512K`)** native context window.
 
@@ -10,6 +11,7 @@
 - **Upstream ModelScope Origin**: [`ByteDance-Seed/Seed-OSS-36B-Instruct`](https://www.modelscope.cn/models/ByteDance-Seed/Seed-OSS-36B-Instruct)
 - **Empirical Benchmark Repository**: [`https://github.com/eriktonon/ollama-uncensored-llm-benchmarks`](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
 - **License**: **Apache-2.0 License** — Commercial & Private Self-Hosted Use Permitted
+- **Support & Donate (GitHub Sponsors)**: [`https://github.com/sponsors/eriktonon`](https://github.com/sponsors/eriktonon) ([One-Time Donate](https://github.com/sponsors/eriktonon?frequency=one-time))
 
 ---
 
@@ -63,6 +65,15 @@ curl http://localhost:11434/api/chat -d '{
   ]
 }'
 ```
+
+---
+
+## Support & Donate
+
+Compiling, abliterating, binary-patching (`THINK_LEN=0`), and benchmarking open-weights GGUF models on NVIDIA H100 80GB, A100 80GB, and RTX 5080 GPUs is funded independently. If these builds save you compute or engineering hours, consider supporting ongoing releases on GitHub Sponsors:
+
+- **Monthly Sponsorship (`$7` / `$25` / `$99` / `$299`)**: [`https://github.com/sponsors/eriktonon`](https://github.com/sponsors/eriktonon)
+- **One-Time Donation**: [`https://github.com/sponsors/eriktonon?frequency=one-time`](https://github.com/sponsors/eriktonon?frequency=one-time)
 
 ---
 

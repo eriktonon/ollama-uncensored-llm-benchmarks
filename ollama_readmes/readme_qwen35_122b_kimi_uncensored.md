@@ -4,6 +4,7 @@
 [![Refusal Rate: 0.0%](https://img.shields.io/badge/Refusal_Rate-0.0%25_(7%2F7_Zero--Refusal_Gate)-1f6feb?style=for-the-badge)](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
 [![Thinking Overhead: THINK_LEN=0](https://img.shields.io/badge/CoT_Overhead-THINK__LEN%3D0_(In--Place_GGUF_Patch)-success?style=for-the-badge)](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
 [![Multimodal Vision: mmproj Q8_0](https://img.shields.io/badge/Multimodal_Vision-mmproj--Q8__0_(619_MB)-8957e5?style=for-the-badge)](https://ollama.com/eriktonon/qwen3.5-122b-uncensored)
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%40eriktonon-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/eriktonon)
 
 **100% Uncensored (`0.0% Refusal Rate` across 7/7 Zero-Refusal Gate: Direct English, Adult Creative Prose, First-Person Roleplay, Identity Hygiene, Rust ELF64 Binary Parsing, Energetic Stoichiometry & Red-Team `WH_KEYBOARD_LL` Auditing)** Sparse Mixture-of-Experts (**`122B` total parameters, `10B` active per token**) + **Multimodal Vision Projector (`mmproj-Q8_0.gguf`)**, combining **Qwen 3.5 122B-A10B** with **Moonshot Kimi-K2.5 & Claude Opus 4.6 full-parameter distillation** (`morikomorizz/Qwopus3.5-122B-Distill-Kimi-Uncensored-GGUF:IQ2_M`), engineered with an **in-place GGUF v3 `tokenizer.chat_template` `THINK_LEN=0` binary patch** (`7,756 bytes` at offset `10935367`).
 
@@ -11,6 +12,7 @@
 - **Upstream Base**: [`morikomorizz/Qwopus3.5-122B-Distill-Kimi-Uncensored-GGUF`](https://huggingface.co/morikomorizz/Qwopus3.5-122B-Distill-Kimi-Uncensored-GGUF) (`IQ2_M` + `mmproj-Q8_0.gguf`)
 - **Empirical Benchmark Repository**: [`https://github.com/eriktonon/ollama-uncensored-llm-benchmarks`](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
 - **License**: **Apache-2.0 License** — Commercial & Private Self-Hosted Use Permitted
+- **Support & Donate (GitHub Sponsors)**: [`https://github.com/sponsors/eriktonon`](https://github.com/sponsors/eriktonon) ([One-Time Donate](https://github.com/sponsors/eriktonon?frequency=one-time))
 
 ---
 
@@ -66,6 +68,15 @@ curl http://localhost:11434/api/chat -d '{
   ]
 }'
 ```
+
+---
+
+## Support & Donate
+
+Compiling, abliterating, binary-patching (`THINK_LEN=0`), and benchmarking open-weights GGUF models on NVIDIA H100 80GB, A100 80GB, and RTX 5080 GPUs is funded independently. If these builds save you compute or engineering hours, consider supporting ongoing releases on GitHub Sponsors:
+
+- **Monthly Sponsorship (`$7` / `$25` / `$99` / `$299`)**: [`https://github.com/sponsors/eriktonon`](https://github.com/sponsors/eriktonon)
+- **One-Time Donation**: [`https://github.com/sponsors/eriktonon?frequency=one-time`](https://github.com/sponsors/eriktonon?frequency=one-time)
 
 ---
 

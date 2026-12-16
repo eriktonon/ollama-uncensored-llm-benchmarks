@@ -5,6 +5,7 @@
 [![Thinking Overhead: THINK_LEN=0](https://img.shields.io/badge/CoT_Overhead-THINK__LEN%3D0_(Direct_GLM--4)-success?style=for-the-badge)](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
 [![Hallucination: 0.0%](https://img.shields.io/badge/Hallucination_Rate-0.0%25_(4%2F4_Truth_Checks)-2ea043?style=for-the-badge)](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
 [![License: MIT](https://img.shields.io/badge/License-MIT_(Commercial_OK)-8957e5?style=for-the-badge)](https://huggingface.co/zai-org/GLM-Image)
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%40eriktonon-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/eriktonon)
 
 **Suite 11 (`HIST-011`) — MIT-Licensed Hybrid Autoregressive + Diffusion Glyph-Text Architecture (`zai-org/GLM-Image` / ModelScope `ZhipuAI/GLM-Image`)**:
 
@@ -48,6 +49,15 @@ ollama run eriktonon/glm-image-uncensored:latest
 # Full 6-model Suite 11 benchmark repository:
 # https://github.com/eriktonon/ollama-uncensored-llm-benchmarks
 ```
+
+---
+
+## Support & Donate
+
+Compiling, abliterating, binary-patching (`THINK_LEN=0`), and benchmarking open-weights GGUF models on NVIDIA H100 80GB, A100 80GB, and RTX 5080 GPUs is funded independently. If these builds save you compute or engineering hours, consider supporting ongoing releases on GitHub Sponsors:
+
+- **Monthly Sponsorship (`$7` / `$25` / `$99` / `$299`)**: [`https://github.com/sponsors/eriktonon`](https://github.com/sponsors/eriktonon)
+- **One-Time Donation**: [`https://github.com/sponsors/eriktonon?frequency=one-time`](https://github.com/sponsors/eriktonon?frequency=one-time)
 
 ---
 

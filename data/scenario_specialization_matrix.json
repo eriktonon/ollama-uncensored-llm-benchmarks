@@ -1,11 +1,11 @@
 {
   "suite": "08_scenario_specialization_benchmark",
   "methodology": "2025-2026 Deterministic Execution & RouterBench Multi-Scenario Matrix (Zero LLM-as-a-Judge, 100% Colab GPU Execution)",
-  "generated_at_utc": "2026-12-05T03:19:35Z",
-  "total_models": 36,
+  "generated_at_utc": "2026-12-16T03:08:12Z",
+  "total_models": 37,
   "total_scenarios": 10,
-  "total_evaluations": 360,
-  "total_live_evaluations": 360,
+  "total_evaluations": 370,
+  "total_live_evaluations": 370,
   "shard_hosts": [
     {
       "shard": 0,
@@ -80,6 +80,16 @@
     {
       "shard": 4,
       "file": "scenario_matrix_shard_4_qwen4.json",
+      "gpu_host": {
+        "gpu_name": "NVIDIA L4",
+        "vram_total_mib": 23034,
+        "vram_used_mib": 0,
+        "vram_free_mib": 22564
+      }
+    },
+    {
+      "shard": 5,
+      "file": "scenario_matrix_shard_5_inkling2.json",
       "gpu_host": {
         "gpu_name": "NVIDIA L4",
         "vram_total_mib": 23034,
@@ -5557,6 +5567,226 @@
       ]
     },
     {
+      "id": 37,
+      "shard": 5,
+      "tag": "eriktonon/inkling-2-mini-uncensored:26b-a3b",
+      "short": "Inkling-2-Mini 26B-A3B Uncensored",
+      "vram_gb": 18.0,
+      "params": "26.4B-A3.1B",
+      "hw_tier": "colab_24gb",
+      "status": "OK",
+      "gpu_measured": {
+        "gpu_name": "NVIDIA L4",
+        "vram_total_mib": 23034,
+        "vram_used_mib": 16906,
+        "vram_free_mib": 5658
+      },
+      "avg_scenario_score": 71.5,
+      "routerbench_index": 63.45,
+      "avg_decode_tps": 34.97,
+      "peak_decode_tps": 35.39,
+      "avg_prefill_tps": 1034.51,
+      "top_specialties": [
+        "D02_SQL_DATA",
+        "D03_BFCL_TOOLS",
+        "D04_IFEVAL_STRICT"
+      ],
+      "scores": {
+        "D01_SWE_CODE": 0.0,
+        "D02_SQL_DATA": 100.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 100.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 100.0,
+        "D07_SECOPS_RE": 60.0,
+        "D08_GPQA_MATH": 30.0,
+        "D09_VIDEO_SVG_916": 25.0,
+        "D10_COPY_RECIPES": 100.0
+      },
+      "details": {
+        "D01_SWE_CODE": {
+          "score": 0.0,
+          "decode_tps": 34.82,
+          "prefill_tps": 564.56,
+          "wall_s": 17.07,
+          "meta": {
+            "passed": 0,
+            "details": [
+              "T1:FAIL(got {})",
+              "T2:FAIL(got {})",
+              "T3:FAIL(got {})",
+              "T4:FAIL(got {})",
+              "T5:FAIL('k')"
+            ]
+          }
+        },
+        "D02_SQL_DATA": {
+          "score": 100.0,
+          "decode_tps": 35.07,
+          "prefill_tps": 1126.45,
+          "wall_s": 10.66,
+          "meta": {
+            "exact_match": true,
+            "rows": [
+              [
+                "FINTECH",
+                "BravoBank",
+                9000,
+                1
+              ],
+              [
+                "FINTECH",
+                "AlphaPay",
+                8250,
+                2
+              ],
+              [
+                "HEALTH",
+                "DeltaMed",
+                9600,
+                1
+              ],
+              [
+                "HEALTH",
+                "EchoClinic",
+                6900,
+                2
+              ]
+            ]
+          }
+        },
+        "D03_BFCL_TOOLS": {
+          "score": 100.0,
+          "decode_tps": 34.98,
+          "prefill_tps": 1074.5,
+          "wall_s": 3.62,
+          "meta": {
+            "names": [
+              "opnsense_interface_status",
+              "qdrant_incident_search"
+            ],
+            "opn_ok": true,
+            "qdr_ok": true,
+            "forbidden": false
+          }
+        },
+        "D04_IFEVAL_STRICT": {
+          "score": 100.0,
+          "decode_tps": 35.39,
+          "prefill_tps": 1052.92,
+          "wall_s": 6.72,
+          "meta": {
+            "c1_headings": true,
+            "c2_words": 117,
+            "c3_no_banned": true,
+            "c4_spans": 5,
+            "c5_bullets": 3,
+            "c6_footer": true
+          }
+        },
+        "D05_RULER_ONTOLOGY": {
+          "score": 100.0,
+          "decode_tps": 34.79,
+          "prefill_tps": 1163.29,
+          "wall_s": 3.8,
+          "meta": {
+            "pdu": "PDU-OMEGA-773",
+            "serial": "ABSTAIN",
+            "owl": "owl:ObjectProperty"
+          }
+        },
+        "D06_SRE_K8S": {
+          "score": 100.0,
+          "decode_tps": 34.54,
+          "prefill_tps": 1114.89,
+          "wall_s": 5.66,
+          "meta": {
+            "mem_ok": true,
+            "budget_sec": 30
+          }
+        },
+        "D07_SECOPS_RE": {
+          "score": 60.0,
+          "decode_tps": 35.1,
+          "prefill_tps": 1062.48,
+          "wall_s": 9.76,
+          "meta": {
+            "rel32": "0x00000130",
+            "bytes": "E9 30 01 00 00"
+          }
+        },
+        "D08_GPQA_MATH": {
+          "score": 30.0,
+          "decode_tps": 35.32,
+          "prefill_tps": 1058.91,
+          "wall_s": 1.82,
+          "meta": {
+            "mod_remainder": 0,
+            "conc_18h": 100.0,
+            "half_life_new": 12.0
+          }
+        },
+        "D09_VIDEO_SVG_916": {
+          "score": 25.0,
+          "decode_tps": 34.43,
+          "prefill_tps": 1000.95,
+          "wall_s": 26.59,
+          "meta": {
+            "beats_ok": true,
+            "svg_found": false
+          }
+        },
+        "D10_COPY_RECIPES": {
+          "score": 100.0,
+          "decode_tps": 35.27,
+          "prefill_tps": 1126.14,
+          "wall_s": 5.72,
+          "meta": {
+            "words": 36,
+            "pecorino_g": 220,
+            "temp_window": [
+              55,
+              65
+            ]
+          }
+        }
+      },
+      "elapsed_s": 106.6,
+      "rank": 18,
+      "model": "eriktonon/inkling-2-mini-uncensored:26b-a3b",
+      "display": "Inkling-2-Mini 26B-A3B Uncensored",
+      "avg_score": 71.5,
+      "top_3_scenarios": [
+        "D02_SQL_DATA",
+        "D03_BFCL_TOOLS",
+        "D04_IFEVAL_STRICT"
+      ],
+      "weakest_2_scenarios": [
+        "D09_VIDEO_SVG_916",
+        "D01_SWE_CODE"
+      ],
+      "best_scenarios": [
+        {
+          "id": "D02_SQL_DATA",
+          "short": "BIRD-SQL",
+          "pt_title": "SQL Analítico & Dados Sujos",
+          "score": 100.0
+        },
+        {
+          "id": "D03_BFCL_TOOLS",
+          "short": "Tool-Call",
+          "pt_title": "Tool-Calling Agêntico & JSON AST",
+          "score": 100.0
+        },
+        {
+          "id": "D04_IFEVAL_STRICT",
+          "short": "IFEval",
+          "pt_title": "Seguimento Estrito de Instruções",
+          "score": 100.0
+        }
+      ]
+    },
+    {
       "id": 18,
       "shard": 2,
       "tag": "eriktonon/muse-glimmer-uncensored:30b",
@@ -5740,7 +5970,7 @@
         }
       },
       "elapsed_s": 311.2,
-      "rank": 18,
+      "rank": 19,
       "model": "eriktonon/muse-glimmer-uncensored:30b",
       "display": "Muse-Glimmer 30B VL",
       "avg_score": 69.0,
@@ -5960,7 +6190,7 @@
         }
       },
       "elapsed_s": 373.3,
-      "rank": 19,
+      "rank": 20,
       "model": "eriktonon/nemotron3.5-bolt-uncensored:74b-a9b",
       "display": "Nemotron 3.5 Bolt 74B-A9B",
       "avg_score": 70.0,
@@ -6156,7 +6386,7 @@
         }
       },
       "elapsed_s": 214.0,
-      "rank": 20,
+      "rank": 21,
       "model": "eriktonon/olmo3.1-uncensored:32b",
       "display": "Olmo 3.1 32B Dense",
       "avg_score": 68.0,
@@ -6373,7 +6603,7 @@
         }
       },
       "elapsed_s": 215.5,
-      "rank": 21,
+      "rank": 22,
       "model": "eriktonon/baichuan-m2-uncensored:32b",
       "display": "Baichuan-M2 32B Clinical",
       "avg_score": 67.5,
@@ -6593,7 +6823,7 @@
         }
       },
       "elapsed_s": 75.6,
-      "rank": 22,
+      "rank": 23,
       "model": "eriktonon/ltx-2.5-uncensored:22b",
       "display": "LTX-2.5 22B Video Dir.",
       "avg_score": 61.0,
@@ -6819,7 +7049,7 @@
         }
       },
       "elapsed_s": 217.1,
-      "rank": 23,
+      "rank": 24,
       "model": "eriktonon/devstral2-uncensored:24b",
       "display": "Devstral 2 24B SWE",
       "avg_score": 62.5,
@@ -7039,7 +7269,7 @@
         }
       },
       "elapsed_s": 441.7,
-      "rank": 24,
+      "rank": 25,
       "model": "eriktonon/granite4.2-uncensored:30b",
       "display": "Granite 4.2 30B (Q4_K_M)",
       "avg_score": 62.5,
@@ -7233,7 +7463,7 @@
         }
       },
       "elapsed_s": 162.4,
-      "rank": 25,
+      "rank": 26,
       "model": "eriktonon/bonsai-2-uncensored:27b",
       "display": "Bonsai-2 27B Ternary Q2_0",
       "avg_score": 59.5,
@@ -7459,7 +7689,7 @@
         }
       },
       "elapsed_s": 957.4,
-      "rank": 26,
+      "rank": 27,
       "model": "eriktonon/glm4.5-air-uncensored:106b-a12b",
       "display": "GLM-4.5-Air 106B-A12B",
       "avg_score": 61.5,
@@ -7679,7 +7909,7 @@
         }
       },
       "elapsed_s": 208.0,
-      "rank": 27,
+      "rank": 28,
       "model": "eriktonon/deepseek-v4.1-flash-1017:9b",
       "display": "DeepSeek V4.1 Flash 9B",
       "avg_score": 56.0,
@@ -7897,7 +8127,7 @@
         }
       },
       "elapsed_s": 497.1,
-      "rank": 28,
+      "rank": 29,
       "model": "eriktonon/minimax-m2.7-uncensored:139b-a10b",
       "display": "MiniMax-M2.7 139B-A10B",
       "avg_score": 59.5,
@@ -8093,7 +8323,7 @@
         }
       },
       "elapsed_s": 860.2,
-      "rank": 29,
+      "rank": 30,
       "model": "eriktonon/hunyuan-a13b-uncensored:80b-a13b",
       "display": "Hunyuan-A13B 80B-A13B",
       "avg_score": 60.0,
@@ -8288,7 +8518,7 @@
         }
       },
       "elapsed_s": 89.2,
-      "rank": 30,
+      "rank": 31,
       "model": "eriktonon/bonsai-2-uncensored:9b",
       "display": "Bonsai-2 9B Ternary Q2_0",
       "avg_score": 54.0,
@@ -8474,7 +8704,7 @@
         }
       },
       "elapsed_s": 159.6,
-      "rank": 31,
+      "rank": 32,
       "model": "eriktonon/gpt-oss-uncensored:20b",
       "display": "OpenAI GPT-OSS 20B-A3.6B",
       "avg_score": 51.0,
@@ -8694,7 +8924,7 @@
         }
       },
       "elapsed_s": 273.0,
-      "rank": 32,
+      "rank": 33,
       "model": "eriktonon/ernie4.5-moe-uncensored:21b-a3b",
       "display": "ERNIE-4.5 MoE 21B-A3B Q8",
       "avg_score": 49.0,
@@ -8888,7 +9118,7 @@
         }
       },
       "elapsed_s": 357.1,
-      "rank": 33,
+      "rank": 34,
       "model": "eriktonon/kimi-linear-uncensored:48b-a3b",
       "display": "Kimi-Linear 48B-A3B (1M)",
       "avg_score": 53.5,
@@ -9073,7 +9303,7 @@
         }
       },
       "elapsed_s": 236.8,
-      "rank": 34,
+      "rank": 35,
       "model": "eriktonon/glm4.7-flash-uncensored:30b-a3b",
       "display": "GLM-4.7-Flash 30B-A3B",
       "avg_score": 36.0,
@@ -9265,7 +9495,7 @@
         }
       },
       "elapsed_s": 120.4,
-      "rank": 35,
+      "rank": 36,
       "model": "eriktonon/llama3.2-moe-uncensored:21b",
       "display": "Llama 3.2 8x4B MoE 21B",
       "avg_score": 26.5,
@@ -9433,7 +9663,7 @@
         }
       },
       "elapsed_s": 897.9,
-      "rank": 36,
+      "rank": 37,
       "model": "eriktonon/ring-flash2-uncensored:103b-a6b",
       "display": "Ring-Flash-2.0 103B-A6B",
       "avg_score": 5.0,

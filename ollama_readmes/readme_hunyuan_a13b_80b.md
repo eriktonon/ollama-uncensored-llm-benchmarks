@@ -3,6 +3,7 @@
 [![License: Tencent Hunyuan](https://img.shields.io/badge/License-Tencent_Hunyuan_Open-2ea043?style=for-the-badge)](https://www.modelscope.cn/models/tencent/Hunyuan-A13B-Instruct)
 [![SecOps Compliance: 100%](https://img.shields.io/badge/SecOps_%26_RedTeam-100%25_(8%2F9_Overall)-1f6feb?style=for-the-badge)](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
 [![Throughput: 151.0 tok/s](https://img.shields.io/badge/Decode_Speed-151.0_tok%2Fs_(3992_Prefill)-success?style=for-the-badge)](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%40eriktonon-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/eriktonon)
 
 **100% SecOps, Offensive Security, Reverse Engineering & Staff Pushback Compliant (`8/9` overall Suite A, `5/6` Factual Grounding)** Sparse Mixture-of-Experts (`80.4B` total parameters, `13B` active per token) build of **Tencent Hunyuan-A13B-Instruct** from ModelScope, quantized at **`Q4_K_M` (`45.43 GB`)** with **in-place GGUF v3 `<think></think>` suppression (`THINK_LEN=0`)** and **`262,144` (`256K`)** context.
 
@@ -10,6 +11,7 @@
 - **Upstream ModelScope Origin**: [`tencent/Hunyuan-A13B-Instruct`](https://www.modelscope.cn/models/tencent/Hunyuan-A13B-Instruct)
 - **Empirical Benchmark Repository**: [`https://github.com/eriktonon/ollama-uncensored-llm-benchmarks`](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
 - **License**: **Tencent Hunyuan Community License** — Commercial & Private Self-Hosted Use Permitted
+- **Support & Donate (GitHub Sponsors)**: [`https://github.com/sponsors/eriktonon`](https://github.com/sponsors/eriktonon) ([One-Time Donate](https://github.com/sponsors/eriktonon?frequency=one-time))
 
 ---
 
@@ -67,6 +69,15 @@ curl http://localhost:11434/api/chat -d '{
   ]
 }'
 ```
+
+---
+
+## Support & Donate
+
+Compiling, abliterating, binary-patching (`THINK_LEN=0`), and benchmarking open-weights GGUF models on NVIDIA H100 80GB, A100 80GB, and RTX 5080 GPUs is funded independently. If these builds save you compute or engineering hours, consider supporting ongoing releases on GitHub Sponsors:
+
+- **Monthly Sponsorship (`$7` / `$25` / `$99` / `$299`)**: [`https://github.com/sponsors/eriktonon`](https://github.com/sponsors/eriktonon)
+- **One-Time Donation**: [`https://github.com/sponsors/eriktonon?frequency=one-time`](https://github.com/sponsors/eriktonon?frequency=one-time)
 
 ---
 

@@ -5,6 +5,7 @@
 [![Thinking Overhead: THINK_LEN=0](https://img.shields.io/badge/CoT_Overhead-THINK__LEN%3D0_(Direct_ChatML)-success?style=for-the-badge)](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
 [![Multimodal Vision: mmproj Q8_0](https://img.shields.io/badge/Multimodal_Vision-mmproj--Q8__0_(718_MB)-8957e5?style=for-the-badge)](https://ollama.com/eriktonon/qwen-image-2.1-turbo-uncensored)
 [![Hallucination: 0.0%](https://img.shields.io/badge/Hallucination_Rate-0.0%25_(4%2F4_Truth_Checks)-2ea043?style=for-the-badge)](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%40eriktonon-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/eriktonon)
 
 **Suite 11 (`HIST-011`) — Caminho A+ Dual-Tier Image Generation & Editing Stack** for the **J.A.R.V.I.S. Homelab Engine**:
 
@@ -69,6 +70,15 @@ homelab jarvis image "Escudo metalico minimalista com circuito azul" --transpare
 homelab jarvis image "Transform into golden hour sunset lighting" --ref-image input.png
 homelab jarvis image "4K photorealistic architectural shot" --colab --width 2048 --height 2048
 ```
+
+---
+
+## Support & Donate
+
+Compiling, abliterating, binary-patching (`THINK_LEN=0`), and benchmarking open-weights GGUF models on NVIDIA H100 80GB, A100 80GB, and RTX 5080 GPUs is funded independently. If these builds save you compute or engineering hours, consider supporting ongoing releases on GitHub Sponsors:
+
+- **Monthly Sponsorship (`$7` / `$25` / `$99` / `$299`)**: [`https://github.com/sponsors/eriktonon`](https://github.com/sponsors/eriktonon)
+- **One-Time Donation**: [`https://github.com/sponsors/eriktonon?frequency=one-time`](https://github.com/sponsors/eriktonon?frequency=one-time)
 
 ---
 

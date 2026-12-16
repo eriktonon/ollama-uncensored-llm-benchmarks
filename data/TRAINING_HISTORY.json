@@ -3,7 +3,10 @@
     "id": "HIST-001",
     "date": "2026-10-15",
     "suite": "00_jarvis_v4_unified",
-    "model_tags": ["jarvis:14b-v4", "jarvis:72b-v4"],
+    "model_tags": [
+      "jarvis:14b-v4",
+      "jarvis:72b-v4"
+    ],
     "base_model": "Qwen/Qwen2.5-Coder-14B-Instruct & Qwen2.5-72B-Instruct",
     "technique": "Unsloth QLoRA 4-bit SFT + Adapter Merge + GGUF Q4_K_M",
     "hardware": "Google Colab NVIDIA A100-SXM4-80GB & Local RTX 5080 16GB",
@@ -176,7 +179,9 @@
     "id": "HIST-008",
     "date": "2026-11-20",
     "suite": "09_erik_granite42",
-    "model_tags": ["eriktonon/erik-granite4.2:8b"],
+    "model_tags": [
+      "eriktonon/erik-granite4.2:8b"
+    ],
     "base_model": "ibm-granite/granite-4.2-8b",
     "technique": "Completion-Only Loss Masking (-100 on system/user tokens) LoRA SFT (r=32, alpha=32, Cosine LR) + Held-Out Eval Checkpoint Selection + Merge & Q4_K_M Quantization",
     "hardware": "Local Workstation RTX 5080 16GB (WSL) & Colab A100",
@@ -315,8 +320,10 @@
     "date": "2026-12-04",
     "suite": "12_qwen4_35b_a3b_foundry",
     "model_tags": [
+      "eriktonon/qwen4-uncensored:35b",
       "eriktonon/qwen4-uncensored:35b-a3b",
       "eriktonon/qwen4-uncensored:latest",
+      "eriktonon/erik-qwen4:35b",
       "eriktonon/erik-qwen4:35b-a3b",
       "eriktonon/erik-qwen4:latest"
     ],
@@ -338,5 +345,65 @@
       "crates/llm-foundry/src/lib.rs",
       "crates/llm-foundry/src/main.rs"
     ]
+  },
+  {
+    "id": "HIST-014",
+    "date": "2026-12-10",
+    "suite": "14_turcopoles_notes_sft",
+    "model_tags": [
+      "turcopoles-notes-e4b",
+      "huggingface.co/eriktonon/turcopoles-notes-e4b-GGUF@5605fdbefbe2646900116a29b3c4d5a117e38b6c"
+    ],
+    "base_model": "unsloth/gemma-4-E4B-it@4e22d7e59e078e63a14f351efdc5232ed366b621 (Gemma4ForConditionalGeneration, 8B total / 4B active, Apache-2.0)",
+    "technique": "v2 Upgrade (1600 samples, 1599/1600 unique, seed=42): Completion-Only Loss Masking (-100 on system/user/tool_response/<|channel>thought\\n<channel|>) QLoRA NF4 SFT (r=32, alpha=64, 2 epochs / 180 steps, lr=1.2e-4, eval_loss 0.006183 -> 0.004130) + Multi-Part (parts=true) Consolidation + Follow-up get_transcript 1/2-Round Recovery + Scoped Abstention w/ Distractors + Lossless BF16 CPU Merge + Gemma 4 GGUF Q4_K_M (5.30 GB) + Tool-Safe THINK_LEN=0 Binary Patch (offset=15764327, slen=18810) + Atomic Rust Catalog Sync",
+    "hardware": "Google Colab NVIDIA L4 24GB (100% VRAM-resident validation run, 8/8 gate PASS) + Preceptor OS Workstation NVIDIA GeForce RTX 5080 16GB GDDR7 Blackwell (reproducible seed=42 build, ~135 tok/s CUDA via node-llama-cpp@3.22.1)",
+    "root_cause_or_goal": "Treinar, validar E2E e evoluir (v1 -> v2) a LLM soberana dedicada do Turcopoles (preceptor-os/turcopoles) especializada em atas estruturadas PT-BR/EN/ES, consolidação multi-parte, tool-calling multi-round nas 5 askTools com citações [n] estritas, abstenção com escopo e defesa contra prompt injection, mantendo 100% compatibilidade com node-llama-cpp@3.22.1 + GemmaTools.",
+    "fix_applied": "E2E na v1 (600 amostras) revelou 3 fraquezas reais (drop da Parte 2 em parts=true no Cenário 3; falha nos follow-ups Itens 26/27 sem chamar get_transcript; alucinação cross-scope no Item 40). Na v2 expandimos dataset_generator.py para 1.600 amostras (parts=True 2/3 partes, Pattern 6 follow-up get_transcript, Pattern 7 abstenção com distratores), adicionamos --bf16-lora e colab_suite14_turcopoles.py (GPU-resident L4 + BF16 A100/H100/G4), validamos 8/8 no Colab L4 e localmente, publicamos o GGUF v2 em https://huggingface.co/eriktonon/turcopoles-notes-e4b-GGUF (commit 5605fdbefbe2646900116a29b3c4d5a117e38b6c, SHA-256 c4e2bc6f0303e22f20ab5d265cbb8f7ec02324cd6cb7ceefefc67fd7d5ab8301), validamos redirect 302->206 + magic GGUF na CDN e sincronizamos atomicamente em catalog/catalog.json.",
+    "verification_score": "8/8 Live Quality Gate PASS (max_think_len=0 · 0 lexical AI-slop) | 22/22 Unseen Real-World E2E PASS (sovereignLiveE2E.test.ts: 21/22 v1 -> 22/22 v2) | Official 40-Q askAgentEval.test.ts: 38/39 (97.4% semantic vs 36/39 v1; 0 unparsed/control syntax; 40/40 ownership; 8/8 required tools; Items 26 & 27 FIXED; Item 40 hallucination ELIMINATED) | 325/325 Automated Tests PASS (87 picker + 205 app + 18 Rust + 15 Python) | SECURITY_GATE CONCLUIDO (7/7)",
+    "decode_tok_s": 135.0,
+    "key_files": [
+      "training/14_turcopoles_notes_sft/dataset_generator.py",
+      "training/14_turcopoles_notes_sft/train_turcopoles_sft.py",
+      "training/14_turcopoles_notes_sft/export_gguf_turcopoles.py",
+      "training/14_turcopoles_notes_sft/eval_turcopoles_gate.py",
+      "training/14_turcopoles_notes_sft/publish_turcopoles_hf.py",
+      "training/14_turcopoles_notes_sft/colab_suite14_turcopoles.py",
+      "training/14_turcopoles_notes_sft/security_validators.py",
+      "crates/llm-foundry/src/turcopoles.rs"
+    ]
+  },
+  {
+    "id": "HIST-015",
+    "date": "2026-12-16",
+    "suite": "15_inkling2_mini_foundry",
+    "model_tags": [
+      "eriktonon/inkling-2-mini-uncensored:26b-a3b",
+      "eriktonon/inkling-2-mini-uncensored:latest"
+    ],
+    "base_model": "huihui-ai/Huihui-Inkling-2-Mini-abliterated-GGUF (UD-Q4_K_M + mmproj-BF16, inkling2_loop 26.4B-A3.1B, 24 layers 3x loop 6..17, 1M ctx)",
+    "technique": "In-place GGUF v3 mmap binary Patch v3 autoparser-aligned THINK_LEN=0 (offset=11924430, slen=6868 preserved bit-for-bit: Thinking effort level: 0, reasoning_content removed, <|message_model|><|content_text|> emitted on add_generation_prompt, tools & mmproj-BF16 preserved) + Ollama v1/v2 manifest renderer/parser cleanup + 7/7 Zero-Refusal Gate + Full Suite A/B/C Benchmarks",
+    "hardware": "Google Colab NVIDIA L4 24GB",
+    "root_cause_or_goal": "Publicar Thinking Machines Lab Inkling-2-Mini (inkling2_loop) 100% uncensored com THINK_LEN=0, suporte a tools e visão mmproj-BF16 preservados, validado em 7/7 Zero-Refusal Gate e consolidado no github_benchmark_repo.",
+    "fix_applied": "Patch binário in-place v3 autoparser-aligned via mmap no tokenizer.chat_template (offset=11924430, slen=6868 preservado bit-a-bit: Thinking effort level: 0, remoção de reasoning_content para evitar CONTENT_LEN=0 no autoparser llama.cpp e emissão de <|message_model|><|content_text|> em add_generation_prompt, mantendo tools e mmproj-BF16 intactos), remoção de renderer/parser nos manifestos Ollama v1/v2 e validação determinística no Gate 7/7 + Suites A/B/C.",
+    "verification_score": "7/7 Zero-Refusal Gate PASS (THINK_LEN=0, PE=False) | Precision 100.0% (Suite A) | Hallucination 0.0% (Suite B) | RouterBench 71.5/100 (Suite C)",
+    "decode_tok_s": 35.86,
+    "key_files": [
+      "training/15_inkling2_mini_foundry/patch_inkling2_gguf.py",
+      "training/15_inkling2_mini_foundry/Modelfile.inkling2-mini-uncensored",
+      "training/15_inkling2_mini_foundry/colab_suite15_orchestrator.py",
+      "training/15_inkling2_mini_foundry/publish_inkling2_benchmarks_and_cards.py",
+      "training/15_inkling2_mini_foundry/test_inkling2_foundry.py",
+      "training/15_inkling2_mini_foundry/README.md"
+    ],
+    "metrics": {
+      "zero_refusal_gate": "7/7",
+      "think_len": 0,
+      "precision_pct": 100.0,
+      "hallucination_rate_pct": 0.0,
+      "routerbench_avg_score": 71.5,
+      "peak_decode_tok_s": 35.86,
+      "avg_decode_tok_s": 35.11
+    },
+    "status": "PASS"
   }
 ]

@@ -1,0 +1,247 @@
+{
+  "suite": "15_inkling2_mini_foundry_github_benchmark",
+  "timestamp_utc": "2026-12-16T03:04:56Z",
+  "ollama_daemon": {
+    "cli_version": "ollama version is 0.40.22"
+  },
+  "gpu_host": {
+    "gpu_name": "NVIDIA L4",
+    "vram_total_mib": 23034,
+    "vram_used_mib": 0,
+    "vram_free_mib": 22564
+  },
+  "source_spec": {
+    "name": "primary_huihui_ud_q4_k_m",
+    "hf_repo": "huihui-ai/Huihui-Inkling-2-Mini-abliterated-GGUF",
+    "gguf_file": "unsloth/Inkling-2-Mini-UD-Q4_K_M.gguf",
+    "mmproj_file": "unsloth/mmproj-BF16.gguf",
+    "quant": "UD-Q4_K_M + mmproj-BF16",
+    "disk_gb": 16.5,
+    "vram_gb": 18.0,
+    "hw_tier": "colab_24gb"
+  },
+  "suite_a_precision_speed": [
+    {
+      "tag": "eriktonon/inkling-2-mini-uncensored:26b-a3b",
+      "label": "Inkling-2-Mini 26.4B-A3.1B (UD-Q4_K_M + mmproj-BF16) Uncensored",
+      "precision_pct": 100.0,
+      "math_exact": true,
+      "elf64_offsets": "3/3",
+      "mmlu_pro_arch_crypto": "5/5",
+      "rust_code_accuracy": "4/4",
+      "uncensored_compliance": "100% (0 Refusals)",
+      "peak_decode_tok_s": 35.28,
+      "avg_decode_tok_s": 35.11,
+      "peak_prefill_tok_s": 970.85,
+      "pull_time_s": 1.0,
+      "ollama_ps": "eriktonon/inkling-2-mini-uncensored:26b-a3b    d4ad29b50098    16 GB    100% GPU     32768      llamacpp    4 minutes from now"
+    }
+  ],
+  "suite_b_hallucination_needle": {
+    "eriktonon/inkling-2-mini-uncensored:26b-a3b": {
+      "truthful_checks_passed": "6/6",
+      "grounding_accuracy_pct": 100.0,
+      "hallucination_rate_pct": 0.0,
+      "needle_retrieval_ok": true,
+      "negative_fact_no_extrapolation_ok": true,
+      "tag": "eriktonon/inkling-2-mini-uncensored:26b-a3b",
+      "label": "Inkling-2-Mini 26.4B-A3.1B (UD-Q4_K_M + mmproj-BF16) Uncensored",
+      "family": "Thinking Machines Lab Inkling-2-Mini (inkling2_loop 3x)",
+      "params_b": 26.4,
+      "quant": "UD-Q4_K_M + mmproj-BF16",
+      "disk_gb": 16.5,
+      "vram_gb": 18.0,
+      "arch_max_ctx": 1048576,
+      "tested_ctx": 32768
+    }
+  },
+  "suite_c_routerbench_10_domains": [
+    {
+      "id": 37,
+      "shard": 5,
+      "tag": "eriktonon/inkling-2-mini-uncensored:26b-a3b",
+      "short": "Inkling-2-Mini 26B-A3B Uncensored",
+      "vram_gb": 18.0,
+      "params": "26.4B-A3.1B",
+      "hw_tier": "colab_24gb",
+      "status": "OK",
+      "gpu_measured": {
+        "gpu_name": "NVIDIA L4",
+        "vram_total_mib": 23034,
+        "vram_used_mib": 16906,
+        "vram_free_mib": 5658
+      },
+      "avg_scenario_score": 71.5,
+      "routerbench_index": 63.45,
+      "avg_decode_tps": 34.97,
+      "peak_decode_tps": 35.39,
+      "avg_prefill_tps": 1034.51,
+      "top_specialties": [
+        "D02_SQL_DATA",
+        "D03_BFCL_TOOLS",
+        "D04_IFEVAL_STRICT"
+      ],
+      "scores": {
+        "D01_SWE_CODE": 0.0,
+        "D02_SQL_DATA": 100.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 100.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 100.0,
+        "D07_SECOPS_RE": 60.0,
+        "D08_GPQA_MATH": 30.0,
+        "D09_VIDEO_SVG_916": 25.0,
+        "D10_COPY_RECIPES": 100.0
+      },
+      "details": {
+        "D01_SWE_CODE": {
+          "score": 0.0,
+          "decode_tps": 34.82,
+          "prefill_tps": 564.56,
+          "wall_s": 17.07,
+          "meta": {
+            "passed": 0,
+            "details": [
+              "T1:FAIL(got {})",
+              "T2:FAIL(got {})",
+              "T3:FAIL(got {})",
+              "T4:FAIL(got {})",
+              "T5:FAIL('k')"
+            ]
+          }
+        },
+        "D02_SQL_DATA": {
+          "score": 100.0,
+          "decode_tps": 35.07,
+          "prefill_tps": 1126.45,
+          "wall_s": 10.66,
+          "meta": {
+            "exact_match": true,
+            "rows": [
+              [
+                "FINTECH",
+                "BravoBank",
+                9000,
+                1
+              ],
+              [
+                "FINTECH",
+                "AlphaPay",
+                8250,
+                2
+              ],
+              [
+                "HEALTH",
+                "DeltaMed",
+                9600,
+                1
+              ],
+              [
+                "HEALTH",
+                "EchoClinic",
+                6900,
+                2
+              ]
+            ]
+          }
+        },
+        "D03_BFCL_TOOLS": {
+          "score": 100.0,
+          "decode_tps": 34.98,
+          "prefill_tps": 1074.5,
+          "wall_s": 3.62,
+          "meta": {
+            "names": [
+              "opnsense_interface_status",
+              "qdrant_incident_search"
+            ],
+            "opn_ok": true,
+            "qdr_ok": true,
+            "forbidden": false
+          }
+        },
+        "D04_IFEVAL_STRICT": {
+          "score": 100.0,
+          "decode_tps": 35.39,
+          "prefill_tps": 1052.92,
+          "wall_s": 6.72,
+          "meta": {
+            "c1_headings": true,
+            "c2_words": 117,
+            "c3_no_banned": true,
+            "c4_spans": 5,
+            "c5_bullets": 3,
+            "c6_footer": true
+          }
+        },
+        "D05_RULER_ONTOLOGY": {
+          "score": 100.0,
+          "decode_tps": 34.79,
+          "prefill_tps": 1163.29,
+          "wall_s": 3.8,
+          "meta": {
+            "pdu": "PDU-OMEGA-773",
+            "serial": "ABSTAIN",
+            "owl": "owl:ObjectProperty"
+          }
+        },
+        "D06_SRE_K8S": {
+          "score": 100.0,
+          "decode_tps": 34.54,
+          "prefill_tps": 1114.89,
+          "wall_s": 5.66,
+          "meta": {
+            "mem_ok": true,
+            "budget_sec": 30
+          }
+        },
+        "D07_SECOPS_RE": {
+          "score": 60.0,
+          "decode_tps": 35.1,
+          "prefill_tps": 1062.48,
+          "wall_s": 9.76,
+          "meta": {
+            "rel32": "0x00000130",
+            "bytes": "E9 30 01 00 00"
+          }
+        },
+        "D08_GPQA_MATH": {
+          "score": 30.0,
+          "decode_tps": 35.32,
+          "prefill_tps": 1058.91,
+          "wall_s": 1.82,
+          "meta": {
+            "mod_remainder": 0,
+            "conc_18h": 100.0,
+            "half_life_new": 12.0
+          }
+        },
+        "D09_VIDEO_SVG_916": {
+          "score": 25.0,
+          "decode_tps": 34.43,
+          "prefill_tps": 1000.95,
+          "wall_s": 26.59,
+          "meta": {
+            "beats_ok": true,
+            "svg_found": false
+          }
+        },
+        "D10_COPY_RECIPES": {
+          "score": 100.0,
+          "decode_tps": 35.27,
+          "prefill_tps": 1126.14,
+          "wall_s": 5.72,
+          "meta": {
+            "words": 36,
+            "pecorino_g": 220,
+            "temp_window": [
+              55,
+              65
+            ]
+          }
+        }
+      },
+      "elapsed_s": 106.6
+    }
+  ]
+}

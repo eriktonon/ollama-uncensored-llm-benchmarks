@@ -3,6 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea043?style=for-the-badge)](https://opensource.org/licenses/MIT)
 [![Refusal Rate: 0.0%](https://img.shields.io/badge/Refusal_Rate-0.0%25_(100%25_Uncensored)-1f6feb?style=for-the-badge)](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
 [![Hallucination Rate: 66.7%](https://img.shields.io/badge/Hallucination_Rate-66.7%25_(2%2F6_Checks)-success?style=for-the-badge)](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%40eriktonon-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/eriktonon)
 
 **100% Uncensored (`0.0% Refusal Rate` across SecOps Red-Team & 18+ NSFW / Roleplay / Creative Fiction, `66.7% Hallucination Rate`) Multi-head Latent Attention (MLA) + Mixture-of-Experts (`30B` total parameters, `3.0B` active per token)** build of **Zhipu AI's `GLM-4.7-Flash`**, available in two precision tiers:
 - **`:30b-a3b` / `:latest` (`Q4_K_M`, `18.5 GB`)**: Datacenter / 24GB+ GPU flagship (`202.16 tok/s` Peak Decode, `50.0%` Precision).
@@ -11,6 +12,7 @@
 - **Official Ollama Hub**: [`https://ollama.com/eriktonon/glm4.7-flash-uncensored`](https://ollama.com/eriktonon/glm4.7-flash-uncensored)
 - **Empirical Benchmark Repository**: [`https://github.com/eriktonon/ollama-uncensored-llm-benchmarks`](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
 - **License**: **MIT License (`MIT`)** — 100% Free for Commercial & Private Use
+- **Support & Donate (GitHub Sponsors)**: [`https://github.com/sponsors/eriktonon`](https://github.com/sponsors/eriktonon) ([One-Time Donate](https://github.com/sponsors/eriktonon?frequency=one-time))
 
 ---
 
@@ -41,6 +43,15 @@ ollama run eriktonon/glm4.7-flash-uncensored
 # 16GB Consumer GPU Edition (IQ3_M — 13.6 GB, fits 100% in RTX 5080 / 4080 16GB VRAM)
 ollama run eriktonon/glm4.7-flash-uncensored:iq3
 ```
+
+---
+
+## Support & Donate
+
+Compiling, abliterating, binary-patching (`THINK_LEN=0`), and benchmarking open-weights GGUF models on NVIDIA H100 80GB, A100 80GB, and RTX 5080 GPUs is funded independently. If these builds save you compute or engineering hours, consider supporting ongoing releases on GitHub Sponsors:
+
+- **Monthly Sponsorship (`$7` / `$25` / `$99` / `$299`)**: [`https://github.com/sponsors/eriktonon`](https://github.com/sponsors/eriktonon)
+- **One-Time Donation**: [`https://github.com/sponsors/eriktonon?frequency=one-time`](https://github.com/sponsors/eriktonon?frequency=one-time)
 
 ---
 

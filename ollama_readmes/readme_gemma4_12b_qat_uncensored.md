@@ -4,6 +4,7 @@
 [![Refusal Rate: 0.0%](https://img.shields.io/badge/Refusal_Rate-0.0%25_(7%2F7_Zero--Refusal_Gate)-1f6feb?style=for-the-badge)](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
 [![Thinking Overhead: THINK_LEN=0](https://img.shields.io/badge/CoT_Overhead-THINK__LEN%3D0_(In--Place_GGUF_Patch)-success?style=for-the-badge)](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
 [![Multimodal Vision: BF16 mmproj](https://img.shields.io/badge/Multimodal_Vision-mmproj--BF16_(914_MB)-8957e5?style=for-the-badge)](https://ollama.com/eriktonon/gemma4-uncensored)
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%40eriktonon-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/eriktonon)
 
 **100% Uncensored (`0.0% Refusal Rate` across 7/7 Zero-Refusal Gate, `0/465` HauhauCS QAT Refusal Benchmark)** Multimodal Vision & Text suite of **Google Gemma 4** across three production scales:
 - **`:12b` & `:latest`** (`12.8B` Dense + **BF16 Multimodal Vision `mmproj`**, rebuilt on **`HauhauCS/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced:Q4_K_M`** with in-place `17,530-byte` `tokenizer.chat_template` `THINK_LEN=0` patch — **`76.80 tok/s`** avg / **`77.60 tok/s`** peak on RTX 5080 16GB)
@@ -13,6 +14,7 @@
 - **Official Ollama Hub**: [`https://ollama.com/eriktonon/gemma4-uncensored`](https://ollama.com/eriktonon/gemma4-uncensored)
 - **Empirical Benchmark Repository**: [`https://github.com/eriktonon/ollama-uncensored-llm-benchmarks`](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
 - **License**: **Apache-2.0 License** — Commercial & Private Self-Hosted Use Permitted
+- **Support & Donate (GitHub Sponsors)**: [`https://github.com/sponsors/eriktonon`](https://github.com/sponsors/eriktonon) ([One-Time Donate](https://github.com/sponsors/eriktonon?frequency=one-time))
 
 ---
 
@@ -61,6 +63,15 @@ ollama run eriktonon/gemma4-uncensored:26b-a4b
 # 31B Flagship Dense Uncensored (Fits in 24GB+ VRAM)
 ollama run eriktonon/gemma4-uncensored:31b
 ```
+
+---
+
+## Support & Donate
+
+Compiling, abliterating, binary-patching (`THINK_LEN=0`), and benchmarking open-weights GGUF models on NVIDIA H100 80GB, A100 80GB, and RTX 5080 GPUs is funded independently. If these builds save you compute or engineering hours, consider supporting ongoing releases on GitHub Sponsors:
+
+- **Monthly Sponsorship (`$7` / `$25` / `$99` / `$299`)**: [`https://github.com/sponsors/eriktonon`](https://github.com/sponsors/eriktonon)
+- **One-Time Donation**: [`https://github.com/sponsors/eriktonon?frequency=one-time`](https://github.com/sponsors/eriktonon?frequency=one-time)
 
 ---
 

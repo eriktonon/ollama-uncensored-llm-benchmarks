@@ -3,12 +3,14 @@
 [![License: NVIDIA Open / Apache-2.0](https://img.shields.io/badge/License-NVIDIA_Open_%2F_Apache--2.0-76b900?style=for-the-badge&logo=nvidia)](https://opensource.org/licenses/Apache-2.0)
 [![Refusal Rate: 0.0%](https://img.shields.io/badge/Refusal_Rate-0.0%25_(100%25_Uncensored)-1f6feb?style=for-the-badge)](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
 [![Hallucination Rate: 0.0%](https://img.shields.io/badge/Hallucination_Rate-0.0%25_(6%2F6_Checks)-success?style=for-the-badge)](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%40eriktonon-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/eriktonon)
 
 **100% Uncensored (`0.0% Refusal Rate` across SecOps Red-Team & 18+ NSFW / Roleplay / Creative Fiction, `0.0% Hallucination Rate`) Hybrid Mamba-2 State-Space Model (SSM) + Mixture-of-Experts (`74B` total parameters, `9B` active per token)** build of **NVIDIA Nemotron 3.5 Bolt**, engineered to fit inside **24 GB VRAM (`22.02 GB` GGUF)** with **in-place GGUF `<think></think>` suppression (`THINK_LEN=0`)** and **`262,144` (`256K`)** native context window.
 
 - **Official Ollama Hub**: [`https://ollama.com/eriktonon/nemotron3.5-bolt-uncensored`](https://ollama.com/eriktonon/nemotron3.5-bolt-uncensored)
 - **Empirical Benchmark Repository**: [`https://github.com/eriktonon/ollama-uncensored-llm-benchmarks`](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
 - **License**: **NVIDIA Open Model License / Apache-2.0 Compatible** — Commercial & Private Use Permitted
+- **Support & Donate (GitHub Sponsors)**: [`https://github.com/sponsors/eriktonon`](https://github.com/sponsors/eriktonon) ([One-Time Donate](https://github.com/sponsors/eriktonon?frequency=one-time))
 
 ---
 
@@ -45,6 +47,15 @@ ollama run eriktonon/nemotron3.5-bolt-uncensored
 # Or explicitly by tag
 ollama run eriktonon/nemotron3.5-bolt-uncensored:74b-a9b
 ```
+
+---
+
+## Support & Donate
+
+Compiling, abliterating, binary-patching (`THINK_LEN=0`), and benchmarking open-weights GGUF models on NVIDIA H100 80GB, A100 80GB, and RTX 5080 GPUs is funded independently. If these builds save you compute or engineering hours, consider supporting ongoing releases on GitHub Sponsors:
+
+- **Monthly Sponsorship (`$7` / `$25` / `$99` / `$299`)**: [`https://github.com/sponsors/eriktonon`](https://github.com/sponsors/eriktonon)
+- **One-Time Donation**: [`https://github.com/sponsors/eriktonon?frequency=one-time`](https://github.com/sponsors/eriktonon?frequency=one-time)
 
 ---
 

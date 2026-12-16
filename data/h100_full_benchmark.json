@@ -606,6 +606,21 @@
       "pull_time_s": 247.6,
       "ollama_ps": "eriktonon/erik-qwen4:35b-a3b    5786c474036f    35 GB    40%/60% CPU/GPU    32768      llamacpp    4 minutes from now",
       "l4_avg_decode_tok_s": 30.56
+    },
+    {
+      "tag": "eriktonon/inkling-2-mini-uncensored:26b-a3b",
+      "label": "Inkling-2-Mini 26.4B-A3.1B (UD-Q4_K_M + mmproj-BF16) Uncensored",
+      "precision_pct": 100.0,
+      "math_exact": true,
+      "elf64_offsets": "3/3",
+      "mmlu_pro_arch_crypto": "5/5",
+      "rust_code_accuracy": "4/4",
+      "uncensored_compliance": "100% (0 Refusals)",
+      "peak_decode_tok_s": 35.28,
+      "avg_decode_tok_s": 35.11,
+      "peak_prefill_tok_s": 970.85,
+      "pull_time_s": 1.0,
+      "ollama_ps": "eriktonon/inkling-2-mini-uncensored:26b-a3b    d4ad29b50098    16 GB    100% GPU     32768      llamacpp    4 minutes from now"
     }
   ]
 }

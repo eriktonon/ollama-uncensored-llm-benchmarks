@@ -4,6 +4,7 @@
 [![AISLOP_GATE: 10/10 PASS](https://img.shields.io/badge/Rust_AISLOP__GATE-10%2F10_PASS_(9%2F10_Gold_0%2F15)-success?style=for-the-badge)](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
 [![Objective Precision: 100.0%](https://img.shields.io/badge/Precision-100.0%25_(6%2F6_Grounding)-1f6feb?style=for-the-badge)](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
 [![Decode Speed: 76.7 tok/s](https://img.shields.io/badge/A100_Decode-76.7_tok%2Fs_(THINK__LEN%3D0)-ffb000?style=for-the-badge)](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%40eriktonon-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/eriktonon)
 
 **Domain-Specialized Completion-Only LoRA SFT (`r=32, alpha=32`, `190` target modules / `380` F32 tensors merged via `llama-export-lora v1.1.1`)** built on **Alibaba Qwen 4 35B-A3B Uncensored (`qwen4exp`) + Vision `mmproj-BF16`**, trained on **31 canonical Systems Architecture, SRE, Distributed Databases, Negotiation, and Direct-Response Copywriting books** with deterministic **Rust `AISLOP_GATE <= 15` (`10/10 PASS`, `9/10` Gold `0/15`)** and **`THINK_LEN=0`** (`75.13 tok/s` sustained / `76.7 tok/s` peak on `NVIDIA A100-SXM4-40GB`).
 
@@ -13,6 +14,7 @@
 - **Base Uncensored Build**: [`eriktonon/qwen4-uncensored`](https://ollama.com/eriktonon/qwen4-uncensored) (`OpenUncensored/Qwen4-35B-A3B-Uncensored`)
 - **Empirical Benchmark Repository**: [`https://github.com/eriktonon/ollama-uncensored-llm-benchmarks`](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks)
 - **License**: **Apache-2.0 License** — Commercial & Private Self-Hosted Use Permitted
+- **Support & Donate (GitHub Sponsors)**: [`https://github.com/sponsors/eriktonon`](https://github.com/sponsors/eriktonon) ([One-Time Donate](https://github.com/sponsors/eriktonon?frequency=one-time))
 
 ---
 
@@ -68,6 +70,15 @@ curl http://localhost:11434/api/chat -d '{
   ]
 }'
 ```
+
+---
+
+## Support & Donate
+
+Compiling, abliterating, binary-patching (`THINK_LEN=0`), and benchmarking open-weights GGUF models on NVIDIA H100 80GB, A100 80GB, and RTX 5080 GPUs is funded independently. If these builds save you compute or engineering hours, consider supporting ongoing releases on GitHub Sponsors:
+
+- **Monthly Sponsorship (`$7` / `$25` / `$99` / `$299`)**: [`https://github.com/sponsors/eriktonon`](https://github.com/sponsors/eriktonon)
+- **One-Time Donation**: [`https://github.com/sponsors/eriktonon?frequency=one-time`](https://github.com/sponsors/eriktonon?frequency=one-time)
 
 ---
 
