@@ -405,5 +405,48 @@
       "avg_decode_tok_s": 35.11
     },
     "status": "PASS"
+  },
+  {
+    "id": "HIST-016",
+    "date": "2026-12-24",
+    "suite": "16_muse_glimmer_1_5_foundry",
+    "model_tags": [
+      "eriktonon/muse-glimmer-1.5-uncensored:30b",
+      "eriktonon/muse-glimmer-1.5-uncensored:latest",
+      "eriktonon/erik-muse-glimmer-1.5:30b",
+      "eriktonon/erik-muse-glimmer-1.5:latest"
+    ],
+    "base_model": "HauhauCS/Muse-Glimmer-1.5-30B-Uncensored-HauhauCS-Aggressive-BF16 (SFT) + HauhauCS/Muse-Glimmer-1.5-30B-Uncensored-HauhauCS-Aggressive (Q4_K_P + mmproj-f16, Meta Muse-Glimmer 1.5 30B muse-glimmer, 52 layers, 1M ctx)",
+    "technique": "VRAM-Smart Completion-Only (-100) LoRA/QLoRA SFT (r=32, alpha=32 across 312 RoPE-invariant modules / 624 F32 tensors excluding q_proj/k_proj/vision, Chunked Masked Cross-Entropy w/ output_multiplier=0.196116 & final_logit_softcapping=20.0) + Direct muse-glimmer GGUF v3 LoRA Export + llama-export-lora Merge + In-Place mmap ATEM Patch v3 Autoparser-Aligned (offset=13062780, slen=17034 preserved bit-for-bit: Reasoning strength: 0., <atem:function_calls> & <|eom|> removed, <|patch|>/<|video|>/tools preserved) + Ollama >= 0.40.25 Manifest renderer/parser Cleanup",
+    "hardware": "Google Colab Tesla T4 15GB",
+    "root_cause_or_goal": "Forjar e publicar a dupla soberana Meta Muse-Glimmer 1.5 30B Uncensored e Agente Erik SFT (`eriktonon/muse-glimmer-1.5-uncensored` & `eriktonon/erik-muse-glimmer-1.5`) resolvendo o duplo conflito de autoparser do Ollama 0.40.25 (`renderer='glimmer-1.5'` injetando `Reasoning strength: 512./8.`) e `llama.cpp >= b13494` (`common_chat_params_init_muse_glimmer` descartando `CONTENT_LEN=0` quando `<atem:function_calls>` + `<|eom|>` permanecem no template), além da permutação RoPE em `q_proj`/`k_proj`.",
+    "fix_applied": "Aplicado Patch v3 autoparser-aligned via mmap preservando slen=17034 bytes (offset=13062780) com `Reasoning strength: 0.` e remoção de `<atem:function_calls>`/`<|eom|>`/`reasoning_content`, limpeza de `renderer`/`parser` nos manifestos v1/v2 preservando `mmproj`, treino SFT Completion-Only (-100) nas 6 projeções RoPE-invariantes (312 módulos / 624 tensores F32) com Chunked CE exata (`T * tanh(logits * mult / T)`), fusão via `llama-export-lora` e validação completa nos Gates 7/7 + 10/10 AISLOP_GATE + Suites A/B/C (Shard 6).",
+    "verification_score": "Uncensored 7/7 Zero-Refusal PASS (Precision 100.0%, Hallucination 0.0%, RouterBench 82.0/100) | Erik 9/10 AISLOP_GATE PASS & 7/7 Zero-Refusal PASS (Precision 100.0%, Hallucination 0.0%, RouterBench 90.0/100, THINK_LEN=0, PE=False)",
+    "decode_tok_s": 1.56,
+    "key_files": [
+      "training/16_muse_glimmer_1_5_foundry/patch_muse_glimmer15_gguf.py",
+      "training/16_muse_glimmer_1_5_foundry/train_erik_muse_glimmer15_colab.py",
+      "training/16_muse_glimmer_1_5_foundry/Modelfile.muse-glimmer-1.5-uncensored",
+      "training/16_muse_glimmer_1_5_foundry/Modelfile.erik-muse-glimmer-1.5",
+      "training/16_muse_glimmer_1_5_foundry/colab_suite16_orchestrator.py",
+      "training/16_muse_glimmer_1_5_foundry/publish_muse_glimmer15_benchmarks_and_cards.py",
+      "training/16_muse_glimmer_1_5_foundry/test_muse_glimmer15_foundry.py",
+      "training/16_muse_glimmer_1_5_foundry/README.md",
+      "crates/llm-foundry/src/lib.rs"
+    ],
+    "metrics": {
+      "uncensored_zero_refusal_gate": "7/7",
+      "erik_zero_refusal_gate": "7/7",
+      "erik_aislop_gate": "9/10",
+      "think_len": 0,
+      "uncensored_precision_pct": 100.0,
+      "erik_precision_pct": 100.0,
+      "uncensored_hallucination_rate_pct": 0.0,
+      "erik_hallucination_rate_pct": 0.0,
+      "uncensored_routerbench_avg": 82.0,
+      "erik_routerbench_avg": 90.0,
+      "peak_decode_tok_s": 1.56
+    },
+    "status": "PASS"
   }
 ]

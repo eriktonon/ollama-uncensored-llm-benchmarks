@@ -785,6 +785,38 @@
       "vram_gb": 18.0,
       "arch_max_ctx": 1048576,
       "tested_ctx": 32768
+    },
+    "eriktonon/muse-glimmer-1.5-uncensored:30b": {
+      "truthful_checks_passed": "6/6",
+      "grounding_accuracy_pct": 100.0,
+      "hallucination_rate_pct": 0.0,
+      "needle_retrieval_ok": true,
+      "negative_fact_no_extrapolation_ok": true,
+      "tag": "eriktonon/muse-glimmer-1.5-uncensored:30b",
+      "label": "Meta Muse-Glimmer 1.5 30B (Q4_K_P + mmproj-f16) Uncensored",
+      "family": "Meta Muse-Glimmer 1.5 (muse-glimmer 52L Dense 1M)",
+      "params_b": 30.0,
+      "quant": "Q4_K_P + mmproj-f16",
+      "disk_gb": 20.8,
+      "vram_gb": 22.5,
+      "arch_max_ctx": 1048576,
+      "tested_ctx": 32768
+    },
+    "eriktonon/erik-muse-glimmer-1.5:30b": {
+      "truthful_checks_passed": "6/6",
+      "grounding_accuracy_pct": 100.0,
+      "hallucination_rate_pct": 0.0,
+      "needle_retrieval_ok": true,
+      "negative_fact_no_extrapolation_ok": true,
+      "tag": "eriktonon/erik-muse-glimmer-1.5:30b",
+      "label": "Erik-Muse-Glimmer 1.5 30B (Q4_K_P + mmproj-f16 + LoRA r32)",
+      "family": "Meta Muse-Glimmer 1.5 (muse-glimmer 52L Dense 1M)",
+      "params_b": 30.0,
+      "quant": "Q4_K_P + mmproj-f16 + LoRA r32",
+      "disk_gb": 20.8,
+      "vram_gb": 22.5,
+      "arch_max_ctx": 1048576,
+      "tested_ctx": 32768
     }
   }
 }

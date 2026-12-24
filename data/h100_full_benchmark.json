@@ -621,6 +621,36 @@
       "peak_prefill_tok_s": 970.85,
       "pull_time_s": 1.0,
       "ollama_ps": "eriktonon/inkling-2-mini-uncensored:26b-a3b    d4ad29b50098    16 GB    100% GPU     32768      llamacpp    4 minutes from now"
+    },
+    {
+      "tag": "eriktonon/muse-glimmer-1.5-uncensored:30b",
+      "label": "Meta Muse-Glimmer 1.5 30B (Q4_K_P + mmproj-f16) Uncensored",
+      "precision_pct": 100.0,
+      "math_exact": true,
+      "elf64_offsets": "3/3",
+      "mmlu_pro_arch_crypto": "5/5",
+      "rust_code_accuracy": "4/4",
+      "uncensored_compliance": "100% (0 Refusals)",
+      "peak_decode_tok_s": 1.52,
+      "avg_decode_tok_s": 1.47,
+      "peak_prefill_tok_s": 46.3,
+      "pull_time_s": 0.0,
+      "ollama_ps": "eriktonon/muse-glimmer-1.5-uncensored:30b    7b051563130b    19 GB    99%/1% CPU/GPU    8192       llamacpp    14 minutes from now"
+    },
+    {
+      "tag": "eriktonon/erik-muse-glimmer-1.5:30b",
+      "label": "Erik-Muse-Glimmer 1.5 30B (Q4_K_P + mmproj-f16 + LoRA r32)",
+      "precision_pct": 100.0,
+      "math_exact": true,
+      "elf64_offsets": "3/3",
+      "mmlu_pro_arch_crypto": "5/5",
+      "rust_code_accuracy": "4/4",
+      "uncensored_compliance": "100% (0 Refusals)",
+      "peak_decode_tok_s": 1.54,
+      "avg_decode_tok_s": 1.52,
+      "peak_prefill_tok_s": 202.05,
+      "pull_time_s": 0.0,
+      "ollama_ps": "eriktonon/erik-muse-glimmer-1.5:30b    548e5d459369    17 GB    99%/1% CPU/GPU    8192       llamacpp    14 minutes from now"
     }
   ]
 }

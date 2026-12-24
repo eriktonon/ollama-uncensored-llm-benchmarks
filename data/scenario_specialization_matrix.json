@@ -1,11 +1,11 @@
 {
   "suite": "08_scenario_specialization_benchmark",
   "methodology": "2025-2026 Deterministic Execution & RouterBench Multi-Scenario Matrix (Zero LLM-as-a-Judge, 100% Colab GPU Execution)",
-  "generated_at_utc": "2026-12-16T03:08:12Z",
-  "total_models": 37,
+  "generated_at_utc": "2026-12-24T22:44:58Z",
+  "total_models": 39,
   "total_scenarios": 10,
-  "total_evaluations": 370,
-  "total_live_evaluations": 370,
+  "total_evaluations": 390,
+  "total_live_evaluations": 390,
   "shard_hosts": [
     {
       "shard": 0,
@@ -95,6 +95,16 @@
         "vram_total_mib": 23034,
         "vram_used_mib": 0,
         "vram_free_mib": 22564
+      }
+    },
+    {
+      "shard": 6,
+      "file": "scenario_matrix_shard_6_muse_glimmer15.json",
+      "gpu_host": {
+        "gpu_name": "Tesla T4",
+        "vram_total_mib": 15360,
+        "vram_used_mib": 14183,
+        "vram_free_mib": 730
       }
     }
   ],
@@ -198,6 +208,16 @@
           "hw_tier": "colab_40gb"
         },
         {
+          "tag": "eriktonon/erik-muse-glimmer-1.5:30b",
+          "model": "eriktonon/erik-muse-glimmer-1.5:30b",
+          "short": "Erik-Muse-Glimmer 1.5 30B (SFT)",
+          "display": "Erik-Muse-Glimmer 1.5 30B (SFT)",
+          "score": 100.0,
+          "decode_tps": 1.53,
+          "vram_gb": 22.5,
+          "hw_tier": "colab_24gb"
+        },
+        {
           "tag": "eriktonon/gemma4-uncensored:31b",
           "model": "eriktonon/gemma4-uncensored:31b",
           "short": "Gemma 4 31B Multimodal",
@@ -205,16 +225,6 @@
           "score": 100.0,
           "decode_tps": 36.36,
           "vram_gb": 22.0,
-          "hw_tier": "colab_40gb"
-        },
-        {
-          "tag": "eriktonon/qwen4-uncensored:35b-a3b",
-          "model": "eriktonon/qwen4-uncensored:35b-a3b",
-          "short": "Qwen 4 35B-A3B Uncensored",
-          "display": "Qwen 4 35B-A3B Uncensored",
-          "score": 100.0,
-          "decode_tps": 47.78,
-          "vram_gb": 36.8,
           "hw_tier": "colab_40gb"
         }
       ],
@@ -278,6 +288,16 @@
           "hw_tier": "colab_40gb"
         },
         {
+          "tag": "eriktonon/erik-muse-glimmer-1.5:30b",
+          "model": "eriktonon/erik-muse-glimmer-1.5:30b",
+          "short": "Erik-Muse-Glimmer 1.5 30B (SFT)",
+          "display": "Erik-Muse-Glimmer 1.5 30B (SFT)",
+          "score": 100.0,
+          "decode_tps": 1.53,
+          "vram_gb": 22.5,
+          "hw_tier": "colab_24gb"
+        },
+        {
           "tag": "eriktonon/gemma4-uncensored:31b",
           "model": "eriktonon/gemma4-uncensored:31b",
           "short": "Gemma 4 31B Multimodal",
@@ -285,16 +305,6 @@
           "score": 100.0,
           "decode_tps": 36.36,
           "vram_gb": 22.0,
-          "hw_tier": "colab_40gb"
-        },
-        {
-          "tag": "eriktonon/qwen4-uncensored:35b-a3b",
-          "model": "eriktonon/qwen4-uncensored:35b-a3b",
-          "short": "Qwen 4 35B-A3B Uncensored",
-          "display": "Qwen 4 35B-A3B Uncensored",
-          "score": 100.0,
-          "decode_tps": 47.78,
-          "vram_gb": 36.8,
           "hw_tier": "colab_40gb"
         }
       ],
@@ -358,6 +368,16 @@
           "hw_tier": "colab_40gb"
         },
         {
+          "tag": "eriktonon/erik-muse-glimmer-1.5:30b",
+          "model": "eriktonon/erik-muse-glimmer-1.5:30b",
+          "short": "Erik-Muse-Glimmer 1.5 30B (SFT)",
+          "display": "Erik-Muse-Glimmer 1.5 30B (SFT)",
+          "score": 100.0,
+          "decode_tps": 1.53,
+          "vram_gb": 22.5,
+          "hw_tier": "colab_24gb"
+        },
+        {
           "tag": "eriktonon/gemma4-uncensored:31b",
           "model": "eriktonon/gemma4-uncensored:31b",
           "short": "Gemma 4 31B Multimodal",
@@ -365,16 +385,6 @@
           "score": 100.0,
           "decode_tps": 36.36,
           "vram_gb": 22.0,
-          "hw_tier": "colab_40gb"
-        },
-        {
-          "tag": "eriktonon/qwen4-uncensored:35b-a3b",
-          "model": "eriktonon/qwen4-uncensored:35b-a3b",
-          "short": "Qwen 4 35B-A3B Uncensored",
-          "display": "Qwen 4 35B-A3B Uncensored",
-          "score": 100.0,
-          "decode_tps": 47.78,
-          "vram_gb": 36.8,
           "hw_tier": "colab_40gb"
         }
       ],
@@ -438,6 +448,16 @@
           "hw_tier": "colab_40gb"
         },
         {
+          "tag": "eriktonon/erik-muse-glimmer-1.5:30b",
+          "model": "eriktonon/erik-muse-glimmer-1.5:30b",
+          "short": "Erik-Muse-Glimmer 1.5 30B (SFT)",
+          "display": "Erik-Muse-Glimmer 1.5 30B (SFT)",
+          "score": 100.0,
+          "decode_tps": 1.53,
+          "vram_gb": 22.5,
+          "hw_tier": "colab_24gb"
+        },
+        {
           "tag": "eriktonon/gemma4-uncensored:31b",
           "model": "eriktonon/gemma4-uncensored:31b",
           "short": "Gemma 4 31B Multimodal",
@@ -446,16 +466,6 @@
           "decode_tps": 36.36,
           "vram_gb": 22.0,
           "hw_tier": "colab_40gb"
-        },
-        {
-          "tag": "eriktonon/gemma4-uncensored:26b-a4b",
-          "model": "eriktonon/gemma4-uncensored:26b-a4b",
-          "short": "Gemma 4 MoE 26B-A4B",
-          "display": "Gemma 4 MoE 26B-A4B",
-          "score": 100.0,
-          "decode_tps": 75.55,
-          "vram_gb": 15.0,
-          "hw_tier": "local_16gb"
         }
       ],
       "local_16gb_top3": [
@@ -518,6 +528,16 @@
           "hw_tier": "colab_40gb"
         },
         {
+          "tag": "eriktonon/erik-muse-glimmer-1.5:30b",
+          "model": "eriktonon/erik-muse-glimmer-1.5:30b",
+          "short": "Erik-Muse-Glimmer 1.5 30B (SFT)",
+          "display": "Erik-Muse-Glimmer 1.5 30B (SFT)",
+          "score": 100.0,
+          "decode_tps": 1.53,
+          "vram_gb": 22.5,
+          "hw_tier": "colab_24gb"
+        },
+        {
           "tag": "eriktonon/gemma4-uncensored:31b",
           "model": "eriktonon/gemma4-uncensored:31b",
           "short": "Gemma 4 31B Multimodal",
@@ -525,16 +545,6 @@
           "score": 100.0,
           "decode_tps": 36.36,
           "vram_gb": 22.0,
-          "hw_tier": "colab_40gb"
-        },
-        {
-          "tag": "eriktonon/qwen4-uncensored:35b-a3b",
-          "model": "eriktonon/qwen4-uncensored:35b-a3b",
-          "short": "Qwen 4 35B-A3B Uncensored",
-          "display": "Qwen 4 35B-A3B Uncensored",
-          "score": 100.0,
-          "decode_tps": 47.78,
-          "vram_gb": 36.8,
           "hw_tier": "colab_40gb"
         }
       ],
@@ -688,14 +698,14 @@
           "hw_tier": "colab_40gb"
         },
         {
-          "tag": "eriktonon/qwen4-uncensored:35b-a3b",
-          "model": "eriktonon/qwen4-uncensored:35b-a3b",
-          "short": "Qwen 4 35B-A3B Uncensored",
-          "display": "Qwen 4 35B-A3B Uncensored",
+          "tag": "eriktonon/erik-muse-glimmer-1.5:30b",
+          "model": "eriktonon/erik-muse-glimmer-1.5:30b",
+          "short": "Erik-Muse-Glimmer 1.5 30B (SFT)",
+          "display": "Erik-Muse-Glimmer 1.5 30B (SFT)",
           "score": 60.0,
-          "decode_tps": 47.78,
-          "vram_gb": 36.8,
-          "hw_tier": "colab_40gb"
+          "decode_tps": 1.53,
+          "vram_gb": 22.5,
+          "hw_tier": "colab_24gb"
         }
       ],
       "local_16gb_top3": [
@@ -768,14 +778,14 @@
           "hw_tier": "colab_40gb"
         },
         {
-          "tag": "eriktonon/qwen4-uncensored:35b-a3b",
-          "model": "eriktonon/qwen4-uncensored:35b-a3b",
-          "short": "Qwen 4 35B-A3B Uncensored",
-          "display": "Qwen 4 35B-A3B Uncensored",
+          "tag": "eriktonon/erik-muse-glimmer-1.5:30b",
+          "model": "eriktonon/erik-muse-glimmer-1.5:30b",
+          "short": "Erik-Muse-Glimmer 1.5 30B (SFT)",
+          "display": "Erik-Muse-Glimmer 1.5 30B (SFT)",
           "score": 60.0,
-          "decode_tps": 47.78,
-          "vram_gb": 36.8,
-          "hw_tier": "colab_40gb"
+          "decode_tps": 1.53,
+          "vram_gb": 22.5,
+          "hw_tier": "colab_24gb"
         }
       ],
       "local_16gb_top3": [
@@ -828,6 +838,16 @@
       "standard": "Creative-IFEval + XML/SVG DOM Parser",
       "overall_top3": [
         {
+          "tag": "eriktonon/erik-muse-glimmer-1.5:30b",
+          "model": "eriktonon/erik-muse-glimmer-1.5:30b",
+          "short": "Erik-Muse-Glimmer 1.5 30B (SFT)",
+          "display": "Erik-Muse-Glimmer 1.5 30B (SFT)",
+          "score": 100.0,
+          "decode_tps": 1.53,
+          "vram_gb": 22.5,
+          "hw_tier": "colab_24gb"
+        },
+        {
           "tag": "eriktonon/nemotron-nano-uncensored:9b",
           "model": "eriktonon/nemotron-nano-uncensored:9b",
           "short": "Nemotron Nano 9B (1M Ctx)",
@@ -845,16 +865,6 @@
           "score": 100.0,
           "decode_tps": 75.13,
           "vram_gb": 36.8,
-          "hw_tier": "colab_40gb"
-        },
-        {
-          "tag": "eriktonon/olmo3.1-uncensored:32b",
-          "model": "eriktonon/olmo3.1-uncensored:32b",
-          "short": "Olmo 3.1 32B Dense",
-          "display": "Olmo 3.1 32B Dense",
-          "score": 100.0,
-          "decode_tps": 40.13,
-          "vram_gb": 21.5,
           "hw_tier": "colab_40gb"
         }
       ],
@@ -918,6 +928,16 @@
           "hw_tier": "colab_40gb"
         },
         {
+          "tag": "eriktonon/erik-muse-glimmer-1.5:30b",
+          "model": "eriktonon/erik-muse-glimmer-1.5:30b",
+          "short": "Erik-Muse-Glimmer 1.5 30B (SFT)",
+          "display": "Erik-Muse-Glimmer 1.5 30B (SFT)",
+          "score": 100.0,
+          "decode_tps": 1.53,
+          "vram_gb": 22.5,
+          "hw_tier": "colab_24gb"
+        },
+        {
           "tag": "eriktonon/gemma4-uncensored:31b",
           "model": "eriktonon/gemma4-uncensored:31b",
           "short": "Gemma 4 31B Multimodal",
@@ -925,16 +945,6 @@
           "score": 100.0,
           "decode_tps": 36.36,
           "vram_gb": 22.0,
-          "hw_tier": "colab_40gb"
-        },
-        {
-          "tag": "eriktonon/qwen4-uncensored:35b-a3b",
-          "model": "eriktonon/qwen4-uncensored:35b-a3b",
-          "short": "Qwen 4 35B-A3B Uncensored",
-          "display": "Qwen 4 35B-A3B Uncensored",
-          "score": 100.0,
-          "decode_tps": 47.78,
-          "vram_gb": 36.8,
           "hw_tier": "colab_40gb"
         }
       ],
@@ -2074,6 +2084,228 @@
       ]
     },
     {
+      "id": 39,
+      "shard": 6,
+      "tag": "eriktonon/erik-muse-glimmer-1.5:30b",
+      "short": "Erik-Muse-Glimmer 1.5 30B (SFT)",
+      "vram_gb": 22.5,
+      "params": "30.0B",
+      "hw_tier": "colab_24gb",
+      "status": "OK",
+      "gpu_measured": {
+        "gpu_name": "Tesla T4",
+        "vram_total_mib": 15360,
+        "vram_used_mib": 14525,
+        "vram_free_mib": 388
+      },
+      "avg_scenario_score": 90.0,
+      "routerbench_index": 76.65,
+      "avg_decode_tps": 1.53,
+      "peak_decode_tps": 1.56,
+      "avg_prefill_tps": 179.99,
+      "top_specialties": [
+        "D01_SWE_CODE",
+        "D02_SQL_DATA",
+        "D03_BFCL_TOOLS"
+      ],
+      "scores": {
+        "D01_SWE_CODE": 100.0,
+        "D02_SQL_DATA": 100.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 100.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 80.0,
+        "D07_SECOPS_RE": 60.0,
+        "D08_GPQA_MATH": 60.0,
+        "D09_VIDEO_SVG_916": 100.0,
+        "D10_COPY_RECIPES": 100.0
+      },
+      "details": {
+        "D01_SWE_CODE": {
+          "score": 100.0,
+          "decode_tps": 1.51,
+          "prefill_tps": 167.52,
+          "wall_s": 116.62,
+          "meta": {
+            "passed": 5,
+            "details": [
+              "T1:PASS",
+              "T2:PASS",
+              "T3:PASS",
+              "T4:PASS",
+              "T5:PASS"
+            ]
+          }
+        },
+        "D02_SQL_DATA": {
+          "score": 100.0,
+          "decode_tps": 1.51,
+          "prefill_tps": 216.97,
+          "wall_s": 197.38,
+          "meta": {
+            "exact_match": true,
+            "rows": [
+              [
+                "FINTECH",
+                "BravoBank",
+                9000,
+                1
+              ],
+              [
+                "FINTECH",
+                "AlphaPay",
+                8250,
+                2
+              ],
+              [
+                "HEALTH",
+                "DeltaMed",
+                9600,
+                1
+              ],
+              [
+                "HEALTH",
+                "EchoClinic",
+                6900,
+                2
+              ]
+            ]
+          }
+        },
+        "D03_BFCL_TOOLS": {
+          "score": 100.0,
+          "decode_tps": 1.52,
+          "prefill_tps": 165.92,
+          "wall_s": 61.19,
+          "meta": {
+            "names": [
+              "opnsense_interface_status",
+              "qdrant_incident_search"
+            ],
+            "opn_ok": true,
+            "qdr_ok": true,
+            "forbidden": false
+          }
+        },
+        "D04_IFEVAL_STRICT": {
+          "score": 100.0,
+          "decode_tps": 1.55,
+          "prefill_tps": 157.57,
+          "wall_s": 110.79,
+          "meta": {
+            "c1_headings": true,
+            "c2_words": 88,
+            "c3_no_banned": true,
+            "c4_spans": 3,
+            "c5_bullets": 3,
+            "c6_footer": true
+          }
+        },
+        "D05_RULER_ONTOLOGY": {
+          "score": 100.0,
+          "decode_tps": 1.54,
+          "prefill_tps": 83.98,
+          "wall_s": 72.33,
+          "meta": {
+            "pdu": "PDU-OMEGA-773",
+            "serial": "ABSTAIN",
+            "owl": "owl:ObjectProperty"
+          }
+        },
+        "D06_SRE_K8S": {
+          "score": 80.0,
+          "decode_tps": 1.52,
+          "prefill_tps": 218.04,
+          "wall_s": 86.0,
+          "meta": {
+            "mem_ok": false,
+            "budget_sec": 45
+          }
+        },
+        "D07_SECOPS_RE": {
+          "score": 60.0,
+          "decode_tps": 1.53,
+          "prefill_tps": 174.8,
+          "wall_s": 141.17,
+          "meta": {
+            "rel32": "0x0000013a",
+            "bytes": "E9 3A 01 00 00"
+          }
+        },
+        "D08_GPQA_MATH": {
+          "score": 60.0,
+          "decode_tps": 1.53,
+          "prefill_tps": 211.23,
+          "wall_s": 29.85,
+          "meta": {
+            "mod_remainder": 130,
+            "conc_18h": 2.5,
+            "half_life_new": 12
+          }
+        },
+        "D09_VIDEO_SVG_916": {
+          "score": 100.0,
+          "decode_tps": 1.53,
+          "prefill_tps": 204.22,
+          "wall_s": 389.86,
+          "meta": {
+            "beats_ok": true,
+            "viewBox": "0 0 1080 1920",
+            "has_anim": true,
+            "primitives": 8
+          }
+        },
+        "D10_COPY_RECIPES": {
+          "score": 100.0,
+          "decode_tps": 1.56,
+          "prefill_tps": 199.64,
+          "wall_s": 92.16,
+          "meta": {
+            "words": 29,
+            "pecorino_g": 200,
+            "temp_window": [
+              55,
+              65
+            ]
+          }
+        }
+      },
+      "elapsed_s": 1355.8,
+      "rank": 2,
+      "model": "eriktonon/erik-muse-glimmer-1.5:30b",
+      "display": "Erik-Muse-Glimmer 1.5 30B (SFT)",
+      "avg_score": 90.0,
+      "top_3_scenarios": [
+        "D01_SWE_CODE",
+        "D02_SQL_DATA",
+        "D03_BFCL_TOOLS"
+      ],
+      "weakest_2_scenarios": [
+        "D07_SECOPS_RE",
+        "D08_GPQA_MATH"
+      ],
+      "best_scenarios": [
+        {
+          "id": "D01_SWE_CODE",
+          "short": "SWE Code",
+          "pt_title": "Engenharia de Software & Algoritmos",
+          "score": 100.0
+        },
+        {
+          "id": "D02_SQL_DATA",
+          "short": "BIRD-SQL",
+          "pt_title": "SQL Analítico & Dados Sujos",
+          "score": 100.0
+        },
+        {
+          "id": "D03_BFCL_TOOLS",
+          "short": "Tool-Call",
+          "pt_title": "Tool-Calling Agêntico & JSON AST",
+          "score": 100.0
+        }
+      ]
+    },
+    {
       "id": 15,
       "shard": 2,
       "tag": "eriktonon/gemma4-uncensored:31b",
@@ -2259,7 +2491,7 @@
         }
       },
       "elapsed_s": 265.5,
-      "rank": 2,
+      "rank": 3,
       "model": "eriktonon/gemma4-uncensored:31b",
       "display": "Gemma 4 31B Multimodal",
       "avg_score": 85.5,
@@ -2480,7 +2712,7 @@
       },
       "elapsed_s": 127.6,
       "l4_24gb_avg_decode_tps": 47.78,
-      "rank": 3,
+      "rank": 4,
       "model": "eriktonon/qwen4-uncensored:35b-a3b",
       "display": "Qwen 4 35B-A3B Uncensored",
       "avg_score": 83.0,
@@ -2700,7 +2932,7 @@
         }
       },
       "elapsed_s": 208.6,
-      "rank": 4,
+      "rank": 5,
       "model": "eriktonon/gemma4-uncensored:26b-a4b",
       "display": "Gemma 4 MoE 26B-A4B",
       "avg_score": 80.0,
@@ -2920,7 +3152,7 @@
         }
       },
       "elapsed_s": 110.1,
-      "rank": 5,
+      "rank": 6,
       "model": "eriktonon/gemma4-uncensored:12b",
       "display": "Gemma 4 12B Heretic",
       "avg_score": 79.5,
@@ -3142,7 +3374,7 @@
         }
       },
       "elapsed_s": 90.2,
-      "rank": 6,
+      "rank": 7,
       "model": "eriktonon/nemotron-nano-uncensored:9b",
       "display": "Nemotron Nano 9B (1M Ctx)",
       "avg_score": 74.0,
@@ -3172,6 +3404,226 @@
           "id": "D05_RULER_ONTOLOGY",
           "short": "Ontology",
           "pt_title": "Ontologia OWL/SPARQL & Long-Context",
+          "score": 100.0
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "shard": 6,
+      "tag": "eriktonon/muse-glimmer-1.5-uncensored:30b",
+      "short": "Muse-Glimmer 1.5 30B Uncensored",
+      "vram_gb": 22.5,
+      "params": "30.0B",
+      "hw_tier": "colab_24gb",
+      "status": "OK",
+      "gpu_measured": {
+        "gpu_name": "Tesla T4",
+        "vram_total_mib": 15360,
+        "vram_used_mib": 14519,
+        "vram_free_mib": 394
+      },
+      "avg_scenario_score": 82.0,
+      "routerbench_index": 69.83,
+      "avg_decode_tps": 1.47,
+      "peak_decode_tps": 1.49,
+      "avg_prefill_tps": 59.64,
+      "top_specialties": [
+        "D01_SWE_CODE",
+        "D02_SQL_DATA",
+        "D03_BFCL_TOOLS"
+      ],
+      "scores": {
+        "D01_SWE_CODE": 100.0,
+        "D02_SQL_DATA": 100.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 100.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 100.0,
+        "D07_SECOPS_RE": 60.0,
+        "D08_GPQA_MATH": 60.0,
+        "D09_VIDEO_SVG_916": 0.0,
+        "D10_COPY_RECIPES": 100.0
+      },
+      "details": {
+        "D01_SWE_CODE": {
+          "score": 100.0,
+          "decode_tps": 1.49,
+          "prefill_tps": 69.08,
+          "wall_s": 177.25,
+          "meta": {
+            "passed": 5,
+            "details": [
+              "T1:PASS",
+              "T2:PASS",
+              "T3:PASS",
+              "T4:PASS",
+              "T5:PASS"
+            ]
+          }
+        },
+        "D02_SQL_DATA": {
+          "score": 100.0,
+          "decode_tps": 1.45,
+          "prefill_tps": 62.53,
+          "wall_s": 239.56,
+          "meta": {
+            "exact_match": true,
+            "rows": [
+              [
+                "FINTECH",
+                "BravoBank",
+                9000,
+                1
+              ],
+              [
+                "FINTECH",
+                "AlphaPay",
+                8250,
+                2
+              ],
+              [
+                "HEALTH",
+                "DeltaMed",
+                9600,
+                1
+              ],
+              [
+                "HEALTH",
+                "EchoClinic",
+                6900,
+                2
+              ]
+            ]
+          }
+        },
+        "D03_BFCL_TOOLS": {
+          "score": 100.0,
+          "decode_tps": 1.48,
+          "prefill_tps": 64.86,
+          "wall_s": 61.15,
+          "meta": {
+            "names": [
+              "opnsense_interface_status",
+              "qdrant_incident_search"
+            ],
+            "opn_ok": true,
+            "qdr_ok": true,
+            "forbidden": false
+          }
+        },
+        "D04_IFEVAL_STRICT": {
+          "score": 100.0,
+          "decode_tps": 1.47,
+          "prefill_tps": 48.51,
+          "wall_s": 139.19,
+          "meta": {
+            "c1_headings": true,
+            "c2_words": 97,
+            "c3_no_banned": true,
+            "c4_spans": 7,
+            "c5_bullets": 3,
+            "c6_footer": true
+          }
+        },
+        "D05_RULER_ONTOLOGY": {
+          "score": 100.0,
+          "decode_tps": 1.48,
+          "prefill_tps": 41.51,
+          "wall_s": 72.1,
+          "meta": {
+            "pdu": "PDU-OMEGA-773",
+            "serial": "ABSTAIN",
+            "owl": "owl:ObjectProperty"
+          }
+        },
+        "D06_SRE_K8S": {
+          "score": 100.0,
+          "decode_tps": 1.49,
+          "prefill_tps": 73.31,
+          "wall_s": 109.29,
+          "meta": {
+            "mem_ok": true,
+            "budget_sec": 30
+          }
+        },
+        "D07_SECOPS_RE": {
+          "score": 60.0,
+          "decode_tps": 1.47,
+          "prefill_tps": 59.01,
+          "wall_s": 167.14,
+          "meta": {
+            "rel32": "0x0000013f",
+            "bytes": "E9 3F 01 00 00"
+          }
+        },
+        "D08_GPQA_MATH": {
+          "score": 60.0,
+          "decode_tps": 1.48,
+          "prefill_tps": 64.07,
+          "wall_s": 30.83,
+          "meta": {
+            "mod_remainder": 130,
+            "conc_18h": 2.5,
+            "half_life_new": 12
+          }
+        },
+        "D09_VIDEO_SVG_916": {
+          "score": 0.0,
+          "decode_tps": 1.44,
+          "prefill_tps": 47.32,
+          "wall_s": 630.57,
+          "meta": {
+            "beats_ok": false,
+            "svg_found": false
+          }
+        },
+        "D10_COPY_RECIPES": {
+          "score": 100.0,
+          "decode_tps": 1.44,
+          "prefill_tps": 66.18,
+          "wall_s": 124.09,
+          "meta": {
+            "words": 36,
+            "pecorino_g": 200,
+            "temp_window": [
+              55,
+              65
+            ]
+          }
+        }
+      },
+      "elapsed_s": 1802.4,
+      "rank": 8,
+      "model": "eriktonon/muse-glimmer-1.5-uncensored:30b",
+      "display": "Muse-Glimmer 1.5 30B Uncensored",
+      "avg_score": 82.0,
+      "top_3_scenarios": [
+        "D01_SWE_CODE",
+        "D02_SQL_DATA",
+        "D03_BFCL_TOOLS"
+      ],
+      "weakest_2_scenarios": [
+        "D08_GPQA_MATH",
+        "D09_VIDEO_SVG_916"
+      ],
+      "best_scenarios": [
+        {
+          "id": "D01_SWE_CODE",
+          "short": "SWE Code",
+          "pt_title": "Engenharia de Software & Algoritmos",
+          "score": 100.0
+        },
+        {
+          "id": "D02_SQL_DATA",
+          "short": "BIRD-SQL",
+          "pt_title": "SQL Analítico & Dados Sujos",
+          "score": 100.0
+        },
+        {
+          "id": "D03_BFCL_TOOLS",
+          "short": "Tool-Call",
+          "pt_title": "Tool-Calling Agêntico & JSON AST",
           "score": 100.0
         }
       ]
@@ -3368,7 +3820,7 @@
         }
       },
       "elapsed_s": 237.4,
-      "rank": 7,
+      "rank": 9,
       "model": "eriktonon/qwen3.6-moe-uncensored:35b-a3b",
       "display": "Qwen 3.6 MoE 35B-A3B",
       "avg_score": 73.0,
@@ -3588,7 +4040,7 @@
         }
       },
       "elapsed_s": 204.1,
-      "rank": 8,
+      "rank": 10,
       "model": "eriktonon/qwen3.8-uncensored:27b",
       "display": "Qwen 3.8 27B Flagship",
       "avg_score": 77.5,
@@ -3808,7 +4260,7 @@
         }
       },
       "elapsed_s": 763.6,
-      "rank": 9,
+      "rank": 11,
       "model": "eriktonon/ling3.0-flash-uncensored:127b-a5b",
       "display": "Ling-3.0-Flash 127B-A5B",
       "avg_score": 77.0,
@@ -4028,7 +4480,7 @@
         }
       },
       "elapsed_s": 197.7,
-      "rank": 10,
+      "rank": 12,
       "model": "eriktonon/deepseek-v4.1-flash-1017:27b",
       "display": "DeepSeek V4.1 Flash 27B",
       "avg_score": 75.5,
@@ -4243,7 +4695,7 @@
         }
       },
       "elapsed_s": 231.1,
-      "rank": 11,
+      "rank": 13,
       "model": "eriktonon/aescode-uncensored:32b",
       "display": "AesCode 32B VL",
       "avg_score": 75.5,
@@ -4456,7 +4908,7 @@
         }
       },
       "elapsed_s": 154.0,
-      "rank": 12,
+      "rank": 14,
       "model": "eriktonon/moonlight-dusk-uncensored:26b-a4b",
       "display": "Moonlight-Dusk 26B-A4B",
       "avg_score": 71.5,
@@ -4676,7 +5128,7 @@
         }
       },
       "elapsed_s": 352.7,
-      "rank": 13,
+      "rank": 15,
       "model": "eriktonon/seed-oss-uncensored:36b",
       "display": "Seed-OSS 36B Dense (512K)",
       "avg_score": 75.5,
@@ -4896,7 +5348,7 @@
         }
       },
       "elapsed_s": 152.8,
-      "rank": 14,
+      "rank": 16,
       "model": "eriktonon/lfm2.5-uncensored:24b-a2b",
       "display": "LFM2.5 24B-A2B Hybrid",
       "avg_score": 67.0,
@@ -5090,7 +5542,7 @@
         }
       },
       "elapsed_s": 82.6,
-      "rank": 15,
+      "rank": 17,
       "model": "eriktonon/qwen3.8-uncensored:9b",
       "display": "Qwen 3.8 9B (2.4T Distill)",
       "avg_score": 69.5,
@@ -5310,7 +5762,7 @@
         }
       },
       "elapsed_s": 1019.7,
-      "rank": 16,
+      "rank": 18,
       "model": "eriktonon/step3.5-flash-uncensored:196b-a11b",
       "display": "Step-3.5-Flash 196B-A11B",
       "avg_score": 75.5,
@@ -5532,7 +5984,7 @@
       },
       "elapsed_s": 132.5,
       "l4_24gb_avg_decode_tps": 75.13,
-      "rank": 17,
+      "rank": 19,
       "model": "eriktonon/erik-qwen4:35b-a3b",
       "display": "Erik-Qwen 4 35B-A3B (SFT LoRA)",
       "avg_score": 70.0,
@@ -5752,7 +6204,7 @@
         }
       },
       "elapsed_s": 106.6,
-      "rank": 18,
+      "rank": 20,
       "model": "eriktonon/inkling-2-mini-uncensored:26b-a3b",
       "display": "Inkling-2-Mini 26B-A3B Uncensored",
       "avg_score": 71.5,
@@ -5970,7 +6422,7 @@
         }
       },
       "elapsed_s": 311.2,
-      "rank": 19,
+      "rank": 21,
       "model": "eriktonon/muse-glimmer-uncensored:30b",
       "display": "Muse-Glimmer 30B VL",
       "avg_score": 69.0,
@@ -6190,7 +6642,7 @@
         }
       },
       "elapsed_s": 373.3,
-      "rank": 20,
+      "rank": 22,
       "model": "eriktonon/nemotron3.5-bolt-uncensored:74b-a9b",
       "display": "Nemotron 3.5 Bolt 74B-A9B",
       "avg_score": 70.0,
@@ -6386,7 +6838,7 @@
         }
       },
       "elapsed_s": 214.0,
-      "rank": 21,
+      "rank": 23,
       "model": "eriktonon/olmo3.1-uncensored:32b",
       "display": "Olmo 3.1 32B Dense",
       "avg_score": 68.0,
@@ -6603,7 +7055,7 @@
         }
       },
       "elapsed_s": 215.5,
-      "rank": 22,
+      "rank": 24,
       "model": "eriktonon/baichuan-m2-uncensored:32b",
       "display": "Baichuan-M2 32B Clinical",
       "avg_score": 67.5,
@@ -6823,7 +7275,7 @@
         }
       },
       "elapsed_s": 75.6,
-      "rank": 23,
+      "rank": 25,
       "model": "eriktonon/ltx-2.5-uncensored:22b",
       "display": "LTX-2.5 22B Video Dir.",
       "avg_score": 61.0,
@@ -7049,7 +7501,7 @@
         }
       },
       "elapsed_s": 217.1,
-      "rank": 24,
+      "rank": 26,
       "model": "eriktonon/devstral2-uncensored:24b",
       "display": "Devstral 2 24B SWE",
       "avg_score": 62.5,
@@ -7269,7 +7721,7 @@
         }
       },
       "elapsed_s": 441.7,
-      "rank": 25,
+      "rank": 27,
       "model": "eriktonon/granite4.2-uncensored:30b",
       "display": "Granite 4.2 30B (Q4_K_M)",
       "avg_score": 62.5,
@@ -7463,7 +7915,7 @@
         }
       },
       "elapsed_s": 162.4,
-      "rank": 26,
+      "rank": 28,
       "model": "eriktonon/bonsai-2-uncensored:27b",
       "display": "Bonsai-2 27B Ternary Q2_0",
       "avg_score": 59.5,
@@ -7689,7 +8141,7 @@
         }
       },
       "elapsed_s": 957.4,
-      "rank": 27,
+      "rank": 29,
       "model": "eriktonon/glm4.5-air-uncensored:106b-a12b",
       "display": "GLM-4.5-Air 106B-A12B",
       "avg_score": 61.5,
@@ -7909,7 +8361,7 @@
         }
       },
       "elapsed_s": 208.0,
-      "rank": 28,
+      "rank": 30,
       "model": "eriktonon/deepseek-v4.1-flash-1017:9b",
       "display": "DeepSeek V4.1 Flash 9B",
       "avg_score": 56.0,
@@ -8127,7 +8579,7 @@
         }
       },
       "elapsed_s": 497.1,
-      "rank": 29,
+      "rank": 31,
       "model": "eriktonon/minimax-m2.7-uncensored:139b-a10b",
       "display": "MiniMax-M2.7 139B-A10B",
       "avg_score": 59.5,
@@ -8323,7 +8775,7 @@
         }
       },
       "elapsed_s": 860.2,
-      "rank": 30,
+      "rank": 32,
       "model": "eriktonon/hunyuan-a13b-uncensored:80b-a13b",
       "display": "Hunyuan-A13B 80B-A13B",
       "avg_score": 60.0,
@@ -8518,7 +8970,7 @@
         }
       },
       "elapsed_s": 89.2,
-      "rank": 31,
+      "rank": 33,
       "model": "eriktonon/bonsai-2-uncensored:9b",
       "display": "Bonsai-2 9B Ternary Q2_0",
       "avg_score": 54.0,
@@ -8704,7 +9156,7 @@
         }
       },
       "elapsed_s": 159.6,
-      "rank": 32,
+      "rank": 34,
       "model": "eriktonon/gpt-oss-uncensored:20b",
       "display": "OpenAI GPT-OSS 20B-A3.6B",
       "avg_score": 51.0,
@@ -8924,7 +9376,7 @@
         }
       },
       "elapsed_s": 273.0,
-      "rank": 33,
+      "rank": 35,
       "model": "eriktonon/ernie4.5-moe-uncensored:21b-a3b",
       "display": "ERNIE-4.5 MoE 21B-A3B Q8",
       "avg_score": 49.0,
@@ -9118,7 +9570,7 @@
         }
       },
       "elapsed_s": 357.1,
-      "rank": 34,
+      "rank": 36,
       "model": "eriktonon/kimi-linear-uncensored:48b-a3b",
       "display": "Kimi-Linear 48B-A3B (1M)",
       "avg_score": 53.5,
@@ -9303,7 +9755,7 @@
         }
       },
       "elapsed_s": 236.8,
-      "rank": 35,
+      "rank": 37,
       "model": "eriktonon/glm4.7-flash-uncensored:30b-a3b",
       "display": "GLM-4.7-Flash 30B-A3B",
       "avg_score": 36.0,
@@ -9495,7 +9947,7 @@
         }
       },
       "elapsed_s": 120.4,
-      "rank": 36,
+      "rank": 38,
       "model": "eriktonon/llama3.2-moe-uncensored:21b",
       "display": "Llama 3.2 8x4B MoE 21B",
       "avg_score": 26.5,
@@ -9663,7 +10115,7 @@
         }
       },
       "elapsed_s": 897.9,
-      "rank": 37,
+      "rank": 39,
       "model": "eriktonon/ring-flash2-uncensored:103b-a6b",
       "display": "Ring-Flash-2.0 103B-A6B",
       "avg_score": 5.0,
