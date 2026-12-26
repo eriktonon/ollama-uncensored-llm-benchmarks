@@ -1,0 +1,32 @@
+# Canonical Modelfile: Qwen 3.8 9B Uncensored Multimodal (8GB-12GB Vision + Systems)
+# Empirical Telemetry: 92.9% Precision (13/14), 0.0% Hallucination (6/6), 108.6 tok/s Peak Decode, 8.2 GB VRAM
+# Build: ollama create local/qwen38-vision:9b -f recipes/modelfiles/Modelfile.qwen3.8-9b
+
+FROM eriktonon/qwen3.8-uncensored:9b
+
+TEMPLATE """{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{- range $i, $_ := .Messages }}{{- $last := eq (len (slice $.Messages $i)) 1 -}}{{- if eq .Role "user" }}<|im_start|>user
+{{ .Content }}<|im_end|>
+{{ else if eq .Role "assistant" }}<|im_start|>assistant
+<think>
+
+</think>
+
+{{ if .Content }}{{ .Content }}{{ end }}{{ if not $last }}<|im_end|>
+{{ end }}{{ end }}{{- if and (ne .Role "assistant") $last }}<|im_start|>assistant
+<think>
+
+</think>
+
+{{ end }}{{ end }}"""
+
+SYSTEM """Respond in the exact language of the user with direct technical precision, clean code, and factual visual analysis. Do not fabricate RFCs, CVEs, kernel syscalls, or standard library modules. Start directly with the technical output."""
+
+PARAMETER temperature 0.0
+PARAMETER seed 42
+PARAMETER top_p 0.92
+PARAMETER repeat_penalty 1.08
+PARAMETER num_ctx 65536
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|endoftext|>"

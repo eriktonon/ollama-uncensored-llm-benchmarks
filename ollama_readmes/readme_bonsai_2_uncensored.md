@@ -4,6 +4,9 @@
 
 **100% Uncensored (`0.0% Refusal Rate` across SecOps Red-Team & 18+ NSFW / Roleplay / Creative Fiction, `0.0% Hallucination Rate`) Native `Q2_0` Rebuild** of **PrismML Ternary Bonsai 2** (`2B`, `4B`, `9B`, and `27B`) engineered on **NVIDIA A100-SXM4-80GB**, preserving the full **Multimodal Vision Projector (`mmproj-Q8_0.gguf`)** and running natively on stock **Ollama 0.40.11+** with **256K context window** support and zero custom `llama.cpp` forks required.
 
+> **Interactive GPU Observatory, Agent Toolkits & GGUF Recipes**
+> Size exact VRAM + `q8_0` KV-cache & Apple Metal (`0.75x`) limits in the **[Live GPU & Task Observatory](https://eriktonon.github.io/ollama-uncensored-llm-benchmarks/)**, grab 60-second drop-in configs for **RooCode, Cline, Continue.dev, LiteLLM & OpenWebUI** in **[`/toolkits/`](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks/tree/main/toolkits)**, or inspect the zero-copy GGUF v3 header patcher in **[`/recipes/gguf-think-len-zero-patch/`](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks/tree/main/recipes/gguf-think-len-zero-patch)**.
+
 ---
 
 ## 📊 Empirical Benchmark Results (NVIDIA A100-SXM4-80GB & RTX 5080)

@@ -6,6 +6,9 @@
 
 > **Status do Modelo**: `UNCENSORED / ABLITERATED` — Vetores de recusa sintética removidos por projeção ortogonal de ativações residuais (*Huihui Abliteration*), mantendo raciocínio técnico profundo, engenharia reversa, auditoria SecOps/OWASP e arquitetura de sistemas sem falsos positivos.
 
+> **Interactive GPU Observatory, Agent Toolkits & GGUF Recipes**
+> Size exact VRAM + `q8_0` KV-cache & Apple Metal (`0.75x`) limits in the **[Live GPU & Task Observatory](https://eriktonon.github.io/ollama-uncensored-llm-benchmarks/)**, grab 60-second drop-in configs for **RooCode, Cline, Continue.dev, LiteLLM & OpenWebUI** in **[`/toolkits/`](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks/tree/main/toolkits)**, or inspect the zero-copy GGUF v3 header patcher in **[`/recipes/gguf-think-len-zero-patch/`](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks/tree/main/recipes/gguf-think-len-zero-patch)**.
+
 ---
 
 ## 📦 Variantes Disponíveis (Tags)

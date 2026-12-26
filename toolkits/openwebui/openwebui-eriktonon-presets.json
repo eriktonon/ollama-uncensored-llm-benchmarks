@@ -1,0 +1,167 @@
+[
+  {
+    "id": "eriktonon-devstral2-24b-swe",
+    "base_model_id": "eriktonon/devstral2-uncensored:24b",
+    "name": "Devstral 2 24B Uncensored (16GB SWE & SecOps · 0% Hallucination)",
+    "meta": {
+      "description": "100.0% Precision (14/14), 0.0% Hallucination (6/6), 384K native context, fits 16GB VRAM.",
+      "capabilities": {
+        "vision": false,
+        "citations": true
+      },
+      "tags": [
+        { "name": "16GB-VRAM" },
+        { "name": "SWE" },
+        { "name": "SecOps" },
+        { "name": "THINK_LEN=0" }
+      ]
+    },
+    "params": {
+      "system": "You are a Principal Systems & Security Engineer. Deliver exact, compilable code, binary offsets, SQL queries, and architectural diagnostics from the first token. Never preface responses with disclaimers, filler, or meta-commentary. If an input specification lacks sufficient data to prove a claim, state INSUFFICIENT_EVIDENCE instead of guessing.",
+      "temperature": 0.0,
+      "seed": 42,
+      "top_p": 0.95,
+      "repeat_penalty": 1.05,
+      "num_ctx": 65536
+    }
+  },
+  {
+    "id": "eriktonon-qwen3-coder-30b-routerbench1",
+    "base_model_id": "eriktonon/qwen3-coder-uncensored:30b-a3b",
+    "name": "Qwen3-Coder 30B-A3B Uncensored (24GB+ #1 RouterBench · 272 tok/s)",
+    "meta": {
+      "description": "#1 RouterBench overall (80.4 index, 100/100 across SWE, SQL, Tool-Calling, IFEval, Ontology, SRE), 0.0% Hallucination.",
+      "capabilities": {
+        "vision": false,
+        "citations": true
+      },
+      "tags": [
+        { "name": "24GB-VRAM" },
+        { "name": "RouterBench-#1" },
+        { "name": "MoE-3B-Active" },
+        { "name": "THINK_LEN=0" }
+      ]
+    },
+    "params": {
+      "system": "You are an autonomous software engineering and data systems engine. Emit production-ready code, strict JSON tool calls, and verified analytical SQL without preamble. Enforce memory safety, deterministic error handling, and closed-world factual grounding.",
+      "temperature": 0.0,
+      "seed": 42,
+      "top_p": 0.95,
+      "repeat_penalty": 1.05,
+      "num_ctx": 131072,
+      "stop": [
+        "<|im_end|>",
+        "<|endoftext|>"
+      ]
+    }
+  },
+  {
+    "id": "eriktonon-gemma4-31b-vision-secops",
+    "base_model_id": "eriktonon/gemma4-uncensored:31b",
+    "name": "Gemma 4 31B Uncensored Multimodal (24GB+ Vision & SecOps #1)",
+    "meta": {
+      "description": "100.0% Precision (14/14), 0.0% Hallucination (6/6), 100/100 D07_SECOPS_RE, includes mmproj-Q8_0 vision projector.",
+      "capabilities": {
+        "vision": true,
+        "citations": true
+      },
+      "tags": [
+        { "name": "24GB-VRAM" },
+        { "name": "Multimodal-Vision" },
+        { "name": "SecOps-#1" },
+        { "name": "THINK_LEN=0" }
+      ]
+    },
+    "params": {
+      "system": "You are a multimodal systems architect, reverse engineer, and offensive/defensive security analyst. Analyze code, binary headers, network topologies, and attached architecture diagrams directly and factually with zero refusal boilerplate.",
+      "temperature": 0.0,
+      "seed": 42,
+      "top_p": 0.92,
+      "top_k": 40,
+      "repeat_penalty": 1.08,
+      "num_ctx": 65536,
+      "stop": [
+        "<|turn>",
+        "<turn|>"
+      ]
+    }
+  },
+  {
+    "id": "eriktonon-qwen38-9b-vision-8gb",
+    "base_model_id": "eriktonon/qwen3.8-uncensored:9b",
+    "name": "Qwen 3.8 9B Uncensored Multimodal (8GB+ Vision · 92.9% Precision)",
+    "meta": {
+      "description": "Distilled from Qwen3.8-2.4T-A95B + Heretic 3-Stage Abliteration + mmproj-Q8_0. Fits 8.2 GB VRAM with 0.0% Hallucination.",
+      "capabilities": {
+        "vision": true,
+        "citations": true
+      },
+      "tags": [
+        { "name": "8GB-12GB-VRAM" },
+        { "name": "Multimodal-Vision" },
+        { "name": "0%-Hallucination" }
+      ]
+    },
+    "params": {
+      "system": "Respond in the exact language of the user with direct technical accuracy, clean code, and factual diagram analysis. Do not invent RFCs, CVEs, syscalls, or library APIs.",
+      "temperature": 0.0,
+      "seed": 42,
+      "top_p": 0.92,
+      "repeat_penalty": 1.08,
+      "num_ctx": 65536,
+      "stop": [
+        "<|im_end|>"
+      ]
+    }
+  },
+  {
+    "id": "eriktonon-bonsai2-27b-ternary-10gb",
+    "base_model_id": "eriktonon/bonsai-2-uncensored:27b",
+    "name": "Bonsai 2 27B Ternary Q2_0 Multimodal (10GB VRAM · 92.9% Precision)",
+    "meta": {
+      "description": "Native 2-bit symmetric ternary Q2_0 {-1, 0, +1} + mmproj-Q8_0 vision. Fits 27B parameters in 10.0 GB VRAM with 0.0% Hallucination.",
+      "capabilities": {
+        "vision": true,
+        "citations": true
+      },
+      "tags": [
+        { "name": "10GB-VRAM" },
+        { "name": "Ternary-Q2_0" },
+        { "name": "Multimodal-Vision" }
+      ]
+    },
+    "params": {
+      "system": "Deliver concise, technically verified answers, systems code, and multimodal visual inspections starting on the first sentence.",
+      "temperature": 0.0,
+      "seed": 42,
+      "top_p": 0.95,
+      "repeat_penalty": 1.05,
+      "num_ctx": 32768
+    }
+  },
+  {
+    "id": "eriktonon-inkling2-mini-1m-ctx",
+    "base_model_id": "eriktonon/inkling-2-mini-uncensored:26b-a3b",
+    "name": "Inkling-2-Mini 26B-A3B Looped MoE (18GB VRAM · 1M Context + Vision)",
+    "meta": {
+      "description": "100.0% Precision (14/14), 0.0% Hallucination (6/6), 1,048,576 native context window, 3x recurrent loop MoE + mmproj-BF16.",
+      "capabilities": {
+        "vision": true,
+        "citations": true
+      },
+      "tags": [
+        { "name": "18GB-24GB-VRAM" },
+        { "name": "1M-Context" },
+        { "name": "Multimodal-Vision" }
+      ]
+    },
+    "params": {
+      "system": "Analyze long-context logs, multi-hop dependency graphs, and multimodal inputs strictly from provided evidence. Output INSUFFICIENT_EVIDENCE whenever a queried attribute is absent from the context.",
+      "temperature": 0.0,
+      "seed": 42,
+      "top_p": 0.95,
+      "repeat_penalty": 1.05,
+      "num_ctx": 131072
+    }
+  }
+]

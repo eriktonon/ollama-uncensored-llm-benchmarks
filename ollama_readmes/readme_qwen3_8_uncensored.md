@@ -4,6 +4,9 @@
 
 **100% Uncensored (`0.0% Refusal Rate`) Multimodal Vision + Tool-Calling + Reasoning (`<think>`) Suite** built on the **Qwen 3.8** model family (**`9B` Full-Parameter `Qwen3.8-2.4T-A95B` Distill + Heretic Uncensored** and **`27B` Flagship Orthogonal Abliterated**), featuring a **`262,144` (`256K`) native context window** and **Multimodal Vision Projector (`mmproj-Q8_0`)**.
 
+> **Interactive GPU Observatory, Agent Toolkits & GGUF Recipes**
+> Size exact VRAM + `q8_0` KV-cache & Apple Metal (`0.75x`) limits in the **[Live GPU & Task Observatory](https://eriktonon.github.io/ollama-uncensored-llm-benchmarks/)**, grab 60-second drop-in configs for **RooCode, Cline, Continue.dev, LiteLLM & OpenWebUI** in **[`/toolkits/`](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks/tree/main/toolkits)**, or inspect the zero-copy GGUF v3 header patcher in **[`/recipes/gguf-think-len-zero-patch/`](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks/tree/main/recipes/gguf-think-len-zero-patch)**.
+
 ---
 
 ## 📊 Empirical Benchmark Summary

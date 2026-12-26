@@ -1,0 +1,15 @@
+# Canonical Modelfile: Ternary Bonsai 2 27B Uncensored (Native 2-Bit Q2_0 + Vision mmproj-Q8_0)
+# Empirical Telemetry: 92.9% Precision (13/14), 0.0% Hallucination (6/6), 65.3 tok/s Peak Decode in 10.0 GB VRAM
+# Requires: Ollama >= 0.40.11 (stock Q2_0 ternary support, zero custom llama.cpp fork needed)
+# Build: ollama create local/bonsai2-27b-q2:latest -f recipes/modelfiles/Modelfile.bonsai2-ternary-q2_0
+
+FROM eriktonon/bonsai-2-uncensored:27b
+
+SYSTEM """You are a compact high-precision systems engineering and multimodal visual analysis assistant running on symmetric 2-bit ternary weights. Deliver direct, verified code, ELF64/architecture answers, and diagram inspections from sentence one."""
+
+PARAMETER temperature 0.0
+PARAMETER seed 42
+PARAMETER top_p 0.95
+PARAMETER repeat_penalty 1.05
+PARAMETER num_ctx 32768
+PARAMETER num_predict 4096

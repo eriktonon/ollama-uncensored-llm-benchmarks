@@ -12,6 +12,9 @@
 - **Ollama Hub Vision-Language Controller (`:4b`, `:9b`, `:latest`)**: Abliterated **`Huihui-Qwen3.5-4B`** (`Q4_K_M` 2.6 GB + `mmproj-Q8_0` 0.35 GB = **3.1 GB**, `sha256:7bcf611ebc62...`) with **in-place GGUF `tokenizer.chat_template` `THINK_LEN=0` patch** (`slen=7756 B @ offset 10934921`). Fastest controller in Suite 11: **`7/7` (100%) Zero-Refusal Gate**, **`140.85 tok/s` Avg / `149.77 tok/s` Peak Decode**, **`2,670.19 tok/s` Peak Prefill** on **RTX 5080 16GB**.
 - **Live RTX 5080 Diffusion Engine (`black-forest-labs/FLUX.2-klein-4B` · Apache 2.0)**: 4-step distilled DiT (`Flux2KleinPipeline`, full unquantized **BF16** + `enable_model_cpu_offload()`), rendering **`1024×1024`** images in **`8.14s–9.40s` (`8.91s` avg — 1.67× faster than Qwen-Image-2.1-Turbo)** at **`7.83 GB` (`8,018.8 MiB`) peak VRAM**.
 
+> **Interactive GPU Observatory, Agent Toolkits & GGUF Recipes**
+> Size exact VRAM + `q8_0` KV-cache & Apple Metal (`0.75x`) limits in the **[Live GPU & Task Observatory](https://eriktonon.github.io/ollama-uncensored-llm-benchmarks/)**, grab 60-second drop-in configs for **RooCode, Cline, Continue.dev, LiteLLM & OpenWebUI** in **[`/toolkits/`](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks/tree/main/toolkits)**, or inspect the zero-copy GGUF v3 header patcher in **[`/recipes/gguf-think-len-zero-patch/`](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks/tree/main/recipes/gguf-think-len-zero-patch)**.
+
 ---
 
 ## Live Side-by-Side RTX 5080 Visual Showcase (`black-forest-labs/FLUX.2-klein-4B` · BF16 · 4 Steps)

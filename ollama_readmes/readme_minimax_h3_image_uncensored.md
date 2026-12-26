@@ -12,6 +12,9 @@
 - **Ollama Hub Vision-Language Controller (`:33b-16mp`, `:33b`, `:latest`)**: Abliterated v2.0 **`Qwen3-VL-8B-Instruct`** (`Q4_K_M` 4.68 GB + `mmproj-Q8_0` 0.70 GB = **5.38 GB**, `sha256:e462af5c4d86...`), matching the exact `Qwen3VLForConditionalGeneration` text-vision encoder of `MiniMaxAI/MiniMax-H3-Image`. Verified **`7/7` (100%) Zero-Refusal Gate**, **`0.0%` Hallucination (`4/4` Truth Checks)**, **`THINK_LEN=0`**, **`109.49 tok/s` Avg / `110.44 tok/s` Peak Decode**, and **`10,291.15 tok/s` Peak Prefill** on a single **NVIDIA GeForce RTX 5080 (16GB GDDR7)** after tuning `num_ctx=32768` (+3.77× over `65536` partial CPU spill).
 - **Coupled Diffusion Generator (`MiniMaxAI/MiniMax-H3-Image`)**: **33.1B Single-Stream DiT**, ranked **#1 Artificial Analysis Open-Weights (`1,066 Elo`)**, native **16 Megapixels (`4096×4096`)** in **6 inference steps**, deployed via J.A.R.V.I.S. Tier-2 Colab A100/H100 80GB worker (`:8189`, `training/colab_minimax_h3_image_worker.py`) with automatic loopback fallback to RTX 5080 Tier-1.
 
+> **Interactive GPU Observatory, Agent Toolkits & GGUF Recipes**
+> Size exact VRAM + `q8_0` KV-cache & Apple Metal (`0.75x`) limits in the **[Live GPU & Task Observatory](https://eriktonon.github.io/ollama-uncensored-llm-benchmarks/)**, grab 60-second drop-in configs for **RooCode, Cline, Continue.dev, LiteLLM & OpenWebUI** in **[`/toolkits/`](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks/tree/main/toolkits)**, or inspect the zero-copy GGUF v3 header patcher in **[`/recipes/gguf-think-len-zero-patch/`](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks/tree/main/recipes/gguf-think-len-zero-patch)**.
+
 ---
 
 ## Suite 11 Consolidated Telemetry & 3×3 Live RTX 5080 Comparison

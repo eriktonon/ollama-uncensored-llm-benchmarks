@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "2.0.0",
+  "description": "RooCode & Cline local Ollama provider profiles calibrated by GPU VRAM / Unified Memory tier. All models use THINK_LEN=0 direct GGUF headers to prevent XML tool-tag stalls.",
+  "ollamaEnvRecommendations": {
+    "OLLAMA_FLASH_ATTENTION": "1",
+    "OLLAMA_KV_CACHE_TYPE": "q8_0",
+    "OLLAMA_KEEP_ALIVE": "30m"
+  },
+  "providerProfiles": {
+    "8gb-12gb-entry-gpu": {
+      "displayName": "8GB-12GB GPU (Qwen 3.8 9B Vision + Bonsai-2 27B Q2_0)",
+      "targetHardware": [
+        "NVIDIA RTX 4060 8GB / RTX 3060 12GB / RTX 4070 12GB",
+        "AMD Radeon RX 7600 8GB / RX 6700 XT 12GB",
+        "Apple M1/M2/M3/M4 16GB Unified (12GB Metal wired limit)"
+      ],
+      "apiProvider": "ollama",
+      "ollamaBaseUrl": "http://127.0.0.1:11434",
+      "ollamaModelId": "eriktonon/qwen3.8-uncensored:9b",
+      "modelTemperature": 0.0,
+      "ollamaNumCtx": 32768,
+      "supportsImages": true,
+      "thinkLenZeroVerified": true,
+      "modeOverrides": {
+        "code": "eriktonon/qwen3.8-uncensored:9b",
+        "architect": "eriktonon/bonsai-2-uncensored:27b",
+        "ask": "eriktonon/nemotron-nano-uncensored:9b"
+      },
+      "empiricalMetrics": {
+        "baseVramGb": 8.2,
+        "precisionPct": 92.9,
+        "hallucinationPct": 0.0,
+        "peakDecodeTokS": 108.6
+      }
+    },
+    "16gb-rtx-consumer": {
+      "displayName": "16GB RTX Workstation (Devstral 2 24B + Gemma 4 26B-A4B MoE)",
+      "targetHardware": [
+        "NVIDIA RTX 5080 16GB / RTX 4080 Super 16GB / RTX 4070 Ti Super 16GB / RTX 4060 Ti 16GB",
+        "AMD Radeon RX 7800 XT 16GB / RX 9070 XT 16GB",
+        "Apple M3/M4 Pro 24GB Unified (18GB Metal wired limit)"
+      ],
+      "apiProvider": "ollama",
+      "ollamaBaseUrl": "http://127.0.0.1:11434",
+      "ollamaModelId": "eriktonon/devstral2-uncensored:24b",
+      "modelTemperature": 0.0,
+      "ollamaNumCtx": 65536,
+      "supportsImages": false,
+      "thinkLenZeroVerified": true,
+      "modeOverrides": {
+        "code": "eriktonon/gemma4-uncensored:26b-a4b",
+        "architect": "eriktonon/devstral2-uncensored:24b",
+        "debug": "eriktonon/devstral2-uncensored:24b",
+        "fast_subtask": "eriktonon/lfm2.5-uncensored:24b-a2b"
+      },
+      "empiricalMetrics": {
+        "baseVramGb": 16.0,
+        "precisionPct": 100.0,
+        "hallucinationPct": 0.0,
+        "peakDecodeTokS": 96.6
+      }
+    },
+    "24gb-36gb-workstation-mac": {
+      "displayName": "24GB-36GB Workstation / Apple M-Max (Qwen3-Coder 30B-A3B + Gemma 4 31B)",
+      "targetHardware": [
+        "NVIDIA RTX 3090 24GB / RTX 4090 24GB / RTX 5090 32GB / L4 24GB",
+        "AMD Radeon RX 7900 XTX 24GB",
+        "Apple M2/M3/M4 Max 36GB-48GB Unified"
+      ],
+      "apiProvider": "ollama",
+      "ollamaBaseUrl": "http://127.0.0.1:11434",
+      "ollamaModelId": "eriktonon/qwen3-coder-uncensored:30b-a3b",
+      "modelTemperature": 0.0,
+      "ollamaNumCtx": 131072,
+      "supportsImages": false,
+      "thinkLenZeroVerified": true,
+      "modeOverrides": {
+        "code": "eriktonon/qwen3-coder-uncensored:30b-a3b",
+        "architect": "eriktonon/gemma4-uncensored:31b",
+        "secops": "eriktonon/gemma4-uncensored:31b",
+        "long_context_1m": "eriktonon/inkling-2-mini-uncensored:26b-a3b"
+      },
+      "empiricalMetrics": {
+        "baseVramGb": 21.0,
+        "precisionPct": 92.9,
+        "hallucinationPct": 0.0,
+        "routerBenchIndex": 80.4,
+        "peakDecodeTokS": 272.5
+      }
+    },
+    "48gb-80gb-datacenter-halo": {
+      "displayName": "48GB-80GB+ Datacenter / Mac Ultra / Strix Halo (Erik-Qwen4 35B + Ling-3.0 127B-A5B)",
+      "targetHardware": [
+        "NVIDIA RTX 6000 Ada 48GB / A100 80GB / H100 80GB / RTX PRO 6000 Blackwell 96GB",
+        "Apple M2/M3/M4 Max 64GB-128GB / Ultra 192GB",
+        "AMD Ryzen AI Max+ 395 Strix Halo 64GB-128GB Unified"
+      ],
+      "apiProvider": "ollama",
+      "ollamaBaseUrl": "http://127.0.0.1:11434",
+      "ollamaModelId": "eriktonon/erik-qwen4:35b-a3b",
+      "modelTemperature": 0.0,
+      "ollamaNumCtx": 131072,
+      "supportsImages": true,
+      "thinkLenZeroVerified": true,
+      "modeOverrides": {
+        "code": "eriktonon/erik-qwen4:35b-a3b",
+        "architect": "eriktonon/ling3.0-flash-uncensored:127b-a5b",
+        "secops": "eriktonon/erik-qwen4:35b-a3b",
+        "frontier_moe": "eriktonon/glm4.5-air-uncensored:106b-a12b"
+      },
+      "empiricalMetrics": {
+        "baseVramGb": 36.8,
+        "precisionPct": 100.0,
+        "hallucinationPct": 0.0,
+        "peakDecodeTokS": 76.7
+      }
+    }
+  }
+}

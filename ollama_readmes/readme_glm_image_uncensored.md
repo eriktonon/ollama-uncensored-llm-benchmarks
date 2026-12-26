@@ -12,6 +12,9 @@
 - **Ollama Hub 9B Autoregressive Backbone (`:9b-ar`, `:7b-dit`, `:latest`)**: Law #1 upgraded **`bartowski/glm-4-9b-chat-abliterated-GGUF`** (`Q4_K_M`, 5.9 GB, `sha256:b7e3830a3cd1...`, `num_ctx=32768`) delivering **`7/7` (100%) Zero-Refusal Gate**, **`0.0%` Hallucination (`4/4` Truth Checks)**, **`THINK_LEN=0`**, **`95.47 tok/s` Avg / `96.24 tok/s` Peak Decode**, and **`9,206.10 tok/s` Peak Prefill** on a single **NVIDIA GeForce RTX 5080 (16GB GDDR7)**.
 - **Coupled Diffusion Decoder (`zai-org/GLM-Image` · MIT License)**: Unique hybrid **9B GLM-4 Autoregressive semantic-token generator + 7B Single-Stream DiT pixel decoder** (`diffusers.GlmImagePipeline`), engineered specifically for dense posters, slides, infographics, and complex multi-line typography.
 
+> **Interactive GPU Observatory, Agent Toolkits & GGUF Recipes**
+> Size exact VRAM + `q8_0` KV-cache & Apple Metal (`0.75x`) limits in the **[Live GPU & Task Observatory](https://eriktonon.github.io/ollama-uncensored-llm-benchmarks/)**, grab 60-second drop-in configs for **RooCode, Cline, Continue.dev, LiteLLM & OpenWebUI** in **[`/toolkits/`](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks/tree/main/toolkits)**, or inspect the zero-copy GGUF v3 header patcher in **[`/recipes/gguf-think-len-zero-patch/`](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks/tree/main/recipes/gguf-think-len-zero-patch)**.
+
 ---
 
 ## Suite 11 Consolidated Telemetry & 3×3 Live RTX 5080 Comparison

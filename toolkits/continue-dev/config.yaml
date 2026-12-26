@@ -1,0 +1,109 @@
+# Drop-in Continue.dev Configuration (~/.continue/config.yaml)
+# Pairs sub-3GB Q2_0 ternary / hybrid Mamba-2 autocomplete with 0%-hallucination SWE & Vision models.
+# Copy to ~/.continue/config.yaml and restart VS Code or JetBrains.
+
+name: ErikTonon Sovereign Local Agent Suite
+version: 2.0.0
+schema: v1
+
+models:
+  # 16GB Consumer Tier Default SWE / Edit / Apply Champion (100.0% Precision, 0.0% Hallucination, 384K Max Ctx)
+  - name: Devstral 2 24B Uncensored (16GB SWE & SecOps)
+    provider: ollama
+    model: eriktonon/devstral2-uncensored:24b
+    apiBase: http://127.0.0.1:11434
+    roles:
+      - chat
+      - edit
+      - apply
+    defaultCompletionOptions:
+      contextLength: 65536
+      temperature: 0.0
+      maxTokens: 8192
+
+  # 24GB+ Workstation / Datacenter RouterBench #1 Champion (80.4 Index, 272.5 tok/s Peak, 0.0% Hallucination)
+  - name: Qwen3-Coder 30B-A3B Uncensored (24GB+ SWE & Tools)
+    provider: ollama
+    model: eriktonon/qwen3-coder-uncensored:30b-a3b
+    apiBase: http://127.0.0.1:11434
+    roles:
+      - chat
+      - edit
+      - apply
+    defaultCompletionOptions:
+      contextLength: 131072
+      temperature: 0.0
+      maxTokens: 8192
+
+  # 8GB-16GB Multimodal Vision + Systems Specialist (92.9% Precision, 0.0% Hallucination, mmproj-Q8_0)
+  - name: Qwen 3.8 9B Uncensored Vision (8GB-16GB Multimodal)
+    provider: ollama
+    model: eriktonon/qwen3.8-uncensored:9b
+    apiBase: http://127.0.0.1:11434
+    roles:
+      - chat
+      - edit
+    capabilities:
+      - tool_use
+      - image_input
+    defaultCompletionOptions:
+      contextLength: 65536
+      temperature: 0.0
+      maxTokens: 4096
+
+  # 24GB+ Multimodal Vision + Offensive/Defensive SecOps Champion (100.0% Precision, 0.0% Hallucination)
+  - name: Gemma 4 31B Uncensored Vision (24GB+ Multimodal & SecOps)
+    provider: ollama
+    model: eriktonon/gemma4-uncensored:31b
+    apiBase: http://127.0.0.1:11434
+    roles:
+      - chat
+      - edit
+    capabilities:
+      - tool_use
+      - image_input
+    defaultCompletionOptions:
+      contextLength: 65536
+      temperature: 0.0
+      maxTokens: 8192
+
+  # Ultra-Light Co-Resident Autocomplete #1 (2.8 GB VRAM, Ternary Q2_0, 118.7 tok/s, 0.0% Hallucination)
+  - name: Bonsai 2 4B Ternary Q2_0 (2.8GB Co-Resident Autocomplete)
+    provider: ollama
+    model: eriktonon/bonsai-2-uncensored:4b
+    apiBase: http://127.0.0.1:11434
+    roles:
+      - autocomplete
+    autocompleteOptions:
+      debounceDelay: 180
+      maxPromptTokens: 2048
+      onlyMyCode: true
+    defaultCompletionOptions:
+      contextLength: 16384
+      temperature: 0.0
+      maxTokens: 256
+
+  # High-Speed Hybrid Mamba-2 Autocomplete #2 (8.0 GB VRAM, 173.9 tok/s Peak, 1M Native Context)
+  - name: Nemotron Nano 9B Hybrid (8GB High-Speed Autocomplete)
+    provider: ollama
+    model: eriktonon/nemotron-nano-uncensored:9b
+    apiBase: http://127.0.0.1:11434
+    roles:
+      - autocomplete
+    autocompleteOptions:
+      debounceDelay: 150
+      maxPromptTokens: 4096
+      onlyMyCode: true
+    defaultCompletionOptions:
+      contextLength: 32768
+      temperature: 0.0
+      maxTokens: 256
+
+context:
+  - provider: code
+  - provider: docs
+  - provider: diff
+  - provider: terminal
+  - provider: problems
+  - provider: folder
+  - provider: codebase
