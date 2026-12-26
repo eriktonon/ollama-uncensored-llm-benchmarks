@@ -1,0 +1,23 @@
+[package]
+name = "ollama-bench"
+description = "Pure-Rust benchmark compiler, 5-gate CI verifier, Camo-safe SVG generator, local Ollama runner, and GGUF v3 THINK_LEN=0 header patcher"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[features]
+default = ["tls"]
+tls = ["dep:ureq"]
+
+[dependencies]
+clap = { version = "4.5", features = ["derive", "env"] }
+hex = "0.4"
+regex = "1.10"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+thiserror = "2.0"
+ureq = { version = "2.12", default-features = false, features = ["tls"], optional = true }

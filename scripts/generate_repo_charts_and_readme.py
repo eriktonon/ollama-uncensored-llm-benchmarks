@@ -1288,7 +1288,7 @@ Executed via [`scripts/benchmark_hallucination_context_colab.py`](scripts/benchm
 
 ## 5. Multi-Agent Full-Stack OLX Clone Benchmark (100% Local Models on RTX 5080 — V1 to V10)
 
-In addition to CLI/API kernel benchmarks, **10 local uncensored models (`8B` to `30.5B-A3B` MoE & `27B` Ternary `Q2_0`, 100% Local Execution — Zero Cloud APIs)** were stress-tested by orchestrating our **4-Wave Multi-Agent Pipeline (`homelab copilot` / JARVIS v2.0)** to build a complete **OLX Brasil Clone (`OLX Pay Escrow 5% + Entrega Fácil Correios/Jadlog + Chat Integrado + Filtro por DDD/Categoria`)** across 5 specialized agents (`pe-agents-ibm-arquitetura`, `pe-agents-ibm-banco-dados`, `pe-agents-ibm-rust-backend`, `pe-agents-ibm-frontend`, `pe-agents-ibm-sre`):
+In addition to CLI/API kernel benchmarks, **10 local uncensored models (`8B` to `30.5B-A3B` MoE & `27B` Ternary `Q2_0`, 100% Local Execution — Zero Cloud APIs)** were stress-tested by orchestrating our **4-Wave Multi-Agent Pipeline (`local-agent-cli`)** to build a complete **OLX Brasil Clone (`OLX Pay Escrow 5% + Entrega Fácil Correios/Jadlog + Chat Integrado + Filtro por DDD/Categoria`)** across 5 specialized agents (`system-architect`, `db-engineer`, `rust-backend`, `web-frontend`, `sre-pipeline`):
 
 | Local Model Tier (`100% Local RTX 5080 + 128GB DDR5`) | Peak / Avg `tok/s` | Total 4-Wave Time | Generated Code (`SQL` / `Rust` / `UI`) | Rendered OLX Clone UI (`1440x920`) |
 | :--- | :---: | :---: | :---: | :--- |

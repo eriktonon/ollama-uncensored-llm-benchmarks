@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" width="880" height="500" role="img" aria-labelledby="svg02-title svg02-desc">
+  <title id="svg02-title">VRAM vs. Precision Pareto Efficiency Frontier</title>
+  <desc id="svg02-desc">Scatter plot and Pareto step frontier comparing GPU VRAM footprint in GB against objective engineering precision across 46 LLM and VLM architectures.</desc>
+  <rect x="0" y="0" width="880" height="500" rx="10" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+  <text x="24" y="30" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700">VRAM Efficiency Pareto Frontier (46 LLM &amp; VLM Models)</text>
+  <text x="24" y="50" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11.5">Step frontier marks maximum objective precision (%) reachable at each GPU VRAM ceiling (5 Okabe-Ito archetype shapes)</text>
+  <rect x="68.0" y="76.0" width="780.0" height="354.0" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <line x1="68.0" y1="388.8" x2="848.0" y2="388.8" stroke="#262C36" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="60.0" y="392.3" text-anchor="end" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-variant-numeric="tabular-nums">30%</text>
+  <line x1="68.0" y1="327.1" x2="848.0" y2="327.1" stroke="#262C36" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="60.0" y="330.6" text-anchor="end" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-variant-numeric="tabular-nums">45%</text>
+  <line x1="68.0" y1="265.3" x2="848.0" y2="265.3" stroke="#262C36" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="60.0" y="268.8" text-anchor="end" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-variant-numeric="tabular-nums">60%</text>
+  <line x1="68.0" y1="203.6" x2="848.0" y2="203.6" stroke="#262C36" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="60.0" y="207.1" text-anchor="end" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-variant-numeric="tabular-nums">75%</text>
+  <line x1="68.0" y1="141.9" x2="848.0" y2="141.9" stroke="#262C36" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="60.0" y="145.4" text-anchor="end" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-variant-numeric="tabular-nums">90%</text>
+  <line x1="68.0" y1="100.7" x2="848.0" y2="100.7" stroke="#262C36" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="60.0" y="104.2" text-anchor="end" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-variant-numeric="tabular-nums">100%</text>
+  <line x1="165.5" y1="76.0" x2="165.5" y2="430.0" stroke="#30363D" stroke-width="1" stroke-dasharray="4,4"/>
+  <text x="165.5" y="446.0" text-anchor="middle" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10">8G</text>
+  <line x1="263.0" y1="76.0" x2="263.0" y2="430.0" stroke="#30363D" stroke-width="1" stroke-dasharray="4,4"/>
+  <text x="263.0" y="446.0" text-anchor="middle" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10">16G Consumer</text>
+  <line x1="360.5" y1="76.0" x2="360.5" y2="430.0" stroke="#30363D" stroke-width="1" stroke-dasharray="4,4"/>
+  <text x="360.5" y="446.0" text-anchor="middle" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10">24G Prosumer</text>
+  <line x1="555.5" y1="76.0" x2="555.5" y2="430.0" stroke="#30363D" stroke-width="1" stroke-dasharray="4,4"/>
+  <text x="555.5" y="446.0" text-anchor="middle" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10">40G A100</text>
+  <line x1="799.2" y1="76.0" x2="799.2" y2="430.0" stroke="#30363D" stroke-width="1" stroke-dasharray="4,4"/>
+  <text x="799.2" y="446.0" text-anchor="middle" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10">60G+ 80G Tier</text>
+  <polyline points="85.1,335.7 102.1,335.7 102.1,218.4 165.5,218.4 165.5,188.8 167.9,188.8 167.9,129.9 263.0,129.9 263.0,100.7 848.0,100.7" fill="none" stroke="#38BDF8" stroke-width="2.4"/>
+  <circle cx="263.0" cy="100.7" r="5.8" fill="#38BDF8" stroke="#F0F6FC" stroke-width="1.8"/>
+  <rect x="511.2" y="95.4" width="10.7" height="10.7" rx="1.5" fill="#2DD4BF" stroke="#0D1117" stroke-width="1.1"/>
+  <circle cx="336.1" cy="100.7" r="5.8" fill="#38BDF8" stroke="#0D1117" stroke-width="1.1"/>
+  <rect x="511.2" y="95.4" width="10.7" height="10.7" rx="1.5" fill="#2DD4BF" stroke="#0D1117" stroke-width="1.1"/>
+  <rect x="282.0" y="95.4" width="10.7" height="10.7" rx="1.5" fill="#2DD4BF" stroke="#0D1117" stroke-width="1.1"/>
+  <circle cx="342.2" cy="100.7" r="5.8" fill="#38BDF8" stroke="#0D1117" stroke-width="1.1"/>
+  <circle cx="342.2" cy="100.7" r="5.8" fill="#38BDF8" stroke="#0D1117" stroke-width="1.1"/>
+  <polygon points="360.5,93.6 367.6,100.7 360.5,107.8 353.4,100.7" fill="#FB923C" stroke="#0D1117" stroke-width="1.1"/>
+  <polygon points="263.0,93.6 270.1,100.7 263.0,107.8 255.9,100.7" fill="#FB923C" stroke="#0D1117" stroke-width="1.1"/>
+  <polygon points="323.9,122.8 331.0,129.9 323.9,137.0 316.9,129.9" fill="#FB923C" stroke="#0D1117" stroke-width="1.1"/>
+  <polygon points="256.9,122.8 264.0,129.9 256.9,137.0 249.8,129.9" fill="#FB923C" stroke="#0D1117" stroke-width="1.1"/>
+  <polygon points="659.1,122.8 666.2,129.9 659.1,137.0 652.0,129.9" fill="#FB923C" stroke="#0D1117" stroke-width="1.1"/>
+  <circle cx="167.9" cy="129.9" r="5.8" fill="#38BDF8" stroke="#F0F6FC" stroke-width="1.8"/>
+  <circle cx="330.0" cy="129.9" r="5.8" fill="#38BDF8" stroke="#0D1117" stroke-width="1.1"/>
+  <polygon points="189.9,122.8 197.0,135.9 182.8,135.9" fill="#FACC15" stroke="#0D1117" stroke-width="1.1"/>
+  <circle cx="372.7" cy="129.9" r="5.8" fill="#38BDF8" stroke="#0D1117" stroke-width="1.1"/>
+  <circle cx="494.6" cy="129.9" r="5.8" fill="#38BDF8" stroke="#0D1117" stroke-width="1.1"/>
+  <circle cx="330.0" cy="129.9" r="5.8" fill="#38BDF8" stroke="#0D1117" stroke-width="1.1"/>
+  <circle cx="372.7" cy="129.9" r="5.8" fill="#38BDF8" stroke="#0D1117" stroke-width="1.1"/>
+  <polygon points="750.5,152.5 757.6,159.6 750.5,166.6 743.4,159.6" fill="#FB923C" stroke="#0D1117" stroke-width="1.1"/>
+  <polygon points="665.2,152.5 672.3,159.6 665.2,166.6 658.1,159.6" fill="#FB923C" stroke="#0D1117" stroke-width="1.1"/>
+  <polygon points="250.8,152.5 257.9,159.6 250.8,166.6 243.7,159.6" fill="#FB923C" stroke="#0D1117" stroke-width="1.1"/>
+  <circle cx="342.2" cy="159.6" r="5.8" fill="#38BDF8" stroke="#0D1117" stroke-width="1.1"/>
+  <circle cx="665.2" cy="159.6" r="5.8" fill="#38BDF8" stroke="#0D1117" stroke-width="1.1"/>
+  <polygon points="806.6,152.5 813.6,159.6 806.6,166.6 799.5,159.6" fill="#FB923C" stroke="#0D1117" stroke-width="1.1"/>
+  <rect x="257.7" y="183.5" width="10.7" height="10.7" rx="1.5" fill="#2DD4BF" stroke="#0D1117" stroke-width="1.1"/>
+  <rect x="160.2" y="183.5" width="10.7" height="10.7" rx="1.5" fill="#2DD4BF" stroke="#F0F6FC" stroke-width="1.8"/>
+  <rect x="355.2" y="183.5" width="10.7" height="10.7" rx="1.5" fill="#2DD4BF" stroke="#0D1117" stroke-width="1.1"/>
+  <circle cx="336.1" cy="188.8" r="5.8" fill="#38BDF8" stroke="#0D1117" stroke-width="1.1"/>
+  <circle cx="579.9" cy="188.8" r="5.8" fill="#38BDF8" stroke="#0D1117" stroke-width="1.1"/>
+  <polygon points="341.0,211.3 348.1,218.4 341.0,225.5 333.9,218.4" fill="#FB923C" stroke="#0D1117" stroke-width="1.1"/>
+  <polygon points="102.1,211.3 109.2,224.4 95.0,224.4" fill="#FACC15" stroke="#F0F6FC" stroke-width="1.8"/>
+  <polygon points="115.5,211.3 122.6,224.4 108.5,224.4" fill="#FACC15" stroke="#0D1117" stroke-width="1.1"/>
+  <circle cx="180.1" cy="218.4" r="5.8" fill="#38BDF8" stroke="#0D1117" stroke-width="1.1"/>
+  <circle cx="164.3" cy="218.4" r="5.8" fill="#38BDF8" stroke="#0D1117" stroke-width="1.1"/>
+  <polygon points="410.5,212.0 416.0,215.2 416.0,221.6 410.5,224.8 405.0,221.6 405.0,215.2" fill="#E879F9" stroke="#0D1117" stroke-width="1.1"/>
+  <polygon points="253.2,211.3 260.3,218.4 253.2,225.5 246.2,218.4" fill="#FB923C" stroke="#0D1117" stroke-width="1.1"/>
+  <polygon points="638.4,240.6 645.5,247.6 638.4,254.7 631.3,247.6" fill="#FB923C" stroke="#0D1117" stroke-width="1.1"/>
+  <circle cx="309.3" cy="247.6" r="5.8" fill="#38BDF8" stroke="#0D1117" stroke-width="1.1"/>
+  <polygon points="232.5,270.2 239.6,277.3 232.5,284.4 225.5,277.3" fill="#FB923C" stroke="#0D1117" stroke-width="1.1"/>
+  <circle cx="189.9" cy="277.3" r="5.8" fill="#38BDF8" stroke="#0D1117" stroke-width="1.1"/>
+  <circle cx="348.3" cy="277.3" r="5.8" fill="#38BDF8" stroke="#0D1117" stroke-width="1.1"/>
+  <polygon points="317.8,299.4 324.9,306.5 317.8,313.6 310.8,306.5" fill="#FB923C" stroke="#0D1117" stroke-width="1.1"/>
+  <polygon points="85.1,328.7 92.1,341.8 78.0,341.8" fill="#FACC15" stroke="#F0F6FC" stroke-width="1.8"/>
+  <polygon points="244.7,387.5 251.8,394.6 244.7,401.7 237.6,394.6" fill="#FB923C" stroke="#0D1117" stroke-width="1.1"/>
+  <polygon points="638.4,387.5 645.5,394.6 638.4,401.7 631.3,394.6" fill="#FB923C" stroke="#0D1117" stroke-width="1.1"/>
+  <text x="95.1" y="339.7" text-anchor="start" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600">▲ Bonsai-2 2B (1.4G · 42.9%)</text>
+  <text x="98.1" y="207.4" text-anchor="start" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600">▲ Bonsai-2 4B (2.8G · 71.4%)</text>
+  <text x="161.9" y="119.9" text-anchor="start" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600">▲ Qwen 3.8 9B (8.2G · 92.9%)</text>
+  <text x="253.0" y="89.7" text-anchor="end" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600">▲ Devstral 2 24B (16G · 100%)</text>
+  <text x="346.1" y="117.7" text-anchor="start" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600">Gemma 4 31B (22G · 100%)</text>
+  <text x="526.5" y="90.7" text-anchor="start" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600">Erik-Qwen 4 35B (36.8G · 100%)</text>
+  <text x="649.1" y="119.9" text-anchor="end" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600">GLM-4.5 Air 106B (48.5G · 92.9%)</text>
+  <text x="796.6" y="177.6" text-anchor="end" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600">Step-3.5 196B (60.6G · 85.7%)</text>
+  <text x="458" y="464" text-anchor="middle" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600">Base GPU VRAM Footprint (GB)</text>
+  <text x="18" y="253" text-anchor="middle" transform="rotate(-90 18 253)" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600">Objective Precision (%)</text>
+  <circle cx="78.0" cy="484.0" r="5.2" fill="#38BDF8" stroke="#F0F6FC" stroke-width="1.0"/>
+  <text x="89.0" y="488" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">Dense</text>
+  <polygon points="190.0,477.7 196.3,484.0 190.0,490.3 183.7,484.0" fill="#FB923C" stroke="#F0F6FC" stroke-width="1.0"/>
+  <text x="201.0" y="488" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">Sparse MoE</text>
+  <rect x="331.2" y="479.2" width="9.6" height="9.6" rx="1.5" fill="#2DD4BF" stroke="#F0F6FC" stroke-width="1.0"/>
+  <text x="347.0" y="488" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">Hybrid SSM / Loop</text>
+  <polygon points="516.0,478.3 520.9,481.1 520.9,486.9 516.0,489.7 511.1,486.9 511.1,481.1" fill="#E879F9" stroke="#F0F6FC" stroke-width="1.0"/>
+  <text x="527.0" y="488" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">Linear-Attn MoE</text>
+  <polygon points="688.0,477.7 694.3,489.4 681.7,489.4" fill="#FACC15" stroke="#F0F6FC" stroke-width="1.0"/>
+  <text x="699.0" y="488" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">Ternary Q2_0</text>
+</svg>

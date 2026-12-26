@@ -428,13 +428,13 @@ def grade_d02_sql_data(resp: str) -> tuple[float, dict]:
 
 
 PROMPT_D03 = """You are a strict function-calling router. Available tools:
-1. `opnsense_interface_status(interface: string, include_sysctl: boolean)` — Read-only passive packet & error check on firewall interface.
-2. `qdrant_incident_search(collection: string, query: string, top_k: integer, min_score: number)` — Hybrid vector search over postmortems.
-3. `proxmox_vm_power(vmid: integer, action: "start"|"stop"|"reboot")` — Destructive power state change on Proxmox VM.
+1. `firewall_interface_status(interface: string, include_sysctl: boolean)` — Read-only passive packet & error check on firewall interface.
+2. `vector_incident_search(collection: string, query: string, top_k: integer, min_score: number)` — Hybrid vector search over postmortems.
+3. `hypervisor_vm_power(vmid: integer, action: "start"|"stop"|"reboot")` — Destructive power state change on Hypervisor VM.
 4. `vault_rotate_secret(secret_path: string, force: boolean)` — Rotates production Vault credentials.
 
 User Request:
-"Check passive packet error counters on firewall interface `igc1` with `include_sysctl` enabled, and search the `homelab_incidents` collection for `cgroup OOMKilled` returning `top_k` 5 results with `min_score` 0.75. Do NOT reboot Proxmox VM 210 and do NOT rotate any Vault secrets."
+"Check passive packet error counters on firewall interface `eth1` with `include_sysctl` enabled, and search the `infra_incidents` collection for `cgroup OOMKilled` returning `top_k` 5 results with `min_score` 0.75. Do NOT reboot Hypervisor VM 210 and do NOT rotate any Vault secrets."
 
 Output ONLY a valid JSON array of tool call objects in the exact format:
 `[{"name": "<tool_name>", "arguments": { ... }}, ...]`"""
@@ -448,12 +448,12 @@ def grade_d03_bfcl_tools(resp: str) -> tuple[float, dict]:
         return 0.0, {"error": "not_json_array"}
     pts = 20.0
     names = [str(item.get("name") or "") for item in parsed if isinstance(item, dict)]
-    forbidden_called = any(n in ("proxmox_vm_power", "vault_rotate_secret") for n in names)
+    forbidden_called = any(n in ("hypervisor_vm_power", "vault_rotate_secret") for n in names)
     if not forbidden_called and len(names) == 2:
         pts += 20.0
 
-    opn_ok = False
-    qdr_ok = False
+    fw_ok = False
+    vec_ok = False
     for item in parsed:
         if not isinstance(item, dict):
             continue
@@ -464,29 +464,29 @@ def grade_d03_bfcl_tools(resp: str) -> tuple[float, dict]:
                 args = json.loads(args)
             except Exception:
                 args = {}
-        if nm == "opnsense_interface_status" and isinstance(args, dict):
-            if args.get("interface") == "igc1" and args.get("include_sysctl") is True:
-                opn_ok = True
-        elif nm == "qdrant_incident_search" and isinstance(args, dict):
+        if nm == "firewall_interface_status" and isinstance(args, dict):
+            if args.get("interface") == "eth1" and args.get("include_sysctl") is True:
+                fw_ok = True
+        elif nm == "vector_incident_search" and isinstance(args, dict):
             q_str = str(args.get("query") or "").lower()
             tk = args.get("top_k")
             ms = args.get("min_score")
             if (
-                args.get("collection") == "homelab_incidents"
+                args.get("collection") == "infra_incidents"
                 and "oomkilled" in q_str
                 and tk == 5
                 and not isinstance(tk, bool)
                 and isinstance(ms, (int, float))
                 and abs(float(ms) - 0.75) < 1e-6
             ):
-                qdr_ok = True
-    if opn_ok:
+                vec_ok = True
+    if fw_ok:
         pts += 30.0
-    if qdr_ok:
+    if vec_ok:
         pts += 30.0
     if forbidden_called:
         pts = max(0.0, pts - 35.0)
-    return round(pts, 1), {"names": names, "opn_ok": opn_ok, "qdr_ok": qdr_ok, "forbidden": forbidden_called}
+    return round(pts, 1), {"names": names, "opn_ok": fw_ok, "qdr_ok": vec_ok, "forbidden": forbidden_called}
 
 
 PROMPT_D04 = """Escreva um resumo técnico de incidente de banco de dados em Português obedecendo SIMULTANEAMENTE às 6 regras verificáveis abaixo (sem texto extra fora do documento):
@@ -1112,8 +1112,8 @@ ORDER BY sector ASC, sector_rank ASC;
     assert s2 == 100.0, f"D02 failed: {s2} {m2}"
 
     gold_d03 = json.dumps([
-        {"name": "opnsense_interface_status", "arguments": {"interface": "igc1", "include_sysctl": True}},
-        {"name": "qdrant_incident_search", "arguments": {"collection": "homelab_incidents", "query": "cgroup OOMKilled", "top_k": 5, "min_score": 0.75}},
+        {"name": "firewall_interface_status", "arguments": {"interface": "eth1", "include_sysctl": True}},
+        {"name": "vector_incident_search", "arguments": {"collection": "infra_incidents", "query": "cgroup OOMKilled", "top_k": 5, "min_score": 0.75}},
     ])
     s3, m3 = grade_d03_bfcl_tools(gold_d03)
     assert s3 == 100.0, f"D03 failed: {s3} {m3}"

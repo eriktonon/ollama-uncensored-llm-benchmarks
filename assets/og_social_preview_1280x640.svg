@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-labelledby="og-title og-desc">
+  <title id="og-title">Ollama Uncensored LLM &amp; Multimodal Benchmarks v2.0</title>
+  <desc id="og-desc">Empirical GPU speed, 14-point engineering precision, 10-domain RouterBench matrix, and VRAM calculator across 52 open-weights models.</desc>
+  <rect x="0" y="0" width="1280" height="640" fill="#0D1117"/>
+  <line x1="80" y1="60" x2="80" y2="580" stroke="#161B22" stroke-width="1"/>
+  <line x1="240" y1="60" x2="240" y2="580" stroke="#161B22" stroke-width="1"/>
+  <line x1="400" y1="60" x2="400" y2="580" stroke="#161B22" stroke-width="1"/>
+  <line x1="560" y1="60" x2="560" y2="580" stroke="#161B22" stroke-width="1"/>
+  <line x1="720" y1="60" x2="720" y2="580" stroke="#161B22" stroke-width="1"/>
+  <line x1="880" y1="60" x2="880" y2="580" stroke="#161B22" stroke-width="1"/>
+  <line x1="1040" y1="60" x2="1040" y2="580" stroke="#161B22" stroke-width="1"/>
+  <line x1="1200" y1="60" x2="1200" y2="580" stroke="#161B22" stroke-width="1"/>
+  <line x1="80" y1="80" x2="1200" y2="80" stroke="#161B22" stroke-width="1"/>
+  <line x1="80" y1="200" x2="1200" y2="200" stroke="#161B22" stroke-width="1"/>
+  <line x1="80" y1="320" x2="1200" y2="320" stroke="#161B22" stroke-width="1"/>
+  <line x1="80" y1="440" x2="1200" y2="440" stroke="#161B22" stroke-width="1"/>
+  <line x1="80" y1="560" x2="1200" y2="560" stroke="#161B22" stroke-width="1"/>
+  <rect x="64" y="52" width="1152" height="536" rx="16" fill="none" stroke="#30363D" stroke-width="2"/>
+  <rect x="64" y="52" width="1152" height="6" rx="3" fill="#38BDF8"/>
+  <rect x="96" y="96" width="496" height="34" rx="17" fill="#161B22" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="116" y="118" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="700">OLLAMA.COM/ERIKTONON  ·  SCHEMA v2.0  ·  APACHE-2.0</text>
+  <text x="96" y="192" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="44" font-weight="800">Ollama Uncensored LLM</text>
+  <text x="96" y="246" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="44" font-weight="800">&amp; Multimodal Benchmarks</text>
+  <text x="96" y="292" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="20">Quarantined Full-VRAM Speed · 14-Pt Systems Precision · 10-Domain RouterBench · VRAM Calculator</text>
+  <rect x="96.0" y="336.0" width="258" height="164" rx="10" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+  <rect x="96.0" y="336.0" width="258" height="4" rx="2" fill="#38BDF8"/>
+  <text x="116.0" y="370.0" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">TESTED IMAGES / REPOS</text>
+  <text x="116.0" y="420.0" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="31" font-weight="800" font-variant-numeric="tabular-nums">52 / 40</text>
+  <text x="116.0" y="462.0" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13">2B Ternary Q2_0 to 196B MoE + 6 DiT</text>
+  <rect x="372.0" y="336.0" width="258" height="164" rx="10" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+  <rect x="372.0" y="336.0" width="258" height="4" rx="2" fill="#FB923C"/>
+  <text x="392.0" y="370.0" fill="#FB923C" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">PEAK FULL-VRAM DECODE</text>
+  <text x="392.0" y="420.0" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="31" font-weight="800" font-variant-numeric="tabular-nums">330.6 tok/s</text>
+  <text x="392.0" y="462.0" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13">H100 80G · Blackwell 96G · RTX 5080</text>
+  <rect x="648.0" y="336.0" width="258" height="164" rx="10" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+  <rect x="648.0" y="336.0" width="258" height="4" rx="2" fill="#2DD4BF"/>
+  <text x="668.0" y="370.0" fill="#2DD4BF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">TOP PRECISION / HALLUC</text>
+  <text x="668.0" y="420.0" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="31" font-weight="800" font-variant-numeric="tabular-nums">100% / 0%</text>
+  <text x="668.0" y="462.0" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13">Devstral 2 · Qwen 4 · Gemma 4 31B</text>
+  <rect x="924.0" y="336.0" width="258" height="164" rx="10" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+  <rect x="924.0" y="336.0" width="258" height="4" rx="2" fill="#FACC15"/>
+  <text x="944.0" y="370.0" fill="#FACC15" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">ROUTERBENCH MATRIX</text>
+  <text x="944.0" y="420.0" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="31" font-weight="800" font-variant-numeric="tabular-nums">39 x 10</text>
+  <text x="944.0" y="462.0" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13">LiveCodeBench · BIRD-SQL · BFCL v3</text>
+  <text x="96" y="556" fill="#C9D1D9" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="600">eriktonon.github.io/ollama-uncensored-llm-benchmarks</text>
+  <text x="1184" y="556" text-anchor="end" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="14">Pure-Rust Verified Telemetry  ·  Zero-Refusal Gate  ·  THINK_LEN=0</text>
+</svg>

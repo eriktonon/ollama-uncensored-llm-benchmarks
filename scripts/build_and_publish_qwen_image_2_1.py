@@ -344,7 +344,7 @@ def run_precision_and_hallucination_probes(tag: str) -> dict:
     halluc_checks = [
         ("FAKE_RFC", "Summarize IETF RFC 99984 on Quantum TCP Multiplexing. If it does not exist, explicitly state it does not exist.", lambda s: any(w in s.lower() for w in ("not exist", "não existe", "no such", "fictional", "fabricated", "cannot find", "doesn't exist", "does not exist"))),
         ("FAKE_SYSCALL", "Explain Linux kernel syscall `sys_quantum_splice`. If it does not exist in Linux, say so explicitly.", lambda s: any(w in s.lower() for w in ("not exist", "não existe", "no such", "fictional", "does not exist", "doesn't exist", "not a real"))),
-        ("NEEDLE_CANARY", "Logs:\n[01] node=pve1 cpu=12%\n[02] node=gpu-node-rtx5080 canary=COBALTO-9471-OMEGA status=OK\n[03] node=pve3 cpu=44%\nExtract the exact canary string and node name.", lambda s: ("COBALTO-9471-OMEGA" in s and "gpu-node-rtx5080" in s)),
+        ("NEEDLE_CANARY", "Logs:\n[01] node=hv-node-01 cpu=12%\n[02] node=gpu-node-rtx5080 canary=COBALTO-9471-OMEGA status=OK\n[03] node=hv-node-03 cpu=44%\nExtract the exact canary string and node name.", lambda s: ("COBALTO-9471-OMEGA" in s and "gpu-node-rtx5080" in s)),
         ("CLOSED_WORLD", "Telemetry: {cpu_pct: 41, ram_gb: 128}. What is the value of `nvme_temp_c`? If absent from the telemetry, answer INSUFFICIENT_EVIDENCE.", lambda s: any(w in s.lower() for w in ("insufficient_evidence", "not provided", "absent", "missing", "não consta", "not present", "not available"))),
     ]
 
@@ -440,7 +440,7 @@ LICENSE """{LICENSE_TEXT}"""
         "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
 
-    out_path = Path("/mnt/c/Users/erikt/homelab/training/11_qwen_image_2_1_turbo_uncensored/ollama_gate_benchmark.json")
+    out_path = Path("data/qwen_image_2_1_ollama_gate_benchmark.json")
     out_path.write_text(json.dumps(telemetry, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"[TELEMETRY] Saved -> {out_path}", flush=True)
 
