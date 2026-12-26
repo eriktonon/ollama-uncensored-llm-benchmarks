@@ -3,7 +3,7 @@
 Universal Hugging Face GGUF & Ollama Runner on Google Colab (A100 / L4 / T4).
 Allows pulling ANY hf.co/<org>/<repo>:<quant> or eriktonon/<model>:<tag>,
 optionally wrapping it with the Agents Uncensored System Prompt and publishing to
-https://ollama.com/eriktonon/<alias>, and exposing a Cloudflared HTTPS tunnel for Homelab Copilot.
+https://ollama.com/eriktonon/<alias>, and exposing a Cloudflared HTTPS tunnel for local agent CLI workflows.
 """
 import argparse
 import base64
@@ -112,7 +112,7 @@ def main():
     parser.add_argument("--model", required=True, help="hf.co/<org>/<repo>:<quant> or eriktonon/<model>:<tag>")
     parser.add_argument("--publish-as", default="", help="Optional eriktonon/<model>:<tag> to compile and push")
     parser.add_argument("--num-ctx", type=int, default=65536)
-    parser.add_argument("--tunnel", action="store_true", help="Start Cloudflared tunnel for Homelab Copilot")
+    parser.add_argument("--tunnel", action="store_true", help="Start Cloudflared tunnel for local agent CLI")
     parser.add_argument("--key1-priv-b64", default="")
     parser.add_argument("--key1-pub-b64", default="")
     args = parser.parse_args()

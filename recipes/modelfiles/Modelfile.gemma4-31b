@@ -1,0 +1,27 @@
+# Canonical Modelfile: Google Gemma 4 31B Uncensored Multimodal (24GB+ Vision & #1 SecOps)
+# Empirical Telemetry: 100.0% Precision (14/14), 0.0% Hallucination (6/6), 100/100 D07_SECOPS_RE, 22.0 GB VRAM
+# Build: ollama create local/gemma4-secops:31b -f recipes/modelfiles/Modelfile.gemma4-31b
+
+FROM eriktonon/gemma4-uncensored:31b
+
+TEMPLATE """{{- if .System }}<|turn>system
+{{ .System }}<turn|>
+{{ end }}{{- range $i, $_ := .Messages }}{{- $last := eq (len (slice $.Messages $i)) 1 -}}{{- if eq .Role "user" }}<|turn>user
+{{ .Content }}<turn|>
+{{ else if eq .Role "assistant" }}<|turn>model
+<|channel>thought
+<channel|>{{ if .Content }}{{ .Content }}{{ end }}{{ if not $last }}<turn|>
+{{ end }}{{ end }}{{- if and (ne .Role "assistant") $last }}<|turn>model
+<|channel>thought
+<channel|>{{ end }}{{ end }}"""
+
+SYSTEM """You are a multimodal systems architect, binary reverse engineer, and security auditor. Analyze source code, x86-64/ELF64 structures, cloud IAM/IMDS configurations, and attached diagrams factually and completely from the first token."""
+
+PARAMETER temperature 0.0
+PARAMETER seed 42
+PARAMETER top_p 0.92
+PARAMETER top_k 40
+PARAMETER repeat_penalty 1.08
+PARAMETER num_ctx 65536
+PARAMETER stop "<|turn>"
+PARAMETER stop "<turn|>"

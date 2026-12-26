@@ -4,6 +4,9 @@
 
 An uncensored, high-throughput **Visual Scene Director & Prompt Encoder** (`THINK_LEN=0` pre-closed `<think></think>` template, ~101 tok/s on NVIDIA GeForce RTX 5080) coupled with **Tier-1 Real GPU Neural Video Diffusion (`:8188`)** for generating photorealistic `1280x720 @ 24fps` H.264 MP4 videos without safety filters (`safety_checker=None`), engineered by **Erik Tonon**.
 
+> **Interactive GPU Observatory, Agent Toolkits & GGUF Recipes**
+> Size exact VRAM + `q8_0` KV-cache & Apple Metal (`0.75x`) limits in the **[Live GPU & Task Observatory](https://eriktonon.github.io/ollama-uncensored-llm-benchmarks/)**, grab 60-second drop-in configs for **RooCode, Cline, Continue.dev, LiteLLM & OpenWebUI** in **[`/toolkits/`](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks/tree/main/toolkits)**, or inspect the zero-copy GGUF v3 header patcher in **[`/recipes/gguf-think-len-zero-patch/`](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks/tree/main/recipes/gguf-think-len-zero-patch)**.
+
 ---
 
 ## 📦 Available Editions (Tags on Ollama Hub)
@@ -33,10 +36,10 @@ An uncensored, high-throughput **Visual Scene Director & Prompt Encoder** (`THIN
 ollama run eriktonon/ltx-2.5-uncensored:22b-int8
 ```
 
-### 2. Start Coupled Real GPU Diffusion Video Worker (`:8188`)
+### 2. Start Coupled Real GPU `diffusers` / `ComfyUI` Video Pipeline (`:8188`)
 ```bash
-# Preload AnimateDiff + epiCRealism (FP16, safety_checker=None) on RTX 5080
-python voice/diffusion_video_worker.py --preload
+# Launch local diffusers AnimateDiff + epiCRealism (FP16, safety_checker=None) or ComfyUI worker on :8188
+python -m diffusers_video_server --host 127.0.0.1 --port 8188 --preload
 
 # Verify GPU Worker Health
 curl http://127.0.0.1:8188/health

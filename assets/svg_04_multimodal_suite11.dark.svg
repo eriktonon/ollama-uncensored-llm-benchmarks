@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" role="img" aria-labelledby="svg04-title svg04-desc">
+  <title id="svg04-title">Multimodal DiT Image Suite 11 — Controller Decode Speed and 1024x1024 Render Latency</title>
+  <desc id="svg04-desc">Comparison of 6 uncensored DiT image generation controllers on Ollama Hub showing VLM prompt decode tok/s, 1024x1024 render latency in seconds, and peak VRAM footprint.</desc>
+  <rect x="0" y="0" width="880" height="420" rx="10" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+  <text x="24" y="30" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700">Multimodal Image Suite 11 — 6 DiT Controllers &amp; 1024x1024 Render Telemetry</text>
+  <text x="24" y="50" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11.5">All 6 Ollama Hub VLM/AR controllers pass 7/7 Zero-Refusal Gate (THINK_LEN=0) · Paired with local 16GB &amp; 80GB DiT synthesis</text>
+  <rect x="20" y="66" width="412" height="322" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="34" y="88" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">A. Ollama VLM/AR Controller Speed (RTX 5080 16GB)</text>
+  <rect x="448" y="66" width="412" height="322" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="462" y="88" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">B. DiT Synthesis Latency (s) &amp; Peak GPU VRAM (GB)</text>
+  <text x="34" y="119.0" fill="#FB923C" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600">▲ FLUX.2 Klein 4B (VLM+Di…</text>
+  <text x="34" y="133.0" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5">7/7 PASS · Apache-2.0</text>
+  <rect x="236" y="112.0" width="116" height="14" rx="3" fill="#0D1117"/>
+  <rect x="236" y="112.0" width="102.1" height="14" rx="3" fill="#38BDF8"/>
+  <text x="420" y="123.0" text-anchor="end" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" font-variant-numeric="tabular-nums">140.8 t/s</text>
+  <text x="462" y="119.0" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">flux2_klein_4b (4 steps)</text>
+  <text x="462" y="133.0" fill="#2DD4BF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600">Peak 7.83 GB VRAM (16G Fit)</text>
+  <rect x="632" y="112.0" width="168" height="14" rx="3" fill="#0D1117"/>
+  <rect x="632" y="112.0" width="74.8" height="14" rx="3" fill="#FB923C"/>
+  <text x="848" y="123.0" text-anchor="end" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" font-variant-numeric="tabular-nums">8.91s</text>
+  <text x="34" y="164.0" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600">Z-Image Turbo (4B+6B Di…</text>
+  <text x="34" y="178.0" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5">7/7 PASS · Apache-2.0</text>
+  <rect x="236" y="157.0" width="116" height="14" rx="3" fill="#0D1117"/>
+  <rect x="236" y="157.0" width="93.8" height="14" rx="3" fill="#38BDF8"/>
+  <text x="420" y="168.0" text-anchor="end" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" font-variant-numeric="tabular-nums">129.4 t/s</text>
+  <text x="462" y="164.0" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">z_image_turbo (9 steps)</text>
+  <text x="462" y="178.0" fill="#2DD4BF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600">Peak 3.47 GB VRAM (16G Fit)</text>
+  <rect x="632" y="157.0" width="168" height="14" rx="3" fill="#0D1117"/>
+  <rect x="632" y="157.0" width="94.4" height="14" rx="3" fill="#FB923C"/>
+  <text x="848" y="168.0" text-anchor="end" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" font-variant-numeric="tabular-nums">11.24s</text>
+  <text x="34" y="209.0" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600">Qwen-Image 2.1 Turbo (8…</text>
+  <text x="34" y="223.0" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5">7/7 PASS · Apache-2.0 / Qwen…</text>
+  <rect x="236" y="202.0" width="116" height="14" rx="3" fill="#0D1117"/>
+  <rect x="236" y="202.0" width="80.5" height="14" rx="3" fill="#38BDF8"/>
+  <text x="420" y="213.0" text-anchor="end" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" font-variant-numeric="tabular-nums">111.1 t/s</text>
+  <text x="462" y="209.0" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">qwen_image_2_1_turbo (8 steps)</text>
+  <text x="462" y="223.0" fill="#2DD4BF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600">Peak 5.50 GB VRAM (16G Fit)</text>
+  <rect x="632" y="202.0" width="168" height="14" rx="3" fill="#0D1117"/>
+  <rect x="632" y="202.0" width="124.7" height="14" rx="3" fill="#FB923C"/>
+  <text x="848" y="213.0" text-anchor="end" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" font-variant-numeric="tabular-nums">14.85s</text>
+  <text x="34" y="254.0" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600">MiniMax-H3-Image (8B+33…</text>
+  <text x="34" y="268.0" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5">7/7 PASS · Apache-2.0 / Mini…</text>
+  <rect x="236" y="247.0" width="116" height="14" rx="3" fill="#0D1117"/>
+  <rect x="236" y="247.0" width="79.4" height="14" rx="3" fill="#38BDF8"/>
+  <text x="420" y="258.0" text-anchor="end" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" font-variant-numeric="tabular-nums">109.5 t/s</text>
+  <text x="462" y="254.0" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">minimax_h3_image_33b (6 steps)</text>
+  <text x="462" y="268.0" fill="#E879F9" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600">Peak 72.60 GB VRAM (80G DC)</text>
+  <rect x="632" y="247.0" width="168" height="14" rx="3" fill="#0D1117"/>
+  <rect x="632" y="247.0" width="53.8" height="14" rx="3" fill="#FB923C"/>
+  <text x="848" y="258.0" text-anchor="end" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" font-variant-numeric="tabular-nums">6.40s</text>
+  <text x="34" y="299.0" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600">MOSS-Image SFT (9B+5.1B…</text>
+  <text x="34" y="313.0" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5">7/7 PASS · Apache-2.0</text>
+  <rect x="236" y="292.0" width="116" height="14" rx="3" fill="#0D1117"/>
+  <rect x="236" y="292.0" width="75.6" height="14" rx="3" fill="#38BDF8"/>
+  <text x="420" y="303.0" text-anchor="end" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" font-variant-numeric="tabular-nums">104.2 t/s</text>
+  <text x="462" y="299.0" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">moss_image_sft (24 steps)</text>
+  <text x="462" y="313.0" fill="#2DD4BF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600">Peak 8.60 GB VRAM (16G Fit)</text>
+  <rect x="632" y="292.0" width="168" height="14" rx="3" fill="#0D1117"/>
+  <rect x="632" y="292.0" width="132.7" height="14" rx="3" fill="#FB923C"/>
+  <text x="848" y="303.0" text-anchor="end" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" font-variant-numeric="tabular-nums">15.80s</text>
+  <text x="34" y="344.0" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600">GLM-Image (9B AR + 7B D…</text>
+  <text x="34" y="358.0" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5">7/7 PASS · MIT</text>
+  <rect x="236" y="337.0" width="116" height="14" rx="3" fill="#0D1117"/>
+  <rect x="236" y="337.0" width="69.2" height="14" rx="3" fill="#38BDF8"/>
+  <text x="420" y="348.0" text-anchor="end" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" font-variant-numeric="tabular-nums">95.5 t/s</text>
+  <text x="462" y="344.0" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600">glm_image_hybrid (20 steps)</text>
+  <text x="462" y="358.0" fill="#2DD4BF" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600">Peak 9.80 GB VRAM (16G Fit)</text>
+  <rect x="632" y="337.0" width="168" height="14" rx="3" fill="#0D1117"/>
+  <rect x="632" y="337.0" width="136.1" height="14" rx="3" fill="#FB923C"/>
+  <text x="848" y="348.0" text-anchor="end" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" font-variant-numeric="tabular-nums">16.20s</text>
+  <text x="24" y="407" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="10">Lower render time (s) = faster 1024x1024 generation · Qwen-Image 2.1 Turbo includes native 0..255 RGBA alpha transparency &amp; I2I editing</text>
+</svg>

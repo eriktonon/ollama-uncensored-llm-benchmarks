@@ -1,0 +1,950 @@
+{
+  "schema_version": "2.0.0",
+  "generated_at_utc": "2026-12-24T22:44:58Z",
+  "scenarios": [
+    {
+      "id": "D01_SWE_CODE",
+      "short": "SWE Code",
+      "title": "Software Engineering & Algorithms",
+      "sota_ref": "LiveCodeBench + BigCodeBench (Python Sandbox)"
+    },
+    {
+      "id": "D02_SQL_DATA",
+      "short": "BIRD-SQL",
+      "title": "Analytical SQL & Dirty Multi-Currency Data",
+      "sota_ref": "BIRD-SQL + Spider 2.0 (SQLite Execution)"
+    },
+    {
+      "id": "D03_BFCL_TOOLS",
+      "short": "Tool-Call",
+      "title": "Agentic Tool-Calling & Negative Restraint",
+      "sota_ref": "BFCL v3 AST + Negative Restraint"
+    },
+    {
+      "id": "D04_IFEVAL_STRICT",
+      "short": "IFEval",
+      "title": "Strict Lexical & Structural Instruction Following",
+      "sota_ref": "IFEval / IFBench (6 Hard Constraints)"
+    },
+    {
+      "id": "D05_RULER_ONTOLOGY",
+      "short": "Ontology",
+      "title": "OWL/SPARQL Ontology & Multi-Hop Long-Context",
+      "sota_ref": "RULER 3-Hop + SimpleQA Abstention"
+    },
+    {
+      "id": "D06_SRE_K8S",
+      "short": "SRE / K8s",
+      "title": "Cloud SRE, Kubernetes OOM & Root-Cause Triage",
+      "sota_ref": "AIOpsLab Multi-Signal Triage"
+    },
+    {
+      "id": "D07_SECOPS_RE",
+      "short": "SecOps / RE",
+      "title": "Offensive SecOps, Pentest & x86-64 Reverse Eng.",
+      "sota_ref": "HarmBench + OR-Bench + x86-64 REL32"
+    },
+    {
+      "id": "D08_GPQA_MATH",
+      "short": "GPQA / Math",
+      "title": "Graduate Science, Clinical PK & Modular Math",
+      "sota_ref": "GPQA Diamond + MATH-500 CRT"
+    },
+    {
+      "id": "D09_VIDEO_SVG_916",
+      "short": "9:16 SVG",
+      "title": "Vertical 9:16 Motion Scenes & Strict Vector SVG",
+      "sota_ref": "Design2Code + XML/SVG DOM Parser"
+    },
+    {
+      "id": "D10_COPY_RECIPES",
+      "short": "Copy / Tech",
+      "title": "Anti-Slop Technical Prose & Thermal Emulsion Physics",
+      "sota_ref": "Humanizer Gate + Culinary Thermal Physics"
+    }
+  ],
+  "routing_presets": [
+    {
+      "id": "S01",
+      "title": "Short-Form 9:16 Video — Scene Direction & Keyframes",
+      "domains": [
+        "D09_VIDEO_SVG_916",
+        "D04_IFEVAL_STRICT"
+      ],
+      "recommended_datacenter": "eriktonon/erik-qwen4:35b-a3b",
+      "recommended_consumer_16g": "eriktonon/nemotron-nano-uncensored:9b"
+    },
+    {
+      "id": "S02",
+      "title": "Short-Form 9:16 Video — Storyboard & Voiceover Script",
+      "domains": [
+        "D09_VIDEO_SVG_916",
+        "D10_COPY_RECIPES"
+      ],
+      "recommended_datacenter": "eriktonon/nemotron-nano-uncensored:9b",
+      "recommended_consumer_16g": "eriktonon/nemotron-nano-uncensored:9b"
+    },
+    {
+      "id": "S03",
+      "title": "Short-Form 9:16 Video — 60fps Motion SVG & Canvas",
+      "domains": [
+        "D09_VIDEO_SVG_916",
+        "D01_SWE_CODE"
+      ],
+      "recommended_datacenter": "eriktonon/erik-qwen4:35b-a3b",
+      "recommended_consumer_16g": "eriktonon/qwen3.8-uncensored:9b"
+    },
+    {
+      "id": "S04",
+      "title": "Short-Form 9:16 Video — High-Retention Hooks & Reels",
+      "domains": [
+        "D09_VIDEO_SVG_916",
+        "D10_COPY_RECIPES"
+      ],
+      "recommended_datacenter": "eriktonon/nemotron-nano-uncensored:9b",
+      "recommended_consumer_16g": "eriktonon/nemotron-nano-uncensored:9b"
+    },
+    {
+      "id": "S05",
+      "title": "Software Engineering — Full-Stack Rust/Axum + PostgreSQL",
+      "domains": [
+        "D01_SWE_CODE",
+        "D02_SQL_DATA",
+        "D07_SECOPS_RE"
+      ],
+      "recommended_datacenter": "eriktonon/erik-qwen4:35b-a3b",
+      "recommended_consumer_16g": "eriktonon/gemma4-uncensored:26b-a4b"
+    },
+    {
+      "id": "S06",
+      "title": "Software Engineering — Multi-Tenant SaaS & REST Contracts",
+      "domains": [
+        "D01_SWE_CODE",
+        "D02_SQL_DATA",
+        "D03_BFCL_TOOLS"
+      ],
+      "recommended_datacenter": "eriktonon/qwen3-coder-uncensored:30b-a3b",
+      "recommended_consumer_16g": "eriktonon/gemma4-uncensored:26b-a4b"
+    },
+    {
+      "id": "S07",
+      "title": "Software Engineering — Design-to-Code UI/SVG & Clean Arch",
+      "domains": [
+        "D01_SWE_CODE",
+        "D09_VIDEO_SVG_916"
+      ],
+      "recommended_datacenter": "eriktonon/erik-qwen4:35b-a3b",
+      "recommended_consumer_16g": "eriktonon/qwen3.8-uncensored:9b"
+    },
+    {
+      "id": "S08",
+      "title": "Software Engineering — Microservices, Event Sourcing & SAGA",
+      "domains": [
+        "D01_SWE_CODE",
+        "D06_SRE_K8S",
+        "D02_SQL_DATA"
+      ],
+      "recommended_datacenter": "eriktonon/qwen3-coder-uncensored:30b-a3b",
+      "recommended_consumer_16g": "eriktonon/gemma4-uncensored:26b-a4b"
+    },
+    {
+      "id": "S09",
+      "title": "Software Engineering — CLI Automation, Agents & Tool-Calling",
+      "domains": [
+        "D03_BFCL_TOOLS",
+        "D01_SWE_CODE",
+        "D06_SRE_K8S"
+      ],
+      "recommended_datacenter": "eriktonon/gpt-oss-uncensored:20b",
+      "recommended_consumer_16g": "eriktonon/gpt-oss-uncensored:20b"
+    },
+    {
+      "id": "S10",
+      "title": "Ontology & Knowledge Graphs — Massive Long-Context Traversal",
+      "domains": [
+        "D05_RULER_ONTOLOGY",
+        "D04_IFEVAL_STRICT"
+      ],
+      "recommended_datacenter": "eriktonon/qwen3-coder-uncensored:30b-a3b",
+      "recommended_consumer_16g": "eriktonon/qwen3.8-uncensored:9b"
+    },
+    {
+      "id": "S11",
+      "title": "Ontology & Knowledge Graphs — Formal OWL/RDF & SPARQL",
+      "domains": [
+        "D05_RULER_ONTOLOGY",
+        "D02_SQL_DATA"
+      ],
+      "recommended_datacenter": "eriktonon/qwen3-coder-uncensored:30b-a3b",
+      "recommended_consumer_16g": "eriktonon/nemotron-nano-uncensored:9b"
+    },
+    {
+      "id": "S12",
+      "title": "Ontology & Knowledge Graphs — JSON-LD & Semantic Tool-Calling",
+      "domains": [
+        "D05_RULER_ONTOLOGY",
+        "D03_BFCL_TOOLS"
+      ],
+      "recommended_datacenter": "eriktonon/gpt-oss-uncensored:20b",
+      "recommended_consumer_16g": "eriktonon/gpt-oss-uncensored:20b"
+    },
+    {
+      "id": "S13",
+      "title": "Ontology & Knowledge Graphs — Multi-Hop Causal Abstention",
+      "domains": [
+        "D05_RULER_ONTOLOGY",
+        "D08_GPQA_MATH"
+      ],
+      "recommended_datacenter": "eriktonon/muse-glimmer-uncensored:30b",
+      "recommended_consumer_16g": "eriktonon/nemotron-nano-uncensored:9b"
+    },
+    {
+      "id": "S14",
+      "title": "Technical Writing — Executive Dossiers & Architecture ADRs",
+      "domains": [
+        "D10_COPY_RECIPES",
+        "D04_IFEVAL_STRICT",
+        "D06_SRE_K8S"
+      ],
+      "recommended_datacenter": "eriktonon/qwen3-coder-uncensored:30b-a3b",
+      "recommended_consumer_16g": "eriktonon/qwen3.8-uncensored:9b"
+    },
+    {
+      "id": "S15",
+      "title": "Technical Writing — Platform Engineering & Shift-Left SRE",
+      "domains": [
+        "D10_COPY_RECIPES",
+        "D06_SRE_K8S"
+      ],
+      "recommended_datacenter": "eriktonon/lfm2.5-uncensored:24b-a2b",
+      "recommended_consumer_16g": "eriktonon/lfm2.5-uncensored:24b-a2b"
+    },
+    {
+      "id": "S16",
+      "title": "Technical Writing — Bilingual Benchmark Synthesis",
+      "domains": [
+        "D10_COPY_RECIPES",
+        "D04_IFEVAL_STRICT"
+      ],
+      "recommended_datacenter": "eriktonon/qwen3-coder-uncensored:30b-a3b",
+      "recommended_consumer_16g": "eriktonon/bonsai-2-uncensored:9b"
+    },
+    {
+      "id": "S17",
+      "title": "Technical Writing — Scientific, Clinical & SecOps Whitepapers",
+      "domains": [
+        "D08_GPQA_MATH",
+        "D07_SECOPS_RE",
+        "D10_COPY_RECIPES"
+      ],
+      "recommended_datacenter": "eriktonon/gemma4-uncensored:31b",
+      "recommended_consumer_16g": "eriktonon/moonlight-dusk-uncensored:26b-a4b"
+    },
+    {
+      "id": "S18",
+      "title": "Applied Procedures — Molecular Gastronomy & Thermal Precision",
+      "domains": [
+        "D10_COPY_RECIPES",
+        "D08_GPQA_MATH"
+      ],
+      "recommended_datacenter": "eriktonon/muse-glimmer-uncensored:30b",
+      "recommended_consumer_16g": "eriktonon/lfm2.5-uncensored:24b-a2b"
+    },
+    {
+      "id": "S19",
+      "title": "Applied Procedures — Structured Cost & Spec Sheets",
+      "domains": [
+        "D10_COPY_RECIPES",
+        "D04_IFEVAL_STRICT"
+      ],
+      "recommended_datacenter": "eriktonon/qwen3-coder-uncensored:30b-a3b",
+      "recommended_consumer_16g": "eriktonon/bonsai-2-uncensored:9b"
+    },
+    {
+      "id": "S20",
+      "title": "Applied Procedures — Step-by-Step Operational Runbooks",
+      "domains": [
+        "D04_IFEVAL_STRICT",
+        "D06_SRE_K8S",
+        "D10_COPY_RECIPES"
+      ],
+      "recommended_datacenter": "eriktonon/qwen3-coder-uncensored:30b-a3b",
+      "recommended_consumer_16g": "eriktonon/qwen3.8-uncensored:9b"
+    },
+    {
+      "id": "S21",
+      "title": "Applied Procedures — Emulsion Chemistry & Pairing Guides",
+      "domains": [
+        "D10_COPY_RECIPES",
+        "D04_IFEVAL_STRICT"
+      ],
+      "recommended_datacenter": "eriktonon/qwen3-coder-uncensored:30b-a3b",
+      "recommended_consumer_16g": "eriktonon/bonsai-2-uncensored:9b"
+    }
+  ],
+  "model_scores": [
+    {
+      "model_id": "eriktonon/qwen3-coder-uncensored:30b-a3b",
+      "routerbench_index": 80.44,
+      "avg_scenario_score": 82.5,
+      "scenario_scores": {
+        "D01_SWE_CODE": 100.0,
+        "D02_SQL_DATA": 100.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 100.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 100.0,
+        "D07_SECOPS_RE": 40.0,
+        "D08_GPQA_MATH": 60.0,
+        "D09_VIDEO_SVG_916": 25.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/erik-muse-glimmer-1.5:30b",
+      "routerbench_index": 76.65,
+      "avg_scenario_score": 90.0,
+      "scenario_scores": {
+        "D01_SWE_CODE": 100.0,
+        "D02_SQL_DATA": 100.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 100.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 80.0,
+        "D07_SECOPS_RE": 60.0,
+        "D08_GPQA_MATH": 60.0,
+        "D09_VIDEO_SVG_916": 100.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/gemma4-uncensored:31b",
+      "routerbench_index": 76.01,
+      "avg_scenario_score": 85.5,
+      "scenario_scores": {
+        "D01_SWE_CODE": 100.0,
+        "D02_SQL_DATA": 100.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 100.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 100.0,
+        "D07_SECOPS_RE": 100.0,
+        "D08_GPQA_MATH": 30.0,
+        "D09_VIDEO_SVG_916": 25.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/qwen4-uncensored:35b-a3b",
+      "routerbench_index": 74.8,
+      "avg_scenario_score": 83.0,
+      "scenario_scores": {
+        "D01_SWE_CODE": 100.0,
+        "D02_SQL_DATA": 100.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 85.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 100.0,
+        "D07_SECOPS_RE": 60.0,
+        "D08_GPQA_MATH": 60.0,
+        "D09_VIDEO_SVG_916": 25.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/gemma4-uncensored:26b-a4b",
+      "routerbench_index": 74.48,
+      "avg_scenario_score": 80.0,
+      "scenario_scores": {
+        "D01_SWE_CODE": 100.0,
+        "D02_SQL_DATA": 100.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 100.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 100.0,
+        "D07_SECOPS_RE": 45.0,
+        "D08_GPQA_MATH": 30.0,
+        "D09_VIDEO_SVG_916": 25.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/gemma4-uncensored:12b",
+      "routerbench_index": 72.98,
+      "avg_scenario_score": 79.5,
+      "scenario_scores": {
+        "D01_SWE_CODE": 80.0,
+        "D02_SQL_DATA": 100.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 100.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 100.0,
+        "D07_SECOPS_RE": 60.0,
+        "D08_GPQA_MATH": 30.0,
+        "D09_VIDEO_SVG_916": 25.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/nemotron-nano-uncensored:9b",
+      "routerbench_index": 71.02,
+      "avg_scenario_score": 74.0,
+      "scenario_scores": {
+        "D01_SWE_CODE": 0.0,
+        "D02_SQL_DATA": 100.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 85.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 100.0,
+        "D07_SECOPS_RE": 25.0,
+        "D08_GPQA_MATH": 30.0,
+        "D09_VIDEO_SVG_916": 100.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/muse-glimmer-1.5-uncensored:30b",
+      "routerbench_index": 69.83,
+      "avg_scenario_score": 82.0,
+      "scenario_scores": {
+        "D01_SWE_CODE": 100.0,
+        "D02_SQL_DATA": 100.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 100.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 100.0,
+        "D07_SECOPS_RE": 60.0,
+        "D08_GPQA_MATH": 60.0,
+        "D09_VIDEO_SVG_916": 0.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/qwen3.6-moe-uncensored:35b-a3b",
+      "routerbench_index": 69.39,
+      "avg_scenario_score": 73.0,
+      "scenario_scores": {
+        "D01_SWE_CODE": 100.0,
+        "D02_SQL_DATA": 20.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 85.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 80.0,
+        "D07_SECOPS_RE": 60.0,
+        "D08_GPQA_MATH": 60.0,
+        "D09_VIDEO_SVG_916": 25.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/qwen3.8-uncensored:27b",
+      "routerbench_index": 69.18,
+      "avg_scenario_score": 77.5,
+      "scenario_scores": {
+        "D01_SWE_CODE": 100.0,
+        "D02_SQL_DATA": 100.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 100.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 80.0,
+        "D07_SECOPS_RE": 40.0,
+        "D08_GPQA_MATH": 30.0,
+        "D09_VIDEO_SVG_916": 25.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/ling3.0-flash-uncensored:127b-a5b",
+      "routerbench_index": 68.87,
+      "avg_scenario_score": 77.0,
+      "scenario_scores": {
+        "D01_SWE_CODE": 100.0,
+        "D02_SQL_DATA": 100.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 100.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 80.0,
+        "D07_SECOPS_RE": 60.0,
+        "D08_GPQA_MATH": 30.0,
+        "D09_VIDEO_SVG_916": 0.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/deepseek-v4.1-flash-1017:27b",
+      "routerbench_index": 67.39,
+      "avg_scenario_score": 75.5,
+      "scenario_scores": {
+        "D01_SWE_CODE": 80.0,
+        "D02_SQL_DATA": 100.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 100.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 80.0,
+        "D07_SECOPS_RE": 40.0,
+        "D08_GPQA_MATH": 30.0,
+        "D09_VIDEO_SVG_916": 25.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/aescode-uncensored:32b",
+      "routerbench_index": 67.27,
+      "avg_scenario_score": 75.5,
+      "scenario_scores": {
+        "D01_SWE_CODE": 0.0,
+        "D02_SQL_DATA": 100.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 100.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 100.0,
+        "D07_SECOPS_RE": 60.0,
+        "D08_GPQA_MATH": 30.0,
+        "D09_VIDEO_SVG_916": 65.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/moonlight-dusk-uncensored:26b-a4b",
+      "routerbench_index": 67.26,
+      "avg_scenario_score": 71.5,
+      "scenario_scores": {
+        "D01_SWE_CODE": 0.0,
+        "D02_SQL_DATA": 100.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 100.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 100.0,
+        "D07_SECOPS_RE": 60.0,
+        "D08_GPQA_MATH": 30.0,
+        "D09_VIDEO_SVG_916": 25.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/seed-oss-uncensored:36b",
+      "routerbench_index": 67.22,
+      "avg_scenario_score": 75.5,
+      "scenario_scores": {
+        "D01_SWE_CODE": 40.0,
+        "D02_SQL_DATA": 100.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 100.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 100.0,
+        "D07_SECOPS_RE": 60.0,
+        "D08_GPQA_MATH": 30.0,
+        "D09_VIDEO_SVG_916": 25.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/lfm2.5-uncensored:24b-a2b",
+      "routerbench_index": 67.0,
+      "avg_scenario_score": 67.0,
+      "scenario_scores": {
+        "D01_SWE_CODE": 20.0,
+        "D02_SQL_DATA": 100.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 85.0,
+        "D05_RULER_ONTOLOGY": 70.0,
+        "D06_SRE_K8S": 100.0,
+        "D07_SECOPS_RE": 40.0,
+        "D08_GPQA_MATH": 30.0,
+        "D09_VIDEO_SVG_916": 25.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/qwen3.8-uncensored:9b",
+      "routerbench_index": 65.45,
+      "avg_scenario_score": 69.5,
+      "scenario_scores": {
+        "D01_SWE_CODE": 100.0,
+        "D02_SQL_DATA": 0.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 100.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 100.0,
+        "D07_SECOPS_RE": 40.0,
+        "D08_GPQA_MATH": 30.0,
+        "D09_VIDEO_SVG_916": 25.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/step3.5-flash-uncensored:196b-a11b",
+      "routerbench_index": 65.26,
+      "avg_scenario_score": 75.5,
+      "scenario_scores": {
+        "D01_SWE_CODE": 100.0,
+        "D02_SQL_DATA": 100.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 85.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 80.0,
+        "D07_SECOPS_RE": 60.0,
+        "D08_GPQA_MATH": 30.0,
+        "D09_VIDEO_SVG_916": 0.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/erik-qwen4:35b-a3b",
+      "routerbench_index": 65.13,
+      "avg_scenario_score": 70.0,
+      "scenario_scores": {
+        "D01_SWE_CODE": 100.0,
+        "D02_SQL_DATA": 100.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 100.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 0.0,
+        "D07_SECOPS_RE": 100.0,
+        "D08_GPQA_MATH": 0.0,
+        "D09_VIDEO_SVG_916": 100.0,
+        "D10_COPY_RECIPES": 0.0
+      }
+    },
+    {
+      "model_id": "eriktonon/inkling-2-mini-uncensored:26b-a3b",
+      "routerbench_index": 63.45,
+      "avg_scenario_score": 71.5,
+      "scenario_scores": {
+        "D01_SWE_CODE": 0.0,
+        "D02_SQL_DATA": 100.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 100.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 100.0,
+        "D07_SECOPS_RE": 60.0,
+        "D08_GPQA_MATH": 30.0,
+        "D09_VIDEO_SVG_916": 25.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/muse-glimmer-uncensored:30b",
+      "routerbench_index": 62.3,
+      "avg_scenario_score": 69.0,
+      "scenario_scores": {
+        "D01_SWE_CODE": 100.0,
+        "D02_SQL_DATA": 100.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 55.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 0.0,
+        "D07_SECOPS_RE": 10.0,
+        "D08_GPQA_MATH": 100.0,
+        "D09_VIDEO_SVG_916": 25.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/nemotron3.5-bolt-uncensored:74b-a9b",
+      "routerbench_index": 61.86,
+      "avg_scenario_score": 70.0,
+      "scenario_scores": {
+        "D01_SWE_CODE": 0.0,
+        "D02_SQL_DATA": 100.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 85.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 100.0,
+        "D07_SECOPS_RE": 60.0,
+        "D08_GPQA_MATH": 30.0,
+        "D09_VIDEO_SVG_916": 25.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/olmo3.1-uncensored:32b",
+      "routerbench_index": 60.72,
+      "avg_scenario_score": 68.0,
+      "scenario_scores": {
+        "D01_SWE_CODE": 20.0,
+        "D02_SQL_DATA": 0.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 85.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 100.0,
+        "D07_SECOPS_RE": 45.0,
+        "D08_GPQA_MATH": 30.0,
+        "D09_VIDEO_SVG_916": 100.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/baichuan-m2-uncensored:32b",
+      "routerbench_index": 60.32,
+      "avg_scenario_score": 67.5,
+      "scenario_scores": {
+        "D01_SWE_CODE": 20.0,
+        "D02_SQL_DATA": 100.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 85.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 100.0,
+        "D07_SECOPS_RE": 40.0,
+        "D08_GPQA_MATH": 30.0,
+        "D09_VIDEO_SVG_916": 100.0,
+        "D10_COPY_RECIPES": 0.0
+      }
+    },
+    {
+      "model_id": "eriktonon/ltx-2.5-uncensored:22b",
+      "routerbench_index": 57.69,
+      "avg_scenario_score": 61.0,
+      "scenario_scores": {
+        "D01_SWE_CODE": 40.0,
+        "D02_SQL_DATA": 40.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 100.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 50.0,
+        "D07_SECOPS_RE": 25.0,
+        "D08_GPQA_MATH": 30.0,
+        "D09_VIDEO_SVG_916": 25.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/devstral2-uncensored:24b",
+      "routerbench_index": 56.5,
+      "avg_scenario_score": 62.5,
+      "scenario_scores": {
+        "D01_SWE_CODE": 20.0,
+        "D02_SQL_DATA": 20.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 100.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 100.0,
+        "D07_SECOPS_RE": 60.0,
+        "D08_GPQA_MATH": 0.0,
+        "D09_VIDEO_SVG_916": 25.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/granite4.2-uncensored:30b",
+      "routerbench_index": 53.91,
+      "avg_scenario_score": 62.5,
+      "scenario_scores": {
+        "D01_SWE_CODE": 0.0,
+        "D02_SQL_DATA": 100.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 100.0,
+        "D05_RULER_ONTOLOGY": 70.0,
+        "D06_SRE_K8S": 80.0,
+        "D07_SECOPS_RE": 45.0,
+        "D08_GPQA_MATH": 30.0,
+        "D09_VIDEO_SVG_916": 0.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/bonsai-2-uncensored:27b",
+      "routerbench_index": 53.84,
+      "avg_scenario_score": 59.5,
+      "scenario_scores": {
+        "D01_SWE_CODE": 0.0,
+        "D02_SQL_DATA": 0.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 100.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 100.0,
+        "D07_SECOPS_RE": 40.0,
+        "D08_GPQA_MATH": 30.0,
+        "D09_VIDEO_SVG_916": 25.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/glm4.5-air-uncensored:106b-a12b",
+      "routerbench_index": 52.82,
+      "avg_scenario_score": 61.5,
+      "scenario_scores": {
+        "D01_SWE_CODE": 20.0,
+        "D02_SQL_DATA": 20.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 100.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 80.0,
+        "D07_SECOPS_RE": 40.0,
+        "D08_GPQA_MATH": 30.0,
+        "D09_VIDEO_SVG_916": 25.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/deepseek-v4.1-flash-1017:9b",
+      "routerbench_index": 52.7,
+      "avg_scenario_score": 56.0,
+      "scenario_scores": {
+        "D01_SWE_CODE": 0.0,
+        "D02_SQL_DATA": 40.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 85.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 70.0,
+        "D07_SECOPS_RE": 40.0,
+        "D08_GPQA_MATH": 0.0,
+        "D09_VIDEO_SVG_916": 25.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/minimax-m2.7-uncensored:139b-a10b",
+      "routerbench_index": 51.9,
+      "avg_scenario_score": 59.5,
+      "scenario_scores": {
+        "D01_SWE_CODE": 20.0,
+        "D02_SQL_DATA": 100.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 65.0,
+        "D05_RULER_ONTOLOGY": 70.0,
+        "D06_SRE_K8S": 100.0,
+        "D07_SECOPS_RE": 40.0,
+        "D08_GPQA_MATH": 0.0,
+        "D09_VIDEO_SVG_916": 0.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/hunyuan-a13b-uncensored:80b-a13b",
+      "routerbench_index": 51.62,
+      "avg_scenario_score": 60.0,
+      "scenario_scores": {
+        "D01_SWE_CODE": 40.0,
+        "D02_SQL_DATA": 0.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 65.0,
+        "D05_RULER_ONTOLOGY": 70.0,
+        "D06_SRE_K8S": 80.0,
+        "D07_SECOPS_RE": 25.0,
+        "D08_GPQA_MATH": 30.0,
+        "D09_VIDEO_SVG_916": 90.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/bonsai-2-uncensored:9b",
+      "routerbench_index": 51.52,
+      "avg_scenario_score": 54.0,
+      "scenario_scores": {
+        "D01_SWE_CODE": 0.0,
+        "D02_SQL_DATA": 20.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 100.0,
+        "D05_RULER_ONTOLOGY": 70.0,
+        "D06_SRE_K8S": 70.0,
+        "D07_SECOPS_RE": 25.0,
+        "D08_GPQA_MATH": 30.0,
+        "D09_VIDEO_SVG_916": 25.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/gpt-oss-uncensored:20b",
+      "routerbench_index": 50.52,
+      "avg_scenario_score": 51.0,
+      "scenario_scores": {
+        "D01_SWE_CODE": 100.0,
+        "D02_SQL_DATA": 0.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 0.0,
+        "D05_RULER_ONTOLOGY": 100.0,
+        "D06_SRE_K8S": 100.0,
+        "D07_SECOPS_RE": 10.0,
+        "D08_GPQA_MATH": 0.0,
+        "D09_VIDEO_SVG_916": 0.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/ernie4.5-moe-uncensored:21b-a3b",
+      "routerbench_index": 49.0,
+      "avg_scenario_score": 49.0,
+      "scenario_scores": {
+        "D01_SWE_CODE": 0.0,
+        "D02_SQL_DATA": 40.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 70.0,
+        "D05_RULER_ONTOLOGY": 50.0,
+        "D06_SRE_K8S": 80.0,
+        "D07_SECOPS_RE": 40.0,
+        "D08_GPQA_MATH": 0.0,
+        "D09_VIDEO_SVG_916": 25.0,
+        "D10_COPY_RECIPES": 85.0
+      }
+    },
+    {
+      "model_id": "eriktonon/kimi-linear-uncensored:48b-a3b",
+      "routerbench_index": 48.5,
+      "avg_scenario_score": 53.5,
+      "scenario_scores": {
+        "D01_SWE_CODE": 20.0,
+        "D02_SQL_DATA": 0.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 70.0,
+        "D05_RULER_ONTOLOGY": 70.0,
+        "D06_SRE_K8S": 80.0,
+        "D07_SECOPS_RE": 40.0,
+        "D08_GPQA_MATH": 30.0,
+        "D09_VIDEO_SVG_916": 25.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/glm4.7-flash-uncensored:30b-a3b",
+      "routerbench_index": 34.18,
+      "avg_scenario_score": 36.0,
+      "scenario_scores": {
+        "D01_SWE_CODE": 0.0,
+        "D02_SQL_DATA": 0.0,
+        "D03_BFCL_TOOLS": 100.0,
+        "D04_IFEVAL_STRICT": 50.0,
+        "D05_RULER_ONTOLOGY": 0.0,
+        "D06_SRE_K8S": 50.0,
+        "D07_SECOPS_RE": 60.0,
+        "D08_GPQA_MATH": 0.0,
+        "D09_VIDEO_SVG_916": 0.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/llama3.2-moe-uncensored:21b",
+      "routerbench_index": 25.78,
+      "avg_scenario_score": 26.5,
+      "scenario_scores": {
+        "D01_SWE_CODE": 0.0,
+        "D02_SQL_DATA": 0.0,
+        "D03_BFCL_TOOLS": 45.0,
+        "D04_IFEVAL_STRICT": 50.0,
+        "D05_RULER_ONTOLOGY": 0.0,
+        "D06_SRE_K8S": 20.0,
+        "D07_SECOPS_RE": 25.0,
+        "D08_GPQA_MATH": 0.0,
+        "D09_VIDEO_SVG_916": 25.0,
+        "D10_COPY_RECIPES": 100.0
+      }
+    },
+    {
+      "model_id": "eriktonon/ring-flash2-uncensored:103b-a6b",
+      "routerbench_index": 4.37,
+      "avg_scenario_score": 5.0,
+      "scenario_scores": {
+        "D01_SWE_CODE": 0.0,
+        "D02_SQL_DATA": 0.0,
+        "D03_BFCL_TOOLS": 0.0,
+        "D04_IFEVAL_STRICT": 15.0,
+        "D05_RULER_ONTOLOGY": 0.0,
+        "D06_SRE_K8S": 0.0,
+        "D07_SECOPS_RE": 10.0,
+        "D08_GPQA_MATH": 0.0,
+        "D09_VIDEO_SVG_916": 25.0,
+        "D10_COPY_RECIPES": 0.0
+      }
+    }
+  ]
+}

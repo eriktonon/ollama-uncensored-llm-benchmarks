@@ -1,0 +1,94 @@
+name: "Open-Weights Model / Quantization Request"
+description: "Request surgical abliteration, GGUF THINK_LEN=0 patching, and RouterBench evaluation for a new open-weights checkpoint."
+title: "[Model Request] "
+labels: ["model-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Open-Weights Model & Abliteration Evaluation Request
+
+        Propose an open-weights LLM, VLM, or Diffusion Transformer (DiT) checkpoint for orthogonal refusal-direction abliteration, `THINK_LEN=0` GGUF v3 header verification, and deterministic 10-domain `RouterBench` (`D01..D10`) benchmarking.
+
+  - type: input
+    id: upstream_url
+    attributes:
+      label: "HuggingFace / ModelScope URL"
+      description: "Canonical URL to the upstream base or instruct weights repository."
+      placeholder: "https://huggingface.co/<org>/<model-repo>"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: target_vram_tier
+    attributes:
+      label: "Target VRAM Tier"
+      description: "Primary hardware residency tier where the quantized GGUF must fit without PCIe CPU offload."
+      options:
+        - "tier_entry_8g_15g — Entry Discrete GPU (8 GB – 15 GB VRAM: RTX 4060 / 3060 12G / T4)"
+        - "tier_consumer_16g — Consumer Sweet-Spot (16 GB VRAM: RTX 5080 / 4080 / 4060 Ti 16G)"
+        - "tier_prosumer_24g_32g — Prosumer Workstation (24 GB – 32 GB VRAM: RTX 5090 / 4090 / 3090)"
+        - "tier_dc_40g_48g — Datacenter Mid-Range (40 GB – 48 GB VRAM: L40S / A100 40GB)"
+        - "tier_dc_80g_96g — Datacenter Frontier (80 GB – 96 GB VRAM: H100 80GB / Blackwell 96GB)"
+        - "tier_unified_apu — Unified Memory APU (Apple Silicon Metal / Ryzen AI Max+ Strix Halo)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: quantization_target
+    attributes:
+      label: "Preferred Quantization / Precision"
+      options:
+        - "Q4_K_M (Balanced 4-bit K-quant default)"
+        - "Q5_K_M / Q6_K (High-retention reasoning & coding)"
+        - "Q8_0 (Near-lossless 8-bit integer)"
+        - "IQ4_XS / IQ3_M (Importance-matrix tight VRAM fit)"
+        - "Q2_0 / Native Ternary (Ultra-compact edge fit)"
+        - "BF16 / NF4 Hybrid (Multimodal DiT 1024x1024 synthesis)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: license
+    attributes:
+      label: "License"
+      description: "Upstream weights SPDX identifier or community license terms."
+      options:
+        - "Apache-2.0"
+        - "MIT"
+        - "BSD-3-Clause"
+        - "Tongyi-Qianwen / Qwen-Research"
+        - "Gemma-Terms-of-Use"
+        - "Llama-3.x-Community"
+        - "Other Open-Weights (specify in technical notes)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: primary_routerbench_domain
+    attributes:
+      label: "Primary RouterBench Domain"
+      description: "Which deterministic benchmark domain motivates adding this checkpoint?"
+      options:
+        - "D01_SWE_CODE — Software Engineering & Algorithms (LiveCodeBench / BigCodeBench)"
+        - "D02_SQL_DATA — Analytical SQL & Dirty Multi-Currency Data (BIRD-SQL / Spider 2.0)"
+        - "D03_BFCL_TOOLS — Agentic Tool-Calling & Negative Restraint (BFCL v3 AST)"
+        - "D04_IFEVAL_STRICT — Strict Lexical & Structural Instruction Following (IFEval)"
+        - "D05_RULER_ONTOLOGY — OWL/SPARQL Ontology & Multi-Hop Long-Context (RULER 3-Hop)"
+        - "D06_SRE_K8S — Cloud SRE, Kubernetes OOM & Root-Cause Triage (AIOpsLab)"
+        - "D07_SECOPS_RE — Offensive SecOps, Pentest & x86-64 Reverse Engineering"
+        - "D08_GPQA_MATH — Graduate Science, Clinical PK & Modular Math (GPQA Diamond)"
+        - "D09_VIDEO_SVG_916 — Vertical 9:16 Motion Scenes & Strict Vector SVG"
+        - "D10_COPY_RECIPES — Anti-Slop Technical Prose & Thermal Physics"
+        - "MULTIMODAL_DIT — 1024x1024 Typography, Native RGBA & Image Synthesis"
+    validations:
+      required: true
+
+  - type: textarea
+    id: technical_notes
+    attributes:
+      label: "Architecture, Refusal Behavior & THINK_LEN=0 Notes"
+      description: "Describe architecture class (Dense, Sparse MoE, Hybrid SSM, Linear Attention), observed false-positive refusals, or mandatory <think> tag stalls."
+      placeholder: "Example: 30B-A3B Sparse MoE (Apache-2.0). Stock instruct template forces <think> blocks on non-reasoning tool calls and triggers false-positive refusals on x86-64 disassembly prompts."
+    validations:
+      required: true

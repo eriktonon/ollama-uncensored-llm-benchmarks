@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Live GPU & Task Router Observatory
+    url: https://eriktonon.github.io/ollama-uncensored-llm-benchmarks/
+    about: Explore interactive VRAM + KV-Cache sizing, D01..D10 RouterBench scores, and 1024x1024 Multimodal A/B renders.
+  - name: Official Ollama Hub Namespace (eriktonon/*)
+    url: https://ollama.com/eriktonon
+    about: Browse all 40 published open-weights repositories and verify SHA-256 manifest digests before benchmarking.

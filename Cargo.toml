@@ -1,0 +1,19 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/ollama-bench",
+]
+
+[workspace.package]
+version = "2.0.0"
+edition = "2021"
+license = "Apache-2.0"
+repository = "https://github.com/eriktonon/ollama-uncensored-llm-benchmarks"
+homepage = "https://eriktonon.github.io/ollama-uncensored-llm-benchmarks/"
+authors = ["Erik Tonon"]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

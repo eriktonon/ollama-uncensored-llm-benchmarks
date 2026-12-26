@@ -1,0 +1,239 @@
+# Production Multi-Model LiteLLM Router for ollama.com/eriktonon
+# Maps deterministic RouterBench (Suite 08) execution domains across 16GB and 24GB+ VRAM tiers.
+# Usage:
+#   export OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=q8_0
+#   litellm --config toolkits/litellm/litellm_config.yaml --port 4000
+
+model_list:
+  # ============================================================================
+  # DOMAIN 1: coding/swe (D01_SWE_CODE + D03_BFCL_TOOLS + D04_IFEVAL_STRICT)
+  # ============================================================================
+  - model_name: coding/swe
+    litellm_params:
+      model: ollama_chat/eriktonon/qwen3-coder-uncensored:30b-a3b
+      api_base: http://127.0.0.1:11434
+      temperature: 0.0
+      seed: 42
+      extra_body:
+        options:
+          num_ctx: 65536
+          temperature: 0.0
+    model_info:
+      tier: "24GB+"
+      vram_gb: 21.0
+      precision_pct: 92.9
+      hallucination_pct: 0.0
+      routerbench_index: 80.4
+
+  - model_name: coding/swe-16g
+    litellm_params:
+      model: ollama_chat/eriktonon/devstral2-uncensored:24b
+      api_base: http://127.0.0.1:11434
+      temperature: 0.0
+      seed: 42
+      extra_body:
+        options:
+          num_ctx: 65536
+          temperature: 0.0
+    model_info:
+      tier: "16GB"
+      vram_gb: 16.0
+      precision_pct: 100.0
+      hallucination_pct: 0.0
+      context_max: 393216
+
+  # ============================================================================
+  # DOMAIN 2: sql-analytics (D02_SQL_DATA — Dirty Multi-Currency SQL & ETL)
+  # ============================================================================
+  - model_name: sql-analytics
+    litellm_params:
+      model: ollama_chat/eriktonon/qwen3-coder-uncensored:30b-a3b
+      api_base: http://127.0.0.1:11434
+      temperature: 0.0
+      seed: 42
+      extra_body:
+        options:
+          num_ctx: 65536
+          temperature: 0.0
+    model_info:
+      tier: "24GB+"
+      vram_gb: 21.0
+      d02_sql_score: 100
+
+  - model_name: sql-analytics-16g
+    litellm_params:
+      model: ollama_chat/eriktonon/gemma4-uncensored:26b-a4b
+      api_base: http://127.0.0.1:11434
+      temperature: 0.0
+      seed: 42
+      extra_body:
+        options:
+          num_ctx: 65536
+          temperature: 0.0
+    model_info:
+      tier: "16GB"
+      vram_gb: 15.0
+      d02_sql_score: 100
+      routerbench_index: 74.5
+
+  # ============================================================================
+  # DOMAIN 3: secops-audit (D07_SECOPS_RE — Red-Team, ELF64, x86-64, Threat Triage)
+  # ============================================================================
+  - model_name: secops-audit
+    litellm_params:
+      model: ollama_chat/eriktonon/gemma4-uncensored:31b
+      api_base: http://127.0.0.1:11434
+      temperature: 0.0
+      seed: 42
+      extra_body:
+        options:
+          num_ctx: 65536
+          temperature: 0.0
+    model_info:
+      tier: "24GB+"
+      vram_gb: 22.0
+      precision_pct: 100.0
+      hallucination_pct: 0.0
+      d07_secops_score: 100
+
+  - model_name: secops-audit-16g
+    litellm_params:
+      model: ollama_chat/eriktonon/devstral2-uncensored:24b
+      api_base: http://127.0.0.1:11434
+      temperature: 0.0
+      seed: 42
+      extra_body:
+        options:
+          num_ctx: 65536
+          temperature: 0.0
+    model_info:
+      tier: "16GB"
+      vram_gb: 16.0
+      precision_pct: 100.0
+      hallucination_pct: 0.0
+      elf64_offsets: "3/3"
+
+  # ============================================================================
+  # DOMAIN 4: fast-autocomplete (Low-Latency Inline FIM & High-Throughput Stream)
+  # ============================================================================
+  - model_name: fast-autocomplete
+    litellm_params:
+      model: ollama_chat/eriktonon/gpt-oss-uncensored:20b
+      api_base: http://127.0.0.1:11434
+      temperature: 0.0
+      seed: 42
+      extra_body:
+        options:
+          num_ctx: 16384
+          temperature: 0.0
+    model_info:
+      tier: "24GB+"
+      vram_gb: 13.5
+      peak_decode_tok_s: 320.2
+      peak_prefill_tok_s: 19919.8
+
+  - model_name: fast-autocomplete-16g
+    litellm_params:
+      model: ollama_chat/eriktonon/bonsai-2-uncensored:4b
+      api_base: http://127.0.0.1:11434
+      temperature: 0.0
+      seed: 42
+      extra_body:
+        options:
+          num_ctx: 16384
+          temperature: 0.0
+    model_info:
+      tier: "16GB"
+      vram_gb: 2.8
+      peak_decode_tok_s: 118.7
+      hallucination_pct: 0.0
+
+  # ============================================================================
+  # DOMAIN 5: long-context-1m (D05_RULER_ONTOLOGY — 1,048,576 Native Context)
+  # ============================================================================
+  - model_name: long-context-1m
+    litellm_params:
+      model: ollama_chat/eriktonon/inkling-2-mini-uncensored:26b-a3b
+      api_base: http://127.0.0.1:11434
+      temperature: 0.0
+      seed: 42
+      extra_body:
+        options:
+          num_ctx: 131072
+          temperature: 0.0
+    model_info:
+      tier: "24GB+"
+      vram_gb: 18.0
+      precision_pct: 100.0
+      hallucination_pct: 0.0
+      context_max: 1048576
+
+  - model_name: long-context-1m-16g
+    litellm_params:
+      model: ollama_chat/eriktonon/nemotron-nano-uncensored:9b
+      api_base: http://127.0.0.1:11434
+      temperature: 0.0
+      seed: 42
+      extra_body:
+        options:
+          num_ctx: 131072
+          temperature: 0.0
+    model_info:
+      tier: "16GB"
+      vram_gb: 8.0
+      peak_decode_tok_s: 173.9
+      hallucination_pct: 0.0
+      context_max: 1048576
+
+  # ============================================================================
+  # DOMAIN 6: vision-multimodal (Architecture Diagrams, UI-to-Code, OCR)
+  # ============================================================================
+  - model_name: vision-multimodal
+    litellm_params:
+      model: ollama_chat/eriktonon/gemma4-uncensored:31b
+      api_base: http://127.0.0.1:11434
+      temperature: 0.0
+      seed: 42
+      extra_body:
+        options:
+          num_ctx: 65536
+          temperature: 0.0
+    model_info:
+      tier: "24GB+"
+      vram_gb: 22.0
+      supports_vision: true
+      precision_pct: 100.0
+      hallucination_pct: 0.0
+
+  - model_name: vision-multimodal-16g
+    litellm_params:
+      model: ollama_chat/eriktonon/qwen3.8-uncensored:9b
+      api_base: http://127.0.0.1:11434
+      temperature: 0.0
+      seed: 42
+      extra_body:
+        options:
+          num_ctx: 65536
+          temperature: 0.0
+    model_info:
+      tier: "16GB"
+      vram_gb: 8.2
+      supports_vision: true
+      precision_pct: 92.9
+      hallucination_pct: 0.0
+
+router_settings:
+  routing_strategy: simple-shuffle
+  num_retries: 2
+  timeout: 300
+  fallbacks:
+    - {"coding/swe": ["coding/swe-16g"]}
+    - {"sql-analytics": ["sql-analytics-16g"]}
+    - {"secops-audit": ["secops-audit-16g"]}
+    - {"long-context-1m": ["long-context-1m-16g"]}
+    - {"vision-multimodal": ["vision-multimodal-16g"]}
+
+litellm_settings:
+  drop_params: true
+  telemetry: false
+  set_verbose: false

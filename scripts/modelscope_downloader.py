@@ -129,7 +129,7 @@ def check_modelscope_meta(modelscope_id: str) -> dict:
     """Query ModelScope Hub metadata or fallback to catalog metadata."""
     org, name = modelscope_id.split("/", 1)
     api_url = f"https://www.modelscope.cn/api/v1/models/{org}/{name}"
-    req = urllib.request.Request(api_url, headers={"User-Agent": "Mozilla/5.0 (PE-AGENTS-IBM Foundry)"})
+    req = urllib.request.Request(api_url, headers={"User-Agent": "Mozilla/5.0 (OpenWeights-LLM-Foundry)"})
     try:
         with urllib.request.urlopen(req, timeout=12) as resp:
             payload = json.loads(resp.read().decode("utf-8", "replace"))

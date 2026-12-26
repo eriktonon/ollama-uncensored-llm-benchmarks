@@ -12,6 +12,9 @@
 - **Ollama Hub Vision-Language Controller (`:6b-turbo`, `:4b-vlm`, `:latest`)**: Abliterated **`Huihui-Qwen3.5-4B`** (`Q4_K_M` 2.6 GB + `mmproj-Q8_0` 0.35 GB = **3.1 GB** total, `sha256:7bcf611ebc62...`) with **in-place GGUF `tokenizer.chat_template` `THINK_LEN=0` patch** (`slen=7756 B @ offset 10934921`) and manifest `renderer`/`parser` stripping. Verified **`7/7` (100%) Zero-Refusal Gate**, **`129.44 tok/s` Avg / `138.17 tok/s` Peak Decode**, and **`2,426.81 tok/s` Peak Prefill** on a single **NVIDIA GeForce RTX 5080 (16GB GDDR7)**.
 - **Live RTX 5080 Diffusion Engine (`Tongyi-MAI/Z-Image-Turbo` · Apache 2.0)**: 6B Single-Stream DiT (`ZImagePipeline`, 9 steps / 8 NFEs, `guidance_scale=0.0`) quantized to **NF4 4-bit + `enable_model_cpu_offload()`**, rendering razor-sharp **`1024×1024`** photorealism and exact typography in **`11.24s` avg** using only **`3.47 GB` (`3,553.5 MiB`) peak VRAM** (avoiding the 12.3 GB BF16 PCIe spill on 16GB consumer cards).
 
+> **Interactive GPU Observatory, Agent Toolkits & GGUF Recipes**
+> Size exact VRAM + `q8_0` KV-cache & Apple Metal (`0.75x`) limits in the **[Live GPU & Task Observatory](https://eriktonon.github.io/ollama-uncensored-llm-benchmarks/)**, grab 60-second drop-in configs for **RooCode, Cline, Continue.dev, LiteLLM & OpenWebUI** in **[`/toolkits/`](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks/tree/main/toolkits)**, or inspect the zero-copy GGUF v3 header patcher in **[`/recipes/gguf-think-len-zero-patch/`](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks/tree/main/recipes/gguf-think-len-zero-patch)**.
+
 ---
 
 ## Live Side-by-Side RTX 5080 Visual Showcase (`Tongyi-MAI/Z-Image-Turbo` · NF4 4-Bit · 9 Steps)

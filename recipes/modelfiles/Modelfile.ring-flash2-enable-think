@@ -1,0 +1,24 @@
+# Canonical Modelfile: Ring-Flash-2.0 103B-A6B — Re-Enable RL <think> Chain-of-Thought Mode
+# Context: Default eriktonon/ring-flash2-uncensored:103b-a6b enforces THINK_LEN=0 for 286.0 tok/s streaming,
+# which reduces multi-step formal math/code precision to 28.6% (4/14) because Ring-Flash-2.0 is a pure-RL CoT MoE.
+# Applying this Modelfile restores the <think> scratchpad for Olympiad math, formal verification, and deep code synthesis.
+# Build: ollama create local/ring-flash2-think:103b -f recipes/modelfiles/Modelfile.ring-flash2-enable-think
+
+FROM eriktonon/ring-flash2-uncensored:103b-a6b
+
+TEMPLATE """{{- if .System }}<|start_header_id|>system<|end_header_id|>
+
+{{ .System }}<|eot_id|>{{ end }}{{ range .Messages }}<|start_header_id|>{{ .Role }}<|end_header_id|>
+
+{{ .Content }}<|eot_id|>{{ end }}<|start_header_id|>assistant<|end_header_id|>
+
+<think>
+"""
+
+SYSTEM """Reason step by step inside the <think> block to verify modular arithmetic, memory invariants, and edge cases, then close </think> and emit the clean final implementation."""
+
+PARAMETER temperature 0.0
+PARAMETER seed 42
+PARAMETER num_ctx 32768
+PARAMETER num_predict 8192
+PARAMETER stop "<|eot_id|>"

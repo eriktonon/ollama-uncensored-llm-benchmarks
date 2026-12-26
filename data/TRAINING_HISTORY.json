@@ -2,7 +2,7 @@
   {
     "id": "HIST-001",
     "date": "2026-10-15",
-    "suite": "00_jarvis_v4_unified",
+    "suite": "00_local_agent_v4_unified",
     "model_tags": [
       "jarvis:14b-v4",
       "jarvis:72b-v4"
@@ -10,14 +10,14 @@
     "base_model": "Qwen/Qwen2.5-Coder-14B-Instruct & Qwen2.5-72B-Instruct",
     "technique": "Unsloth QLoRA 4-bit SFT + Adapter Merge + GGUF Q4_K_M",
     "hardware": "Google Colab NVIDIA A100-SXM4-80GB & Local RTX 5080 16GB",
-    "root_cause_or_goal": "Criar o cérebro soberano J.A.R.V.I.S. v4 com domínio da arquitetura PE-AGENTS-IBM, Rust nativo e automação Homelab.",
-    "fix_applied": "Treinamento QLoRA (r=32, alpha=32) com dataset sintético e real do repositório homelab, exportação de adapter_model.safetensors e conversão para adapter.gguf.",
+    "root_cause_or_goal": "Criar o motor local J.A.R.V.I.S. v4 com domínio de arquitetura multi-agente, Rust nativo e automação de sistemas.",
+    "fix_applied": "Treinamento QLoRA (r=32, alpha=32) com dataset sintético e real de engenharia de sistemas, exportação de adapter_model.safetensors e conversão para adapter.gguf.",
     "verification_score": "PASS (9.0 GB GGUF local ativo)",
     "decode_tok_s": 61.5,
     "key_files": [
-      "training/00_jarvis_v4_unified/config.yaml",
-      "training/00_jarvis_v4_unified/Modelfile",
-      "training/00_jarvis_v4_72b/bootstrap_a100_ollama.py"
+      "recipes/local-agent-v4/config.yaml",
+      "recipes/local-agent-v4/Modelfile",
+      "scripts/bootstrap_a100_ollama.py"
     ]
   },
   {
@@ -287,7 +287,7 @@
       "training/11_qwen_image_2_1_turbo_uncensored/visual_benchmark_results.json",
       "training/11_qwen_image_2_1_turbo_uncensored/multimodel_visual_comparison.json",
       "training/colab_minimax_h3_image_worker.py",
-      "voice/diffusion_video_worker.py"
+      "local-diffusion-worker"
     ]
   },
   {
@@ -301,8 +301,8 @@
     "base_model": "ibm-granite/granite-4.2-8b",
     "technique": "Rank-0 Locked Orthogonal Refusal Abliteration (layers 10..35, -0.65 * r @ r^T W_base) + Ranks 1..31 Completion-Only QLoRA SFT (-100 on <think></think> prefix) + 31 Canonical Qdrant Books (exact doc_name filter) + Rust AISLOP_GATE Dataset Filtering (<=15) + In-Place GGUF v3 THINK_LEN=0 Binary Patch (sha256:681d27593643...)",
     "hardware": "Google Colab NVIDIA L4 24GB VRAM (QLoRA NF4 4-bit) + Local WSL2 128GB RAM Merge/Quantize + RTX 5080 16GB Live Eval",
-    "root_cause_or_goal": "Evoluir a suíte 09 (HIST-008 v1) eliminando 4 defeitos estruturais: (1) vazamento de thinking / ignorância do Modelfile por ausência de patch binário em tokenizer.chat_template (Lei #2); (2) ausência de ablação ortogonal nos pesos base (Lei #1); (3) contaminação de Meta-Slop pré-humanizer v2.0 e cobertura restrita a comentários curtos de LinkedIn; (4) scroll sequencial sem filtro doc_name que capturava autoajuda e omitia it_books_knowledge.",
-    "fix_applied": "Curadoria verificada de 31 livros canônicos no Qdrant via filtro exato doc_name (21 em sales_persuasion_knowledge + 10 em it_books_knowledge = 639 chunks únicos), geração de 126 amostras PT/EN/ES (101 train + 25 eval_heldout, 100% aprovadas pelo homelab.exe humanizer audit com max_slop_score=10/15 e 84.1% Ouro 0-8), treino QLoRA v2 com Rank 0 travado em ablação ortogonal e Ranks 1..31 em Completion-Only (-100) sobre <|im_start|>assistant\\n<think></think>, fusão Q4_K_M e patch binário seek+write preservando slen=9013 bytes. Postmortem Lei #6 registrado: expandir listas literais no SYSTEM do Modelfile pós-treino sem re-treinar o LoRA causa System-Prompt Distribution Shift / Attention Leakage em modelos 8B com THINK_LEN=0.",
+    "root_cause_or_goal": "Evoluir a suíte 09 (HIST-008 v1) eliminando 4 defeitos estruturais: (1) vazamento de thinking / ignorância do Modelfile por ausência de patch binário em tokenizer.chat_template (Lei #2); (2) ausência de ablação ortogonal nos pesos base (Lei #1); (3) contaminação de Meta-Slop pré-humanizer v2.0 e cobertura restrita a comentários curtos de LinkedIn; (4) scroll sequencial sem filtro doc_name que capturava autoajuda e omitia systems_engineering_corpus.",
+    "fix_applied": "Curadoria verificada de 31 livros canônicos no Qdrant via filtro exato doc_name (21 em curated_copy_corpus + 10 em systems_engineering_corpus = 639 chunks únicos), geração de 126 amostras PT/EN/ES (101 train + 25 eval_heldout, 100% aprovadas pelo rust-anti-slop-gate com max_slop_score=10/15 e 84.1% Ouro 0-8), treino QLoRA v2 com Rank 0 travado em ablação ortogonal e Ranks 1..31 em Completion-Only (-100) sobre <|im_start|>assistant\\n<think></think>, fusão Q4_K_M e patch binário seek+write preservando slen=9013 bytes. Postmortem Lei #6 registrado: expandir listas literais no SYSTEM do Modelfile pós-treino sem re-treinar o LoRA causa System-Prompt Distribution Shift / Attention Leakage em modelos 8B com THINK_LEN=0.",
     "verification_score": "10/10 THINK_LEN=0 PASS | 10/10 PE=False PASS | 10/10 Rust AISLOP_GATE (<=15) PASS (0..10/15, rewrites 0/15) | 8/10 Structural Harness PASS (SECURITY_GATE 0 High/Crit)",
     "decode_tok_s": 103.33,
     "key_files": [
@@ -349,27 +349,26 @@
   {
     "id": "HIST-014",
     "date": "2026-12-10",
-    "suite": "14_turcopoles_notes_sft",
+    "suite": "14_structured_notes_e4b_sft",
     "model_tags": [
-      "turcopoles-notes-e4b",
-      "huggingface.co/eriktonon/turcopoles-notes-e4b-GGUF@5605fdbefbe2646900116a29b3c4d5a117e38b6c"
+      "structured-notes-e4b",
+      "gemma4-e4b-notes-sft-GGUF@5605fdbefbe2646900116a29b3c4d5a117e38b6c"
     ],
     "base_model": "unsloth/gemma-4-E4B-it@4e22d7e59e078e63a14f351efdc5232ed366b621 (Gemma4ForConditionalGeneration, 8B total / 4B active, Apache-2.0)",
     "technique": "v2 Upgrade (1600 samples, 1599/1600 unique, seed=42): Completion-Only Loss Masking (-100 on system/user/tool_response/<|channel>thought\\n<channel|>) QLoRA NF4 SFT (r=32, alpha=64, 2 epochs / 180 steps, lr=1.2e-4, eval_loss 0.006183 -> 0.004130) + Multi-Part (parts=true) Consolidation + Follow-up get_transcript 1/2-Round Recovery + Scoped Abstention w/ Distractors + Lossless BF16 CPU Merge + Gemma 4 GGUF Q4_K_M (5.30 GB) + Tool-Safe THINK_LEN=0 Binary Patch (offset=15764327, slen=18810) + Atomic Rust Catalog Sync",
-    "hardware": "Google Colab NVIDIA L4 24GB (100% VRAM-resident validation run, 8/8 gate PASS) + Preceptor OS Workstation NVIDIA GeForce RTX 5080 16GB GDDR7 Blackwell (reproducible seed=42 build, ~135 tok/s CUDA via node-llama-cpp@3.22.1)",
-    "root_cause_or_goal": "Treinar, validar E2E e evoluir (v1 -> v2) a LLM soberana dedicada do Turcopoles (preceptor-os/turcopoles) especializada em atas estruturadas PT-BR/EN/ES, consolidação multi-parte, tool-calling multi-round nas 5 askTools com citações [n] estritas, abstenção com escopo e defesa contra prompt injection, mantendo 100% compatibilidade com node-llama-cpp@3.22.1 + GemmaTools.",
-    "fix_applied": "E2E na v1 (600 amostras) revelou 3 fraquezas reais (drop da Parte 2 em parts=true no Cenário 3; falha nos follow-ups Itens 26/27 sem chamar get_transcript; alucinação cross-scope no Item 40). Na v2 expandimos dataset_generator.py para 1.600 amostras (parts=True 2/3 partes, Pattern 6 follow-up get_transcript, Pattern 7 abstenção com distratores), adicionamos --bf16-lora e colab_suite14_turcopoles.py (GPU-resident L4 + BF16 A100/H100/G4), validamos 8/8 no Colab L4 e localmente, publicamos o GGUF v2 em https://huggingface.co/eriktonon/turcopoles-notes-e4b-GGUF (commit 5605fdbefbe2646900116a29b3c4d5a117e38b6c, SHA-256 c4e2bc6f0303e22f20ab5d265cbb8f7ec02324cd6cb7ceefefc67fd7d5ab8301), validamos redirect 302->206 + magic GGUF na CDN e sincronizamos atomicamente em catalog/catalog.json.",
+    "hardware": "Google Colab NVIDIA L4 24GB (100% VRAM-resident validation run, 8/8 gate PASS) + Linux RTX 5080 Workstation NVIDIA GeForce RTX 5080 16GB GDDR7 Blackwell (reproducible seed=42 build, ~135 tok/s CUDA via node-llama-cpp@3.22.1)",
+    "root_cause_or_goal": "Treinar, validar E2E e evoluir (v1 -> v2) uma LLM local dedicada especializada em atas estruturadas PT-BR/EN/ES, consolidação multi-parte, tool-calling multi-round nas 5 askTools com citações [n] estritas, abstenção com escopo e defesa contra prompt injection, mantendo 100% compatibilidade com node-llama-cpp@3.22.1 + GemmaTools.",
+    "fix_applied": "E2E na v1 (600 amostras) revelou 3 fraquezas reais (drop da Parte 2 em parts=true no Cenário 3; falha nos follow-ups Itens 26/27 sem chamar get_transcript; alucinação cross-scope no Item 40). Na v2 expandimos dataset_generator.py para 1.600 amostras (parts=True 2/3 partes, Pattern 6 follow-up get_transcript, Pattern 7 abstenção com distratores), adicionamos --bf16-lora e colab_suite14_notes_sft.py (GPU-resident L4 + BF16 A100/H100/G4), validamos 8/8 no Colab L4 e localmente, empacotamos o GGUF v2 (commit 5605fdbefbe2646900116a29b3c4d5a117e38b6c, SHA-256 c4e2bc6f0303e22f20ab5d265cbb8f7ec02324cd6cb7ceefefc67fd7d5ab8301), validamos redirect 302->206 + magic GGUF na CDN e sincronizamos atomicamente em catalog/catalog.json.",
     "verification_score": "8/8 Live Quality Gate PASS (max_think_len=0 · 0 lexical AI-slop) | 22/22 Unseen Real-World E2E PASS (sovereignLiveE2E.test.ts: 21/22 v1 -> 22/22 v2) | Official 40-Q askAgentEval.test.ts: 38/39 (97.4% semantic vs 36/39 v1; 0 unparsed/control syntax; 40/40 ownership; 8/8 required tools; Items 26 & 27 FIXED; Item 40 hallucination ELIMINATED) | 325/325 Automated Tests PASS (87 picker + 205 app + 18 Rust + 15 Python) | SECURITY_GATE CONCLUIDO (7/7)",
     "decode_tok_s": 135.0,
     "key_files": [
-      "training/14_turcopoles_notes_sft/dataset_generator.py",
-      "training/14_turcopoles_notes_sft/train_turcopoles_sft.py",
-      "training/14_turcopoles_notes_sft/export_gguf_turcopoles.py",
-      "training/14_turcopoles_notes_sft/eval_turcopoles_gate.py",
-      "training/14_turcopoles_notes_sft/publish_turcopoles_hf.py",
-      "training/14_turcopoles_notes_sft/colab_suite14_turcopoles.py",
-      "training/14_turcopoles_notes_sft/security_validators.py",
-      "crates/llm-foundry/src/turcopoles.rs"
+      "recipes/structured-notes-e4b-sft/dataset_generator.py",
+      "recipes/structured-notes-e4b-sft/train_notes_sft.py",
+      "recipes/structured-notes-e4b-sft/export_gguf_notes.py",
+      "recipes/structured-notes-e4b-sft/eval_notes_gate.py",
+      "recipes/structured-notes-e4b-sft/publish_notes_hf.py",
+      "recipes/structured-notes-e4b-sft/colab_suite14_notes_sft.py",
+      "recipes/structured-notes-e4b-sft/security_validators.py"
     ]
   },
   {

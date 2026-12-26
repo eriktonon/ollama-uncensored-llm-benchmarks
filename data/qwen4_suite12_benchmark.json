@@ -173,8 +173,8 @@
           "wall_s": 3.73,
           "meta": {
             "names": [
-              "opnsense_interface_status",
-              "qdrant_incident_search"
+              "firewall_interface_status",
+              "vector_incident_search"
             ],
             "opn_ok": true,
             "qdr_ok": true,
@@ -360,8 +360,8 @@
           "wall_s": 4.06,
           "meta": {
             "names": [
-              "opnsense_interface_status",
-              "qdrant_incident_search"
+              "firewall_interface_status",
+              "vector_incident_search"
             ],
             "opn_ok": true,
             "qdr_ok": true,

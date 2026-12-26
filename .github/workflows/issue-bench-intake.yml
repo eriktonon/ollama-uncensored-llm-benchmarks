@@ -1,0 +1,287 @@
+name: Community Hardware Benchmark Issue Intake
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: issue-bench-intake-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  verify-submission:
+    name: 5-Gate Hardware Benchmark Verification (Read-Only Sandbox)
+    if: >-
+      contains(github.event.issue.labels.*.name, 'hardware-submission') ||
+      contains(github.event.issue.labels.*.name, 'community-benchmark')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      passed: ${{ steps.verify.outputs.passed }}
+      sha12: ${{ steps.verify.outputs.sha12 }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Install Rust stable toolchain
+        uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+
+      - name: Cache Cargo registry and build artifacts
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+
+      - name: Execute 5-gate verification with untrusted payload isolated in env
+        id: verify
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          set -euo pipefail
+          mkdir -p intake-bundle
+          if [[ ! "${ISSUE_NUMBER}" =~ ^[0-9]+$ ]]; then
+            echo "Invalid numeric ISSUE_NUMBER" >&2
+            exit 1
+          fi
+
+          # Normalize standalone 4-backtick outer fences if a contributor pasted ```json
+          # inside a GitHub Issue Form textarea configured with `render: json`, while keeping
+          # 100% of user text intact for Gate 5 Fail-Closed OPSEC scanning.
+          NORMALIZED_ISSUE_BODY="$(node --input-type=module -e '
+            const raw = process.env.ISSUE_BODY ?? "";
+            process.stdout.write(raw.replace(/^````(?:json)?[ \t]*\r?$/gm, ""));
+          ')"
+          export NORMALIZED_ISSUE_BODY
+
+          set +e
+          VERIFY_OUT="$(cargo run --locked -p ollama-bench -- verify \
+            --from-env NORMALIZED_ISSUE_BODY \
+            --repo-root . \
+            --check-registry \
+            --write-inbox data/runs/community 2>&1)"
+          VERIFY_RC=$?
+          set -e
+
+          printf '%s\n' "${VERIFY_OUT}"
+
+          if [[ "${VERIFY_RC}" -ne 0 ]]; then
+            echo "passed=false" >> "${GITHUB_OUTPUT}"
+            echo "sha12=" >> "${GITHUB_OUTPUT}"
+            LAST_ERR="$(printf '%s\n' "${VERIFY_OUT}" | grep -E '^\[ERROR\]' | tail -n 1 || true)"
+            if [[ "${LAST_ERR}" == *"OPSEC"* || "${LAST_ERR}" == *"PII"* || "${LAST_ERR}" == *"private"* || "${LAST_ERR}" == *"path"* || "${LAST_ERR}" == *"token"* ]]; then
+              RAW_REASON="[ERROR] Gate 5 (Fail-Closed OPSEC / Zero-PII Sanitizer): Restricted network address, local filesystem path, email, or credential pattern detected."
+            else
+              RAW_REASON="${LAST_ERR:-[ERROR] Benchmark verification failed across one or more CI gates.}"
+            fi
+            SAFE_REASON="$(printf '%s' "${RAW_REASON}" | tr -d '`~@\r\n' | head -c 400)"
+            printf 'false\n' > intake-bundle/status.txt
+            printf '%s\n' "${SAFE_REASON}" > intake-bundle/safe_reason.txt
+
+            {
+              cat <<'EOF'
+          ### Automated 5-Gate Benchmark Verification: **FAILED**
+
+          `ollama-bench verify --check-registry` rejected this payload before writing to `data/runs/community/`:
+
+          ```text
+          EOF
+              printf '%s\n' "${SAFE_REASON}"
+              cat <<'EOF'
+          ```
+
+          #### How to Fix
+          1. Pull the official image from [`ollama.com/eriktonon`](https://ollama.com/eriktonon) and execute `ollama-bench run eriktonon/<repo>:<tag>`.
+          2. Paste the raw `benchmark_run_<sha256_12>.json` payload without private IPs, hostnames, or local `$HOME` paths.
+          3. Edit this issue body to automatically re-run verification.
+          EOF
+            } > intake-bundle/verify_comment.md
+            exit 0
+          fi
+
+          SHA12="$(printf '%s\n' "${VERIFY_OUT}" | sed -n 's/.*sha256_12=\([0-9a-f]\{12\}\).*/\1/p' | tail -n 1)"
+          RAW_SUMMARY="$(printf '%s\n' "${VERIFY_OUT}" | grep -E '^\[VERIFY PASS\]' | tail -n 1 || true)"
+          if [[ ! "${SHA12}" =~ ^[0-9a-f]{12}$ ]]; then
+            echo "Unable to parse deterministic 12-hex content hash from verifier output" >&2
+            exit 1
+          fi
+          SUMMARY_LINE="$(printf '%s' "${RAW_SUMMARY}" | tr -d '`~@\r\n' | head -c 400)"
+
+          echo "passed=true" >> "${GITHUB_OUTPUT}"
+          echo "sha12=${SHA12}" >> "${GITHUB_OUTPUT}"
+
+          printf 'true\n' > intake-bundle/status.txt
+          printf '%s\n' "${SHA12}" > intake-bundle/sha12.txt
+          printf '%s\n' "${SUMMARY_LINE}" > intake-bundle/verify_summary.txt
+          cp "data/runs/community/${SHA12}.json" "intake-bundle/${SHA12}.json"
+
+      - name: Recompile canonical Schema v2 bundle & Dual-Theme SVGs
+        if: steps.verify.outputs.passed == 'true'
+        run: |
+          set -euo pipefail
+          cargo run --locked -p ollama-bench -- compile --repo-root .
+          mkdir -p intake-bundle/compiled/dist intake-bundle/compiled/svg
+          cp data/dist/benchmarks.canonical.v2.json data/dist/benchmarks.flat.v2.csv intake-bundle/compiled/dist/
+          cp assets/*.svg intake-bundle/compiled/svg/
+
+      - name: Upload sanitized intake status & verified artifacts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: intake-verification-${{ github.run_id }}-${{ github.run_attempt }}
+          path: intake-bundle/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload verified community inbox & compiled telemetry artifact
+        if: steps.verify.outputs.passed == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: verified-community-run-${{ steps.verify.outputs.sha12 }}
+          path: |
+            data/runs/community/${{ steps.verify.outputs.sha12 }}.json
+            data/dist/benchmarks.canonical.v2.json
+            data/dist/benchmarks.flat.v2.csv
+          retention-days: 30
+
+      - name: Enforce non-zero job status when verification gates fail
+        if: steps.verify.outputs.passed != 'true'
+        run: exit 1
+
+  publish-submission:
+    name: Publish Verified PR & Post Diagnostic Comment
+    needs: verify-submission
+    if: >-
+      always() &&
+      (needs.verify-submission.result == 'success' || needs.verify-submission.result == 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - name: Download sanitized verification bundle
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: intake-verification-${{ github.run_id }}-${{ github.run_attempt }}
+          path: intake-bundle
+
+      - name: Checkout repository for isolated PR push
+        if: needs.verify-submission.outputs.passed == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: repo
+          fetch-depth: 1
+          persist-credentials: true
+
+      - name: Push verified Pull Request branch & assemble pass comment
+        if: needs.verify-submission.outputs.passed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          SHA12: ${{ needs.verify-submission.outputs.sha12 }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          if [[ ! "${ISSUE_NUMBER}" =~ ^[0-9]+$ ]]; then
+            echo "Invalid numeric ISSUE_NUMBER" >&2
+            exit 1
+          fi
+          if [[ ! "${SHA12}" =~ ^[0-9a-f]{12}$ ]]; then
+            echo "Invalid 12-hex SHA12" >&2
+            exit 1
+          fi
+
+          INBOX_PATH="data/runs/community/${SHA12}.json"
+          BRANCH_NAME="bench/issue-${ISSUE_NUMBER}-${SHA12}"
+          SUMMARY_LINE="$(tr -d '`~@\r\n' < intake-bundle/verify_summary.txt | head -c 400)"
+
+          cp "intake-bundle/${SHA12}.json" "repo/${INBOX_PATH}"
+          cp intake-bundle/compiled/dist/benchmarks.canonical.v2.json repo/data/dist/benchmarks.canonical.v2.json
+          cp intake-bundle/compiled/dist/benchmarks.flat.v2.csv repo/data/dist/benchmarks.flat.v2.csv
+          cp intake-bundle/compiled/svg/*.svg repo/assets/
+
+          pushd repo >/dev/null
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout -B "${BRANCH_NAME}"
+          git add "${INBOX_PATH}" data/dist/benchmarks.canonical.v2.json data/dist/benchmarks.flat.v2.csv assets/*.svg
+
+          PR_NOTE="Verified inbox record uploaded as workflow artifact (\`verified-community-run-${SHA12}\`)."
+          if git diff --cached --quiet; then
+            PR_NOTE="Content-addressed record \`${INBOX_PATH}\` is already present on \`main\` (idempotent duplicate)."
+          else
+            git commit -m "bench(community): add verified run ${SHA12} (#${ISSUE_NUMBER})"
+            if git push --force origin "HEAD:refs/heads/${BRANCH_NAME}"; then
+              {
+                printf 'Automated 5-gate community benchmark intake for #%s.\n\n' "${ISSUE_NUMBER}"
+                printf -- '- **Content-Addressed Inbox File**: `%s`\n' "${INBOX_PATH}"
+                cat <<'EOF'
+          - **Gate Summary**:
+
+          ```text
+          EOF
+                printf '%s\n' "${SUMMARY_LINE}"
+                cat <<'EOF'
+          ```
+
+          EOF
+                printf -- '- **Verification Workflow Run**: %s\n' "${RUN_URL}"
+              } > pr_body.md
+
+              if PR_URL="$(gh pr create \
+                --base main \
+                --head "${BRANCH_NAME}" \
+                --title "bench(community): add verified run ${SHA12} (#${ISSUE_NUMBER})" \
+                --body-file pr_body.md 2>/dev/null)"; then
+                PR_NOTE="Opened automated Pull Request: ${PR_URL}"
+              else
+                EXISTING_PR_URL="$(gh pr view "${BRANCH_NAME}" --json url --jq .url 2>/dev/null || true)"
+                if [[ -n "${EXISTING_PR_URL}" ]]; then
+                  PR_NOTE="Updated automated Pull Request: ${EXISTING_PR_URL}"
+                else
+                  PR_NOTE="Pushed verified branch \`${BRANCH_NAME}\` (enable *Allow GitHub Actions to create pull requests* in repository settings for automatic PR creation, or merge branch directly)."
+                fi
+              fi
+            fi
+          fi
+          popd >/dev/null
+
+          {
+            cat <<'EOF'
+          ### Automated 5-Gate Benchmark Verification: **PASSED**
+
+          All 5 CI gates (Schema v2, `registry.ollama.ai` SHA-256 digest, `/api/ps` VRAM residency quarantine, Roofline `1.15x` physics ceiling, and Zero-PII OPSEC scan) succeeded:
+
+          ```text
+          EOF
+            printf '%s\n' "${SUMMARY_LINE}"
+            cat <<'EOF'
+          ```
+
+          EOF
+            printf -- '- **Content-Addressed Record**: `%s`\n' "${INBOX_PATH}"
+            printf -- '- **Next Step**: %s\n' "${PR_NOTE}"
+          } > intake-bundle/verify_comment.md
+
+      - name: Post diagnostic verification comment on issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          set -euo pipefail
+          if [[ ! "${ISSUE_NUMBER}" =~ ^[0-9]+$ ]]; then
+            echo "Invalid numeric ISSUE_NUMBER" >&2
+            exit 1
+          fi
+          if [[ -f intake-bundle/verify_comment.md ]]; then
+            gh issue comment "${ISSUE_NUMBER}" --body-file intake-bundle/verify_comment.md
+          fi

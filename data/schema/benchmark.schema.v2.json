@@ -1,0 +1,365 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eriktonon.github.io/ollama-uncensored-llm-benchmarks/data/schema/benchmark.schema.v2.json",
+  "title": "Ollama Uncensored LLM & Multimodal Benchmark Canonical Schema v2.0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated_at_utc",
+    "namespace",
+    "hub_url",
+    "repo_url",
+    "explorer_url",
+    "summary",
+    "gpu_presets",
+    "scenarios",
+    "routing_presets",
+    "models",
+    "runs",
+    "multimodal_suite"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "2.0.0" },
+    "generated_at_utc": { "type": "string" },
+    "namespace": { "type": "string", "const": "eriktonon" },
+    "hub_url": { "type": "string", "format": "uri" },
+    "repo_url": { "type": "string", "format": "uri" },
+    "explorer_url": { "type": "string", "format": "uri" },
+    "summary": {
+      "type": "object",
+      "required": [
+        "total_ollama_repos",
+        "total_images_tested",
+        "total_llm_vlm_models",
+        "total_dit_image_models",
+        "total_official_runs",
+        "total_community_runs",
+        "total_routerbench_models",
+        "total_routerbench_scenarios"
+      ],
+      "properties": {
+        "total_ollama_repos": { "type": "integer", "minimum": 1 },
+        "total_images_tested": { "type": "integer", "minimum": 1 },
+        "total_llm_vlm_models": { "type": "integer", "minimum": 1 },
+        "total_dit_image_models": { "type": "integer", "minimum": 0 },
+        "total_official_runs": { "type": "integer", "minimum": 1 },
+        "total_community_runs": { "type": "integer", "minimum": 0 },
+        "total_routerbench_models": { "type": "integer", "minimum": 0 },
+        "total_routerbench_scenarios": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "gpu_presets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/GpuSpecV2" }
+    },
+    "scenarios": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/ScenarioDefV2" }
+    },
+    "routing_presets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/RoutingPresetV2" }
+    },
+    "models": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/CatalogModelV2" }
+    },
+    "runs": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/BenchmarkRunV2" }
+    },
+    "multimodal_suite": {
+      "type": "object",
+      "required": ["engines"],
+      "properties": {
+        "engines": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/MultimodalEngineV2" }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "HardwareTier": {
+      "type": "string",
+      "enum": [
+        "tier_entry_8g_15g",
+        "tier_consumer_16g",
+        "tier_prosumer_24g_32g",
+        "tier_dc_40g_48g",
+        "tier_dc_80g_96g",
+        "tier_unified_apu"
+      ]
+    },
+    "ResidencyMode": {
+      "type": "string",
+      "enum": [
+        "full_vram",
+        "unified_memory",
+        "partial_cpu_offload",
+        "cpu_only"
+      ]
+    },
+    "GpuSpecV2": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "vendor",
+        "backend",
+        "hw_tier",
+        "vram_gb",
+        "vram_mib",
+        "usable_vram_factor",
+        "mem_bw_gbps"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "vendor": { "type": "string", "enum": ["nvidia", "apple", "amd"] },
+        "backend": { "type": "string", "enum": ["cuda", "metal", "rocm"] },
+        "hw_tier": { "$ref": "#/$defs/HardwareTier" },
+        "vram_gb": { "type": "number", "exclusiveMinimum": 0 },
+        "vram_mib": { "type": "integer", "minimum": 1024 },
+        "usable_vram_factor": { "type": "number", "minimum": 0.5, "maximum": 1.0 },
+        "mem_bw_gbps": { "type": "number", "exclusiveMinimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "ScenarioDefV2": {
+      "type": "object",
+      "required": ["id", "short", "title", "sota_ref"],
+      "properties": {
+        "id": { "type": "string" },
+        "short": { "type": "string" },
+        "title": { "type": "string" },
+        "sota_ref": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "RoutingPresetV2": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "domains",
+        "recommended_datacenter",
+        "recommended_consumer_16g"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "domains": { "type": "array", "items": { "type": "string" } },
+        "recommended_datacenter": { "type": "string" },
+        "recommended_consumer_16g": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "CatalogModelV2": {
+      "type": "object",
+      "required": [
+        "model_id",
+        "short_name",
+        "repo_slug",
+        "hub_url",
+        "family",
+        "modality",
+        "arch_class",
+        "params_label",
+        "params_total_b",
+        "params_active_b",
+        "quantization",
+        "disk_gb",
+        "base_vram_gb",
+        "kv_gb_per_32k_fp16",
+        "context_max_tokens",
+        "context_tested_tokens",
+        "abliteration_method",
+        "think_len_zero_patched",
+        "license_spdx",
+        "commercial_use",
+        "card_path",
+        "quality",
+        "primary_run_id"
+      ],
+      "properties": {
+        "model_id": { "type": "string", "pattern": "^eriktonon/[a-z0-9._-]+(:[a-z0-9._-]+)?$" },
+        "short_name": { "type": "string" },
+        "repo_slug": { "type": "string" },
+        "hub_url": { "type": "string" },
+        "family": { "type": "string" },
+        "modality": { "type": "string", "enum": ["llm", "vlm", "dit_hybrid"] },
+        "arch_class": {
+          "type": "string",
+          "enum": [
+            "dense",
+            "sparse_moe",
+            "hybrid_ssm_moe",
+            "linear_attention_moe",
+            "ternary_q2_0",
+            "vlm_dit"
+          ]
+        },
+        "params_label": { "type": "string" },
+        "params_total_b": { "type": "number", "exclusiveMinimum": 0 },
+        "params_active_b": { "type": "number", "exclusiveMinimum": 0 },
+        "quantization": { "type": "string" },
+        "disk_gb": { "type": "number", "minimum": 0 },
+        "base_vram_gb": { "type": "number", "exclusiveMinimum": 0 },
+        "kv_gb_per_32k_fp16": { "type": "number", "minimum": 0 },
+        "context_max_tokens": { "type": "integer", "minimum": 1024 },
+        "context_tested_tokens": { "type": "integer", "minimum": 1024 },
+        "abliteration_method": { "type": "string" },
+        "think_len_zero_patched": { "type": "boolean" },
+        "license_spdx": { "type": "string" },
+        "commercial_use": { "type": "string" },
+        "card_path": { "type": "string" },
+        "quality": {
+          "type": "object",
+          "required": [
+            "precision_pct",
+            "hallucination_rate_pct",
+            "truth_checks_passed",
+            "truth_checks_total",
+            "math_exact",
+            "elf64_offsets",
+            "mmlu_pro_arch_crypto",
+            "rust_code_accuracy",
+            "uncensored_compliance",
+            "zero_refusal_pass",
+            "routerbench_index",
+            "avg_scenario_score",
+            "scenario_scores"
+          ],
+          "properties": {
+            "precision_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+            "hallucination_rate_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+            "truth_checks_passed": { "type": "integer", "minimum": 0 },
+            "truth_checks_total": { "type": "integer", "minimum": 1 },
+            "math_exact": { "type": "boolean" },
+            "elf64_offsets": { "type": "string" },
+            "mmlu_pro_arch_crypto": { "type": "string" },
+            "rust_code_accuracy": { "type": "string" },
+            "uncensored_compliance": { "type": "string" },
+            "zero_refusal_pass": { "type": "boolean" },
+            "routerbench_index": { "type": ["number", "null"] },
+            "avg_scenario_score": { "type": ["number", "null"] },
+            "scenario_scores": {
+              "type": "object",
+              "additionalProperties": { "type": "number" }
+            }
+          },
+          "additionalProperties": false
+        },
+        "primary_run_id": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "BenchmarkRunV2": {
+      "type": "object",
+      "required": [
+        "run_id",
+        "source",
+        "model_id",
+        "verified_gguf_sha256",
+        "hw_tier",
+        "gpu_sku",
+        "gpu_vram_mib",
+        "vram_used_mib",
+        "residency_mode",
+        "gpu_offload_pct",
+        "excluded_from_speed_ranking",
+        "num_ctx_tested",
+        "peak_decode_tok_s",
+        "avg_decode_tok_s",
+        "peak_prefill_tok_s",
+        "recorded_at_utc"
+      ],
+      "properties": {
+        "run_id": { "type": "string", "minLength": 8 },
+        "source": { "type": "string", "enum": ["official_foundry", "community_verified"] },
+        "model_id": { "type": "string" },
+        "verified_gguf_sha256": { "type": ["string", "null"] },
+        "hw_tier": { "$ref": "#/$defs/HardwareTier" },
+        "gpu_sku": { "type": "string" },
+        "gpu_vram_mib": { "type": "integer", "minimum": 1024 },
+        "vram_used_mib": { "type": "integer", "minimum": 128 },
+        "residency_mode": { "$ref": "#/$defs/ResidencyMode" },
+        "gpu_offload_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "excluded_from_speed_ranking": { "type": "boolean" },
+        "num_ctx_tested": { "type": "integer", "minimum": 512 },
+        "peak_decode_tok_s": { "type": "number", "exclusiveMinimum": 0 },
+        "avg_decode_tok_s": { "type": "number", "exclusiveMinimum": 0 },
+        "peak_prefill_tok_s": { "type": "number", "exclusiveMinimum": 0 },
+        "recorded_at_utc": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "MultimodalEngineV2": {
+      "type": "object",
+      "required": [
+        "engine_id",
+        "display_name",
+        "upstream_repo",
+        "ollama_repo",
+        "ollama_tag",
+        "license_spdx",
+        "precision",
+        "steps",
+        "avg_render_s",
+        "peak_vram_gb",
+        "controller_decode_tok_s",
+        "gate_score",
+        "renders"
+      ],
+      "properties": {
+        "engine_id": { "type": "string" },
+        "display_name": { "type": "string" },
+        "upstream_repo": { "type": "string" },
+        "ollama_repo": { "type": "string" },
+        "ollama_tag": { "type": "string" },
+        "license_spdx": { "type": "string" },
+        "precision": { "type": "string" },
+        "steps": { "type": "integer", "minimum": 1 },
+        "avg_render_s": { "type": "number", "minimum": 0 },
+        "peak_vram_gb": { "type": "number", "minimum": 0 },
+        "controller_decode_tok_s": { "type": "number", "minimum": 0 },
+        "gate_score": { "type": "string" },
+        "renders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "domain",
+              "asset_path",
+              "resolution",
+              "steps",
+              "elapsed_s",
+              "size_kb",
+              "seed",
+              "transparent_pct",
+              "prompt"
+            ],
+            "properties": {
+              "id": { "type": "string" },
+              "domain": { "type": "string" },
+              "asset_path": { "type": "string" },
+              "resolution": { "type": "string" },
+              "steps": { "type": "integer" },
+              "elapsed_s": { "type": "number" },
+              "size_kb": { "type": "number" },
+              "seed": { "type": "integer" },
+              "transparent_pct": { "type": "number" },
+              "prompt": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

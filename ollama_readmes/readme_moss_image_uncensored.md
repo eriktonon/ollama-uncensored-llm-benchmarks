@@ -12,6 +12,9 @@
 - **Ollama Hub 9B Text & JSON-Layout Encoder (`:9b-sft`, `:5b-dit`, `:latest`)**: Abliterated **`Huihui-Qwen3.5-9B-abliterated-i1-GGUF`** (`Q4_K_M`, 5.6 GB, `sha256:60187446fd9a...`) with pre-closed **`THINK_LEN=0`** GGUF chat template and stripped manifest `renderer`/`parser`. Verified **`7/7` (100%) Zero-Refusal Gate**, **`104.22 tok/s` Avg / `105.47 tok/s` Peak Decode**, and **`2,678.02 tok/s` Peak Prefill** on a single **NVIDIA GeForce RTX 5080 (16GB GDDR7)**.
 - **Coupled Diffusion Generator (`OpenMOSS-Team/MOSS-Image-SFT` · Apache 2.0)**: **5.1B Single-Stream DiT + Qwen3.5-9B** text encoder supporting up to **4,000-token structured JSON / HTML layout prompts**, scoring **`96.3%` on LongLongTextBench** for dense editorial posters, menus, and technical diagrams.
 
+> **Interactive GPU Observatory, Agent Toolkits & GGUF Recipes**
+> Size exact VRAM + `q8_0` KV-cache & Apple Metal (`0.75x`) limits in the **[Live GPU & Task Observatory](https://eriktonon.github.io/ollama-uncensored-llm-benchmarks/)**, grab 60-second drop-in configs for **RooCode, Cline, Continue.dev, LiteLLM & OpenWebUI** in **[`/toolkits/`](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks/tree/main/toolkits)**, or inspect the zero-copy GGUF v3 header patcher in **[`/recipes/gguf-think-len-zero-patch/`](https://github.com/eriktonon/ollama-uncensored-llm-benchmarks/tree/main/recipes/gguf-think-len-zero-patch)**.
+
 ---
 
 ## Suite 11 Consolidated Telemetry & 3×3 Live RTX 5080 Comparison

@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+title: "Ollama Uncensored & Abliterated LLM Benchmarks: 52-Image Empirical Precision, Anti-Hallucination, GGUF THINK_LEN=0 & RouterBench Suite"
+message: "If you use this benchmark dataset, GGUF v3 header patch specification, or evaluation CLI in academic, SecOps, or systems engineering research, please cite it using the metadata below."
+type: dataset
+authors:
+  - family-names: "Tonon"
+    given-names: "Erik"
+    alias: "eriktonon"
+repository-code: "https://github.com/eriktonon/ollama-uncensored-llm-benchmarks"
+url: "https://eriktonon.github.io/ollama-uncensored-llm-benchmarks/"
+abstract: >-
+  Empirical evaluation suite covering 52 open-weights Ollama images (46 LLM/VLM builds from 2B ternary Q2_0
+  to 196B-A11B sparse MoE plus 6 multimodal DiT image pipelines) across 40 Ollama Hub repositories. Measures
+  deterministic 14-point systems/SecOps precision, 6-check closed-world anti-hallucination and needle-in-a-haystack
+  grounding, 39x10 RouterBench execution graders (LiveCodeBench Python subprocess, dirty SQLite execution, BFCL v3 AST,
+  IFEval, RULER 3-hop, Kubernetes root-cause, x86-64/ELF64 reverse engineering, GPQA/MATH-500, and 9:16 SVG DOM parsing),
+  in-place GGUF v3 tokenizer.chat_template THINK_LEN=0 binary header patching, and hardware residency quarantine
+  separating full-VRAM throughput from PCIe CPU-offload distortion.
+keywords:
+  - "llm-benchmarks"
+  - "ollama"
+  - "gguf"
+  - "abliteration"
+  - "hallucination-evaluation"
+  - "routerbench"
+  - "secops"
+  - "reverse-engineering"
+  - "local-agents"
+  - "mixture-of-experts"
+license: Apache-2.0
+version: "2.0.0"
+date-released: "2026-12-26"

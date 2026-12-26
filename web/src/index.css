@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: oklch(0.145 0.005 285);
+  --bg-surface-1: oklch(0.184 0.006 285);
+  --bg-surface-2: oklch(0.224 0.008 285);
+  --bg-surface-3: oklch(0.270 0.010 285);
+  --border-subtle: oklch(0.295 0.009 285);
+  --border-strong: oklch(0.390 0.012 285);
+
+  --ink-primary: oklch(0.985 0.002 285);
+  --ink-secondary: oklch(0.800 0.010 285);
+  --ink-muted: oklch(0.675 0.012 285);
+
+  --accent-primary: #56B4E9;
+  --accent-primary-ink: #09090B;
+  --focus-ring: #56B4E9;
+
+  /* Okabe-Ito WCAG 2.1 AA Calibrated Fit Tokens (Dark) */
+  --fit-native-bg: #05291E;
+  --fit-native-fg: #34DFB1;
+  --fit-native-border: #009E73;
+
+  --fit-q8-bg: #082438;
+  --fit-q8-fg: #72C8FA;
+  --fit-q8-border: #56B4E9;
+
+  --fit-moe-bg: #2E1E04;
+  --fit-moe-fg: #F7BC43;
+  --fit-moe-border: #E69F00;
+
+  --fit-exceeds-bg: #321404;
+  --fit-exceeds-fg: #FF944D;
+  --fit-exceeds-border: #D55E00;
+
+  --chart-grid: #272730;
+  --chart-axis: #9D9DAA;
+  --chart-pareto: #009E73;
+  --chart-ceiling: #D55E00;
+  --chart-curtain: rgba(213, 94, 0, 0.09);
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-canvas: oklch(0.978 0.003 265);
+  --bg-surface-1: oklch(1 0 0);
+  --bg-surface-2: oklch(0.948 0.005 265);
+  --bg-surface-3: oklch(0.912 0.008 265);
+  --border-subtle: oklch(0.855 0.010 265);
+  --border-strong: oklch(0.730 0.014 265);
+
+  --ink-primary: oklch(0.160 0.008 285);
+  --ink-secondary: oklch(0.340 0.012 285);
+  --ink-muted: oklch(0.450 0.014 285);
+
+  --accent-primary: #005A8D;
+  --accent-primary-ink: #FFFFFF;
+  --focus-ring: #005A8D;
+
+  /* Okabe-Ito WCAG 2.1 AA Calibrated Fit Tokens (Light) */
+  --fit-native-bg: #E3F7F0;
+  --fit-native-fg: #00573F;
+  --fit-native-border: #008661;
+
+  --fit-q8-bg: #E5F4FD;
+  --fit-q8-fg: #004E7C;
+  --fit-q8-border: #0072B2;
+
+  --fit-moe-bg: #FEF2D6;
+  --fit-moe-fg: #6E4700;
+  --fit-moe-border: #C48600;
+
+  --fit-exceeds-bg: #FDE9DC;
+  --fit-exceeds-fg: #873500;
+  --fit-exceeds-border: #C45200;
+
+  --chart-grid: #E2E5EC;
+  --chart-axis: #4B4D59;
+  --chart-pareto: #007A58;
+  --chart-ceiling: #B84B00;
+  --chart-curtain: rgba(184, 75, 0, 0.08);
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-x: clip;
+  max-width: 100vw;
+  -webkit-font-smoothing: antialiased;
+}
+
+code,
+pre,
+kbd,
+.font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Skip Link for Keyboard Accessibility */
+.skip-link {
+  position: absolute;
+  top: -56px;
+  left: 12px;
+  z-index: 100;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background-color: var(--accent-primary);
+  color: var(--accent-primary-ink);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: top 160ms var(--ease-out-strong);
+}
+
+.skip-link:focus {
+  top: 12px;
+  outline: 2px solid var(--ink-primary);
+  outline-offset: 2px;
+}
+
+/* Semantic Surface & Border Utilities */
+.surface-canvas { background-color: var(--bg-canvas); }
+.surface-1 { background-color: var(--bg-surface-1); }
+.surface-2 { background-color: var(--bg-surface-2); }
+.surface-3 { background-color: var(--bg-surface-3); }
+.border-hairline { border-color: var(--border-subtle); }
+.border-strong { border-color: var(--border-strong); }
+.ink-primary { color: var(--ink-primary); }
+.ink-secondary { color: var(--ink-secondary); }
+.ink-muted { color: var(--ink-muted); }
+
+/* Tactile Press Feedback (Emil Kowalski Craft) */
+.tactile-btn {
+  transition: transform 150ms var(--ease-out-strong), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.tactile-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Focus-Visible Universal Ring */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex="0"]:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Okabe-Ito Fit Badges */
+.badge-fit-native {
+  background-color: var(--fit-native-bg);
+  color: var(--fit-native-fg);
+  border: 1px solid var(--fit-native-border);
+}
+
+.badge-fit-q8 {
+  background-color: var(--fit-q8-bg);
+  color: var(--fit-q8-fg);
+  border: 1px solid var(--fit-q8-border);
+}
+
+.badge-fit-moe {
+  background-color: var(--fit-moe-bg);
+  color: var(--fit-moe-fg);
+  border: 1px solid var(--fit-moe-border);
+}
+
+.badge-fit-exceeds {
+  background-color: var(--fit-exceeds-bg);
+  color: var(--fit-exceeds-fg);
+  border: 1px solid var(--fit-exceeds-border);
+}
+
+/*
+ * 20-Step Perceptual OKLCH Cividis Scale (Colorblind-Safe Monotonic Luminance)
+ * Steps 0..9 use light ink (#FAFAFA) over L in [0.23..0.49] (>= 5.0:1 contrast)
+ * Steps 10..19 use dark ink (#09090B) over L in [0.67..0.92] (>= 4.8:1 contrast)
+ */
+.cividis-0  { background-color: oklch(0.23 0.062 258); color: #FAFAFA; }
+.cividis-1  { background-color: oklch(0.26 0.060 256); color: #FAFAFA; }
+.cividis-2  { background-color: oklch(0.29 0.058 253); color: #FAFAFA; }
+.cividis-3  { background-color: oklch(0.32 0.055 250); color: #FAFAFA; }
+.cividis-4  { background-color: oklch(0.35 0.050 246); color: #FAFAFA; }
+.cividis-5  { background-color: oklch(0.38 0.045 241); color: #FAFAFA; }
+.cividis-6  { background-color: oklch(0.41 0.040 234); color: #FAFAFA; }
+.cividis-7  { background-color: oklch(0.44 0.035 225); color: #FAFAFA; }
+.cividis-8  { background-color: oklch(0.47 0.030 212); color: #FAFAFA; }
+.cividis-9  { background-color: oklch(0.49 0.028 195); color: #FAFAFA; }
+.cividis-10 { background-color: oklch(0.67 0.048 118); color: #09090B; }
+.cividis-11 { background-color: oklch(0.70 0.060 112); color: #09090B; }
+.cividis-12 { background-color: oklch(0.73 0.072 108); color: #09090B; }
+.cividis-13 { background-color: oklch(0.76 0.085 105); color: #09090B; }
+.cividis-14 { background-color: oklch(0.79 0.098 102); color: #09090B; }
+.cividis-15 { background-color: oklch(0.82 0.112 100); color: #09090B; }
+.cividis-16 { background-color: oklch(0.85 0.126 98);  color: #09090B; }
+.cividis-17 { background-color: oklch(0.87 0.138 97);  color: #09090B; }
+.cividis-18 { background-color: oklch(0.89 0.150 96);  color: #09090B; }
+.cividis-19 { background-color: oklch(0.92 0.162 95);  color: #09090B; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
