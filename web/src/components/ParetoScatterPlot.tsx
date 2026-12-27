@@ -16,6 +16,7 @@ import {
   type ParetoYMetric,
 } from '../lib/pareto';
 import { FitBadge } from './FitBadge';
+import { useI18n } from '../i18n';
 
 interface ParetoScatterPlotProps {
   evaluatedModels: EvaluatedModelV2[];
@@ -76,6 +77,7 @@ export function ParetoScatterPlot({
   onToggleCompare,
   onOpenConfig,
 }: ParetoScatterPlotProps) {
+  const { t, fmt, hwTierLabel } = useI18n();
   const [yMetric, setYMetric] = useState<ParetoYMetric>('routerbench');
   const [activeNodeId, setActiveNodeId] = useState<string | null>(null);
 
@@ -98,7 +100,10 @@ export function ParetoScatterPlot({
     (acc, n) => Math.max(acc, n.xVramGb),
     usableVramGb
   );
-  const xMax = Math.max(16, Math.ceil(Math.min(160, maxDataVram * 1.08) / 8) * 8);
+  const xMax = Math.max(
+    16,
+    Math.ceil(Math.min(160, maxDataVram * 1.08) / 8) * 8
+  );
   const minDataY = activeNodes.reduce(
     (acc, n) => Math.min(acc, n.yValue),
     100
@@ -140,6 +145,11 @@ export function ParetoScatterPlot({
     activeNodes[0] ??
     null;
 
+  const activeMetricName =
+    yMetric === 'routerbench'
+      ? t.paretoMetricRouterBench
+      : t.paretoMetricPrecision;
+
   return (
     <section
       id="pareto-frontier"
@@ -147,20 +157,29 @@ export function ParetoScatterPlot({
       className="rounded-xl border border-hairline surface-1 p-4 sm:p-5 space-y-4"
     >
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div>
+        <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <TrendingUp className="h-4 w-4 text-[#009E73]" aria-hidden="true" />
+            <TrendingUp
+              className="h-4 w-4 shrink-0 text-[#009E73]"
+              aria-hidden="true"
+            />
             <h2
               id="pareto-heading"
               className="text-base font-bold tracking-tight ink-primary sm:text-lg"
             >
-              Pareto Frontier: Required VRAM vs. Quality &amp; Decode Speed
+              {t.paretoTitle}
             </h2>
           </div>
           <p className="mt-0.5 text-xs ink-secondary">
-            Bubble radius scales by <code className="font-mono">&radic;(tok/s)</code>;
-            outer halo marks <strong className="ink-primary">0.0% Hallucination</strong>;
-            shapes encode hardware tier. Use <kbd className="rounded border border-hairline surface-2 px-1 font-mono text-[11px]">Tab</kbd> to inspect nodes via keyboard.
+            {t.paretoSubtitlePre}{' '}
+            <code className="font-mono">&radic;(tok/s)</code>
+            {t.paretoSubtitleMid}{' '}
+            <strong className="ink-primary">{t.paretoSubtitleZeroHalluc}</strong>
+            {t.paretoSubtitlePost}{' '}
+            <kbd className="rounded border border-hairline surface-2 px-1 font-mono text-[11px]">
+              Tab
+            </kbd>{' '}
+            {t.paretoSubtitleKeyHint}
           </p>
         </div>
 
@@ -168,8 +187,8 @@ export function ParetoScatterPlot({
           {/* Y-Axis Metric Toggle */}
           <div
             role="group"
-            aria-label="Pareto Y-axis quality metric"
-            className="inline-flex rounded-lg border border-hairline surface-2 p-1 text-xs font-semibold"
+            aria-label={t.paretoYMetricAria}
+            className="inline-flex flex-wrap rounded-lg border border-hairline surface-2 p-1 text-xs font-semibold"
           >
             <button
               type="button"
@@ -181,7 +200,7 @@ export function ParetoScatterPlot({
                   : 'ink-secondary hover:ink-primary'
               }`}
             >
-              RouterBench Index
+              {t.paretoMetricRouterBench}
             </button>
             <button
               type="button"
@@ -193,22 +212,27 @@ export function ParetoScatterPlot({
                   : 'ink-secondary hover:ink-primary'
               }`}
             >
-              Precision (%)
+              {t.paretoMetricPrecision}
             </button>
           </div>
 
           {/* AD-2 Quarantine Checkbox */}
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-hairline surface-2 px-3 py-1.5 text-xs font-semibold ink-primary">
+          <label className="inline-flex flex-wrap cursor-pointer items-center gap-2 rounded-lg border border-hairline surface-2 px-3 py-1.5 text-xs font-semibold ink-primary">
             <input
               type="checkbox"
               checked={includeOffloadRuns}
               onChange={(e) => onToggleIncludeOffloadRuns(e.target.checked)}
               className="h-3.5 w-3.5 rounded accent-[#D55E00]"
             />
-            <ShieldAlert className="h-3.5 w-3.5 text-[#E69F00]" aria-hidden="true" />
-            <span>Include PCIe CPU-Offload Runs</span>
+            <ShieldAlert
+              className="h-3.5 w-3.5 shrink-0 text-[#E69F00]"
+              aria-hidden="true"
+            />
+            <span>{t.paretoIncludeOffload}</span>
             <span className="rounded surface-1 px-1.5 py-0.5 font-mono text-[11px] ink-muted tabular-nums">
-              {effectiveDataset.quarantinedCount} quarantined
+              {fmt(t.paretoQuarantinedCount, {
+                count: effectiveDataset.quarantinedCount,
+              })}
             </span>
           </label>
         </div>
@@ -216,7 +240,7 @@ export function ParetoScatterPlot({
 
       {/* Hardware Tier Shape + Color Legend */}
       <div
-        aria-label="Hardware tier marker shape legend"
+        aria-label={t.paretoLegendAria}
         className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs ink-secondary"
       >
         {LEGEND_TIERS.map((tier) => {
@@ -224,12 +248,16 @@ export function ParetoScatterPlot({
           return (
             <span key={tier} className="inline-flex items-center gap-1.5">
               <LegendMarker shape={spec.shape} color={spec.color} />
-              <span>{spec.label}</span>
+              <span>{hwTierLabel(tier)}</span>
             </span>
           );
         })}
         <span className="inline-flex items-center gap-1.5">
-          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
+          <svg
+            viewBox="0 0 16 16"
+            className="h-3.5 w-3.5 shrink-0"
+            aria-hidden="true"
+          >
             <circle
               cx="8"
               cy="8"
@@ -240,7 +268,7 @@ export function ParetoScatterPlot({
             />
             <circle cx="8" cy="8" r="3.4" fill="#009E73" />
           </svg>
-          <span>Double Ring = 0.0% Hallucination</span>
+          <span>{t.paretoLegendDoubleRing}</span>
         </span>
       </div>
 
@@ -250,9 +278,7 @@ export function ParetoScatterPlot({
           viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
           className="h-auto min-w-[660px] w-full"
           role="group"
-          aria-label={`Pareto Frontier Scatter Plot comparing Required VRAM in gigabytes against ${
-            yMetric === 'routerbench' ? 'RouterBench Index' : 'Precision percentage'
-          }`}
+          aria-label={fmt(t.paretoSvgAria, { metric: activeMetricName })}
         >
           {/* Shaded GPU VRAM Ceiling Curtain (x > usableVramGb) */}
           {ceilingInBounds && ceilingX < PAD_LEFT + PLOT_W && (
@@ -328,7 +354,7 @@ export function ParetoScatterPlot({
             fontSize="12"
             fontWeight="600"
           >
-            Required GPU VRAM + KV-Cache Overhead (GB)
+            {t.paretoXAxisTitle}
           </text>
           <text
             x={16}
@@ -339,7 +365,9 @@ export function ParetoScatterPlot({
             fontWeight="600"
             transform={`rotate(-90 16 ${PAD_TOP + PLOT_H / 2})`}
           >
-            {yMetric === 'routerbench' ? 'RouterBench Score' : 'Precision (%)'}
+            {yMetric === 'routerbench'
+              ? t.paretoYAxisRouter
+              : t.paretoYAxisPrecision}
           </text>
 
           {/* Vertical GPU Usable VRAM Ceiling Threshold */}
@@ -357,13 +385,15 @@ export function ParetoScatterPlot({
               <text
                 x={Math.min(PAD_LEFT + PLOT_W - 6, ceilingX + 6)}
                 y={PAD_TOP + 14}
-                textAnchor={ceilingX > PAD_LEFT + PLOT_W - 150 ? 'end' : 'start'}
+                textAnchor={ceilingX > PAD_LEFT + PLOT_W - 180 ? 'end' : 'start'}
                 fill="var(--chart-ceiling)"
                 fontSize="11"
                 fontWeight="700"
                 fontFamily="ui-monospace, monospace"
               >
-                Usable Ceiling ({usableVramGb.toFixed(1)} GB)
+                {fmt(t.paretoCeilingLabel, {
+                  usable: usableVramGb.toFixed(1),
+                })}
               </text>
             </g>
           )}
@@ -385,13 +415,19 @@ export function ParetoScatterPlot({
             const cy = scaleY(node.yValue);
             const r = node.radiusPx;
             const isSelected = inspectedNode?.modelId === node.modelId;
-            const ariaDesc = `${node.shortName}: ${node.xVramGb.toFixed(2)} GB required VRAM, ${node.yValue.toFixed(1)}% ${
-              yMetric === 'routerbench' ? 'RouterBench' : 'Precision'
-            }, ${node.decodeTokS.toFixed(1)} tokens per second, ${
-              TIER_VISUAL_MAP[node.hwTier].label
-            }${node.isParetoOptimal ? ', Pareto Frontier Leader' : ''}${
-              node.zeroHallucination ? ', 0% Hallucination' : ''
-            }${node.isQuarantinedOffload ? ', Quarantined PCIe CPU-Offload run' : ''}`;
+            const tags = `${node.isParetoOptimal ? t.paretoNodeLeaderTag : ''}${
+              node.zeroHallucination ? t.paretoNodeZeroHallucTag : ''
+            }${node.isQuarantinedOffload ? t.paretoNodeOffloadTag : ''}`;
+
+            const ariaDesc = fmt(t.paretoNodeAria, {
+              name: node.shortName,
+              vram: node.xVramGb.toFixed(2),
+              score: node.yValue.toFixed(1),
+              metric: activeMetricName,
+              speed: node.decodeTokS.toFixed(1),
+              tier: hwTierLabel(node.hwTier),
+              tags,
+            });
 
             return (
               <g
@@ -412,7 +448,6 @@ export function ParetoScatterPlot({
                 }}
                 className="cursor-pointer"
               >
-                {/* Selection Focus Halo */}
                 {isSelected && (
                   <circle
                     cx={cx}
@@ -424,7 +459,6 @@ export function ParetoScatterPlot({
                   />
                 )}
 
-                {/* Double Ring for 0.0% Hallucination */}
                 {node.zeroHallucination && (
                   <circle
                     cx={cx}
@@ -437,7 +471,6 @@ export function ParetoScatterPlot({
                   />
                 )}
 
-                {/* Core Okabe-Ito Hardware Tier Shape */}
                 {node.shape === 'circle' ? (
                   <circle
                     cx={cx}
@@ -447,7 +480,9 @@ export function ParetoScatterPlot({
                     fillOpacity={node.isQuarantinedOffload ? '0.35' : '0.86'}
                     stroke="var(--ink-primary)"
                     strokeWidth={node.isParetoOptimal ? '1.8' : '0.9'}
-                    strokeDasharray={node.isQuarantinedOffload ? '3 2' : undefined}
+                    strokeDasharray={
+                      node.isQuarantinedOffload ? '3 2' : undefined
+                    }
                   />
                 ) : (
                   <path
@@ -456,11 +491,12 @@ export function ParetoScatterPlot({
                     fillOpacity={node.isQuarantinedOffload ? '0.35' : '0.86'}
                     stroke="var(--ink-primary)"
                     strokeWidth={node.isParetoOptimal ? '1.8' : '0.9'}
-                    strokeDasharray={node.isQuarantinedOffload ? '3 2' : undefined}
+                    strokeDasharray={
+                      node.isQuarantinedOffload ? '3 2' : undefined
+                    }
                   />
                 )}
 
-                {/* Callout label on Pareto Frontier leaders */}
                 {node.isParetoOptimal && (
                   <text
                     x={Math.min(PAD_LEFT + PLOT_W - 8, cx + r + 5)}
@@ -483,10 +519,10 @@ export function ParetoScatterPlot({
         <div
           role="region"
           aria-live="polite"
-          aria-label="Inspected scatter plot model details"
+          aria-label={t.paretoInspectedAria}
           className="flex flex-col gap-3 rounded-lg border border-hairline surface-2 p-3 sm:flex-row sm:items-center sm:justify-between"
         >
-          <div className="space-y-1">
+          <div className="min-w-0 space-y-1">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-sm font-bold ink-primary">
                 {inspectedNode.shortName}
@@ -494,40 +530,51 @@ export function ParetoScatterPlot({
               <FitBadge fitTier={inspectedNode.evaluated.fitTier} compact />
               {inspectedNode.isParetoOptimal && (
                 <span className="rounded border border-[#009E73] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#009E73]">
-                  Pareto Optimal
+                  {t.paretoBadgeOptimal}
                 </span>
               )}
               {inspectedNode.isQuarantinedOffload && (
                 <span className="rounded border border-[#D55E00] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#D55E00]">
-                  PCIe CPU-Offload (Quarantined)
+                  {t.paretoBadgeOffloadQuarantined}
                 </span>
               )}
             </div>
             <div className="flex flex-wrap items-center gap-3 font-mono text-xs ink-secondary tabular-nums">
               <span>
-                VRAM: <strong className="ink-primary">{inspectedNode.xVramGb.toFixed(2)} GB</strong>
+                {t.paretoMetaVram}{' '}
+                <strong className="ink-primary">
+                  {inspectedNode.xVramGb.toFixed(2)} GB
+                </strong>
               </span>
               <span>
-                {yMetric === 'routerbench' ? 'RouterBench' : 'Precision'}:{' '}
-                <strong className="ink-primary">{inspectedNode.yValue.toFixed(1)}%</strong>
+                {activeMetricName}:{' '}
+                <strong className="ink-primary">
+                  {inspectedNode.yValue.toFixed(1)}%
+                </strong>
               </span>
               <span>
-                Speed: <strong className="ink-primary">{inspectedNode.decodeTokS.toFixed(1)} tok/s</strong>
+                {t.paretoMetaSpeed}{' '}
+                <strong className="ink-primary">
+                  {inspectedNode.decodeTokS.toFixed(1)} tok/s
+                </strong>
               </span>
               <span>
-                Tier: <strong className="ink-primary">{TIER_VISUAL_MAP[inspectedNode.hwTier].label}</strong>
+                {t.paretoMetaTier}{' '}
+                <strong className="ink-primary">
+                  {hwTierLabel(inspectedNode.hwTier)}
+                </strong>
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => onOpenConfig(inspectedNode.modelId)}
               className="tactile-btn inline-flex items-center gap-1.5 rounded-lg bg-[#0072B2] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#005f94]"
             >
-              <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>1-Click Config</span>
+              <Terminal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>{t.btnOneClickConfig}</span>
             </button>
             <button
               type="button"
@@ -535,11 +582,11 @@ export function ParetoScatterPlot({
               onClick={() => onToggleCompare(inspectedNode.modelId)}
               className="tactile-btn inline-flex items-center gap-1.5 rounded-lg border border-hairline surface-1 px-3 py-1.5 text-xs font-semibold ink-primary hover:surface-3"
             >
-              <GitCompare className="h-3.5 w-3.5" aria-hidden="true" />
+              <GitCompare className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>
                 {compareList.includes(inspectedNode.modelId)
-                  ? 'In Compare'
-                  : 'Compare'}
+                  ? t.btnInCompare
+                  : t.btnCompare}
               </span>
             </button>
           </div>

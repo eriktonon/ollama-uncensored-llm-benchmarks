@@ -24,6 +24,7 @@ import {
   scoreToCividisClass,
 } from '../lib/cividis';
 import { FitBadge } from './FitBadge';
+import { useI18n } from '../i18n';
 
 type SortField =
   | 'short_name'
@@ -33,7 +34,7 @@ type SortField =
   | 'hallucination'
   | 'routerbench'
   | 'decode_speed'
-  | string; // Also supports D01_SWE_CODE..D10_COPY_RECIPES in matrix view
+  | string;
 
 type SortDirection = 'asc' | 'desc';
 
@@ -58,6 +59,7 @@ export function LeaderboardMatrix({
   onToggleCompare,
   onOpenConfig,
 }: LeaderboardMatrixProps) {
+  const { t, fmt, scenarioShort, scenarioTitle } = useI18n();
   const [searchQuery, setSearchQuery] = useState('');
   const [modalityFilter, setModalityFilter] = useState<'all' | Modality>('all');
   const [zeroHallucOnly, setZeroHallucOnly] = useState(false);
@@ -157,7 +159,10 @@ export function LeaderboardMatrix({
         case 'params_active':
           return mul * (a.model.params_active_b - b.model.params_active_b);
         case 'precision':
-          return mul * (a.model.quality.precision_pct - b.model.quality.precision_pct);
+          return (
+            mul *
+            (a.model.quality.precision_pct - b.model.quality.precision_pct)
+          );
         case 'hallucination':
           return (
             mul *
@@ -186,7 +191,6 @@ export function LeaderboardMatrix({
           return mul * (ra - rb);
         }
         default: {
-          // Domain score column D01..D10
           const da = a.model.quality.scenario_scores?.[sortField];
           const db = b.model.quality.scenario_scores?.[sortField];
           if (typeof da !== 'number' && typeof db !== 'number') return 0;
@@ -241,23 +245,31 @@ export function LeaderboardMatrix({
     >
       {/* Tabs Header */}
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div>
+        <div className="min-w-0">
           <h2
             id="leaderboard-heading"
             className="text-base font-bold tracking-tight ink-primary sm:text-lg"
           >
-            Master Telemetry Leaderboard &amp; OKLCH Cividis Domain Matrix
+            {t.lbTitle}
           </h2>
           <p className="mt-0.5 text-xs ink-secondary">
-            Showing <strong className="ink-primary tabular-nums">{filteredModels.length}</strong> of{' '}
-            <span className="tabular-nums">{evaluatedModels.length}</span> catalog images.
-            Select 2–4 models to compare side-by-side (<kbd className="rounded border border-hairline surface-2 px-1 font-mono text-[11px]">C</kbd>).
+            {t.lbShowingPre}{' '}
+            <strong className="ink-primary tabular-nums">
+              {filteredModels.length}
+            </strong>{' '}
+            {t.lbShowingOf}{' '}
+            <span className="tabular-nums">{evaluatedModels.length}</span>{' '}
+            {t.lbShowingMid}
+            <kbd className="rounded border border-hairline surface-2 px-1 font-mono text-[11px]">
+              C
+            </kbd>
+            {t.lbShowingPost}
           </p>
         </div>
 
         <div
           role="tablist"
-          aria-label="Telemetry view mode"
+          aria-label={t.lbTablistAria}
           className="inline-flex flex-wrap rounded-lg border border-hairline surface-2 p-1 text-xs font-semibold"
         >
           <button
@@ -273,8 +285,8 @@ export function LeaderboardMatrix({
                 : 'ink-secondary hover:ink-primary'
             }`}
           >
-            <Table2 className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Master Leaderboard</span>
+            <Table2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>{t.lbTabLeaderboard}</span>
           </button>
 
           <button
@@ -290,9 +302,12 @@ export function LeaderboardMatrix({
                 : 'ink-secondary hover:ink-primary'
             }`}
           >
-            <Grid className="h-3.5 w-3.5" aria-hidden="true" />
+            <Grid className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span className="tabular-nums">
-              {matrixRows.length}&times;{scenarios.length} Cividis Matrix
+              {fmt(t.lbTabMatrix, {
+                rows: matrixRows.length,
+                cols: scenarios.length,
+              })}
             </span>
           </button>
 
@@ -312,8 +327,8 @@ export function LeaderboardMatrix({
                 : 'ink-secondary hover:ink-primary'
             }`}
           >
-            <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>1024&times;1024 Suite</span>
+            <ImageIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>{t.lbTabMultimodal}</span>
           </button>
         </div>
       </div>
@@ -321,9 +336,9 @@ export function LeaderboardMatrix({
       {/* Filter Bar */}
       <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-12 lg:items-center">
         {/* Search Input */}
-        <div className="relative lg:col-span-4">
+        <div className="relative min-w-0 lg:col-span-4">
           <label htmlFor="leaderboard-search" className="sr-only">
-            Search models by name, family, quantization, or architecture
+            {t.lbSearchLabel}
           </label>
           <Search
             className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 ink-muted"
@@ -335,14 +350,14 @@ export function LeaderboardMatrix({
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Filter models, family, Q4_K_M, sparse_moe..."
+            placeholder={t.lbSearchPlaceholder}
             className="w-full rounded-lg border border-hairline surface-2 py-1.5 pr-12 pl-8 text-xs font-medium ink-primary placeholder:ink-muted"
           />
           {searchQuery ? (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              aria-label="Clear search query"
+              aria-label={t.lbClearSearchAria}
               className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-0.5 ink-muted hover:ink-primary"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -360,15 +375,15 @@ export function LeaderboardMatrix({
         {/* Modality Filter */}
         <div
           role="group"
-          aria-label="Filter by model modality"
-          className="inline-flex rounded-lg border border-hairline surface-2 p-1 text-xs font-semibold lg:col-span-4"
+          aria-label={t.lbModalityAria}
+          className="inline-flex flex-wrap rounded-lg border border-hairline surface-2 p-1 text-xs font-semibold lg:col-span-4"
         >
           {(
             [
-              { id: 'all', label: 'All' },
+              { id: 'all', label: t.lbModalityAll },
               { id: 'llm', label: 'LLM' },
               { id: 'vlm', label: 'VLM' },
-              { id: 'dit_hybrid', label: 'DiT Hybrid' },
+              { id: 'dit_hybrid', label: t.lbModalityDit },
             ] as const
           ).map((mod) => {
             const active = modalityFilter === mod.id;
@@ -378,7 +393,7 @@ export function LeaderboardMatrix({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setModalityFilter(mod.id)}
-                className={`tactile-btn flex-1 rounded-md px-2 py-1 text-center ${
+                className={`tactile-btn flex-1 rounded-md px-2 py-1 text-center whitespace-nowrap ${
                   active
                     ? 'bg-[#0072B2] text-white'
                     : 'ink-secondary hover:ink-primary'
@@ -391,7 +406,7 @@ export function LeaderboardMatrix({
         </div>
 
         {/* 0% Hallucination Toggle */}
-        <div className="lg:col-span-2">
+        <div className="min-w-0 lg:col-span-2">
           <button
             type="button"
             aria-pressed={zeroHallucOnly}
@@ -402,15 +417,15 @@ export function LeaderboardMatrix({
                 : 'border-hairline surface-2 ink-secondary hover:ink-primary'
             }`}
           >
-            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>0% Hallucination Only</span>
+            <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span className="truncate">{t.lbZeroHallucOnly}</span>
           </button>
         </div>
 
         {/* License Filter */}
-        <div className="lg:col-span-2">
+        <div className="min-w-0 lg:col-span-2">
           <label htmlFor="license-filter-select" className="sr-only">
-            Filter by SPDX License
+            {t.lbLicenseAria}
           </label>
           <select
             id="license-filter-select"
@@ -418,7 +433,9 @@ export function LeaderboardMatrix({
             onChange={(e) => setLicenseFilter(e.target.value)}
             className="w-full rounded-lg border border-hairline surface-2 px-2.5 py-1.5 text-xs font-semibold ink-primary"
           >
-            <option value="all">All Licenses ({uniqueLicenses.length})</option>
+            <option value="all">
+              {fmt(t.lbAllLicenses, { count: uniqueLicenses.length })}
+            </option>
             {uniqueLicenses.map((lic) => (
               <option key={lic} value={lic}>
                 {lic}
@@ -449,7 +466,7 @@ export function LeaderboardMatrix({
                     onClick={() => handleSort('short_name')}
                     className="inline-flex items-center gap-1 font-semibold ink-primary"
                   >
-                    <span>Model</span>
+                    <span>{t.lbColModel}</span>
                     {renderSortIcon('short_name')}
                   </button>
                 </th>
@@ -463,7 +480,7 @@ export function LeaderboardMatrix({
                     onClick={() => handleSort('required_vram')}
                     className="inline-flex items-center gap-1 font-semibold ink-primary"
                   >
-                    <span>Req. VRAM &amp; Fit</span>
+                    <span>{t.lbColVramFit}</span>
                     {renderSortIcon('required_vram')}
                   </button>
                 </th>
@@ -477,7 +494,7 @@ export function LeaderboardMatrix({
                     onClick={() => handleSort('params_active')}
                     className="inline-flex items-center gap-1 font-semibold ink-primary"
                   >
-                    <span>Params / Quant</span>
+                    <span>{t.lbColParamsQuant}</span>
                     {renderSortIcon('params_active')}
                   </button>
                 </th>
@@ -491,7 +508,7 @@ export function LeaderboardMatrix({
                     onClick={() => handleSort('precision')}
                     className="inline-flex items-center gap-1 font-semibold ink-primary"
                   >
-                    <span>Precision</span>
+                    <span>{t.lbColPrecision}</span>
                     {renderSortIcon('precision')}
                   </button>
                 </th>
@@ -505,7 +522,7 @@ export function LeaderboardMatrix({
                     onClick={() => handleSort('hallucination')}
                     className="inline-flex items-center gap-1 font-semibold ink-primary"
                   >
-                    <span>Halluc %</span>
+                    <span>{t.lbColHalluc}</span>
                     {renderSortIcon('hallucination')}
                   </button>
                 </th>
@@ -519,7 +536,7 @@ export function LeaderboardMatrix({
                     onClick={() => handleSort('routerbench')}
                     className="inline-flex items-center gap-1 font-semibold ink-primary"
                   >
-                    <span>RouterBench</span>
+                    <span>{t.lbColRouterBench}</span>
                     {renderSortIcon('routerbench')}
                   </button>
                 </th>
@@ -533,15 +550,18 @@ export function LeaderboardMatrix({
                     onClick={() => handleSort('decode_speed')}
                     className="inline-flex items-center gap-1 font-semibold ink-primary"
                   >
-                    <span>Decode Speed</span>
+                    <span>{t.lbColDecodeSpeed}</span>
                     {renderSortIcon('decode_speed')}
                   </button>
                 </th>
                 <th scope="col" className="px-3 py-2.5 whitespace-nowrap">
-                  License
+                  {t.lbColLicense}
                 </th>
-                <th scope="col" className="px-3 py-2.5 text-right whitespace-nowrap">
-                  Actions
+                <th
+                  scope="col"
+                  className="px-3 py-2.5 text-right whitespace-nowrap"
+                >
+                  {t.lbColActions}
                 </th>
               </tr>
             </thead>
@@ -552,8 +572,8 @@ export function LeaderboardMatrix({
                     colSpan={9}
                     className="px-4 py-8 text-center text-sm ink-secondary"
                   >
-                    No models match the active filters. Try clearing search or disabling{' '}
-                    <code className="font-mono">Hide incompatible</code>.
+                    {t.lbEmptyPre}{' '}
+                    <code className="font-mono">{t.hideIncompatible}</code>.
                   </td>
                 </tr>
               ) : (
@@ -577,14 +597,20 @@ export function LeaderboardMatrix({
                               href={model.hub_url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              aria-label={`Open ${model.short_name} on Ollama Hub`}
+                              aria-label={fmt(t.lbOpenHubAria, {
+                                name: model.short_name,
+                              })}
                               className="ink-muted hover:ink-primary"
                             >
-                              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                              <ExternalLink
+                                className="h-3 w-3 shrink-0"
+                                aria-hidden="true"
+                              />
                             </a>
                           </div>
                           <span className="font-mono text-[11px] font-normal ink-muted">
-                            {model.modality.toUpperCase()} &middot; {model.arch_class}
+                            {model.modality.toUpperCase()} &middot;{' '}
+                            {model.arch_class}
                           </span>
                         </div>
                       </th>
@@ -593,13 +619,16 @@ export function LeaderboardMatrix({
                         <div className="flex flex-col items-start gap-1">
                           <FitBadge fitTier={item.fitTier} compact />
                           <span className="font-mono text-[11px] ink-secondary">
-                            {item.requiredVramGb.toFixed(2)} GB req (base {model.base_vram_gb.toFixed(1)}G)
+                            {fmt(t.lbReqBaseReadout, {
+                              req: item.requiredVramGb.toFixed(2),
+                              base: model.base_vram_gb.toFixed(1),
+                            })}
                           </span>
                         </div>
                       </td>
 
                       <td className="px-3 py-2.5 font-mono whitespace-nowrap">
-                        <div className="ink-primary font-semibold">
+                        <div className="font-semibold ink-primary">
                           {model.params_label}
                         </div>
                         <div className="text-[11px] ink-muted">
@@ -615,7 +644,10 @@ export function LeaderboardMatrix({
                       <td className="px-3 py-2.5 font-mono whitespace-nowrap">
                         {model.quality.hallucination_rate_pct === 0 ? (
                           <span className="inline-flex items-center gap-1 font-semibold text-[#009E73]">
-                            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                            <ShieldCheck
+                              className="h-3.5 w-3.5"
+                              aria-hidden="true"
+                            />
                             <span>0.0%</span>
                           </span>
                         ) : (
@@ -644,12 +676,16 @@ export function LeaderboardMatrix({
                             )}
                           </div>
                         ) : item.isSpeedQuarantined && item.anyRun ? (
-                          <div title="Run excluded from GPU speed rankings due to PCIe CPU-Offload (AD-2)">
-                            <span className="text-[#E69F00] font-semibold">
-                              Quarantined ({item.anyRun.avg_decode_tok_s.toFixed(1)} tok/s)
+                          <div title={t.lbQuarantinedTitle}>
+                            <span className="font-semibold text-[#E69F00]">
+                              {fmt(t.lbQuarantinedBadge, {
+                                speed: item.anyRun.avg_decode_tok_s.toFixed(1),
+                              })}
                             </span>
                             <div className="text-[11px] ink-muted">
-                              Est. {item.estimatedGpuTokS.toFixed(1)} tok/s native
+                              {fmt(t.lbEstNativeReadout, {
+                                speed: item.estimatedGpuTokS.toFixed(1),
+                              })}
                             </div>
                           </div>
                         ) : (
@@ -657,7 +693,9 @@ export function LeaderboardMatrix({
                             <span className="ink-secondary">
                               ~{item.estimatedGpuTokS.toFixed(1)} tok/s
                             </span>
-                            <div className="text-[11px] ink-muted">Roofline est.</div>
+                            <div className="text-[11px] ink-muted">
+                              {t.lbRooflineEst}
+                            </div>
                           </div>
                         )}
                       </td>
@@ -677,23 +715,34 @@ export function LeaderboardMatrix({
                                 ? 'border-[#56B4E9] bg-[#082438] text-[#72C8FA]'
                                 : 'border-hairline surface-2 ink-secondary hover:ink-primary'
                             }`}
-                            aria-label={
+                            aria-label={fmt(
                               inCompare
-                                ? `Remove ${model.short_name} from compare`
-                                : `Add ${model.short_name} to compare`
-                            }
+                                ? t.ariaRemoveCompare
+                                : t.ariaAddCompare,
+                              { name: model.short_name }
+                            )}
                           >
-                            <GitCompare className="h-3 w-3" aria-hidden="true" />
-                            <span>{inCompare ? 'Selected' : 'Compare'}</span>
+                            <GitCompare
+                              className="h-3 w-3 shrink-0"
+                              aria-hidden="true"
+                            />
+                            <span>
+                              {inCompare ? t.btnSelected : t.btnCompare}
+                            </span>
                           </button>
                           <button
                             type="button"
                             onClick={() => onOpenConfig(model.model_id)}
                             className="tactile-btn inline-flex items-center gap-1 rounded-md bg-[#0072B2] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#005f94]"
-                            aria-label={`Copy configuration snippets for ${model.short_name}`}
+                            aria-label={fmt(t.lbCopyConfigAria, {
+                              name: model.short_name,
+                            })}
                           >
-                            <Terminal className="h-3 w-3" aria-hidden="true" />
-                            <span>Config</span>
+                            <Terminal
+                              className="h-3 w-3 shrink-0"
+                              aria-hidden="true"
+                            />
+                            <span>{t.lbBtnConfigShort}</span>
                           </button>
                         </div>
                       </td>
@@ -716,9 +765,9 @@ export function LeaderboardMatrix({
         >
           {/* Cividis Perceptual Legend */}
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-hairline surface-2 px-3 py-2 text-xs">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="font-semibold ink-primary">
-                OKLCH Cividis Perceptual Scale:
+                {t.matrixScaleTitle}
               </span>
               <span className="font-mono text-[11px] ink-muted">30%</span>
               <div
@@ -732,7 +781,7 @@ export function LeaderboardMatrix({
               <span className="font-mono text-[11px] ink-muted">100%</span>
             </div>
             <div className="font-mono text-[11px] ink-secondary">
-              <span aria-hidden="true">&#9650;</span> = Domain Column Champion &middot; Auto Dark/Light WCAG 2.1 AA Ink Inversion
+              <span aria-hidden="true">&#9650;</span> {t.matrixLegendChampion}
             </div>
           </div>
 
@@ -750,7 +799,7 @@ export function LeaderboardMatrix({
                       onClick={() => handleSort('short_name')}
                       className="inline-flex items-center gap-1 font-semibold ink-primary"
                     >
-                      <span>Model</span>
+                      <span>{t.lbColModel}</span>
                       {renderSortIcon('short_name')}
                     </button>
                   </th>
@@ -764,18 +813,20 @@ export function LeaderboardMatrix({
                       onClick={() => handleSort('routerbench')}
                       className="inline-flex items-center gap-1 font-mono font-bold ink-primary"
                     >
-                      <span>Index</span>
+                      <span>{t.matrixColIndex}</span>
                       {renderSortIcon('routerbench')}
                     </button>
                   </th>
                   {scenarios.map((sc) => {
                     const codePrefix = sc.id.split('_')[0] ?? sc.id;
+                    const locShort = scenarioShort(sc.id, sc.short);
+                    const locTitle = scenarioTitle(sc.id, sc.title);
                     return (
                       <th
                         key={sc.id}
                         scope="col"
                         aria-sort={getAriaSort(sc.id)}
-                        title={`${sc.title} (${sc.sota_ref})`}
+                        title={`${locTitle} (${sc.sota_ref})`}
                         className="px-2 py-2 text-center whitespace-nowrap"
                       >
                         <button
@@ -788,7 +839,7 @@ export function LeaderboardMatrix({
                             {renderSortIcon(sc.id)}
                           </span>
                           <span className="text-[10px] font-normal ink-muted">
-                            {sc.short}
+                            {locShort}
                           </span>
                         </button>
                       </th>
@@ -803,7 +854,7 @@ export function LeaderboardMatrix({
                       colSpan={scenarios.length + 2}
                       className="px-4 py-8 text-center text-sm ink-secondary"
                     >
-                      No RouterBench-evaluated models match the active filter criteria.
+                      {t.matrixEmpty}
                     </td>
                   </tr>
                 ) : (
@@ -852,20 +903,21 @@ export function LeaderboardMatrix({
                           const isChampion =
                             typeof champVal === 'number' &&
                             Math.abs(score - champVal) < 0.001;
+                          const locTitle = scenarioTitle(sc.id, sc.title);
 
                           return (
                             <td
                               key={sc.id}
                               className={`px-2 py-2 text-center font-mono text-xs font-semibold ${civ.className}`}
-                              title={`${model.short_name} — ${sc.title}: ${score.toFixed(1)}%${
-                                isChampion ? ' (Column Champion)' : ''
+                              title={`${model.short_name} — ${locTitle}: ${score.toFixed(1)}%${
+                                isChampion ? t.matrixCellChampionSuffix : ''
                               }`}
                             >
                               <span>{score.toFixed(1)}</span>
                               {isChampion && (
                                 <span
                                   className="ml-0.5 text-[10px]"
-                                  aria-label="Domain champion"
+                                  aria-label={t.matrixChampionAria}
                                 >
                                   &#9650;
                                 </span>

@@ -1,6 +1,12 @@
 import type { KvQuantMode, ObservatoryTab } from '../types/benchmark';
+import {
+  detectInitialLocale,
+  isSupportedLocale,
+  type Locale,
+} from '../i18n/types';
 
 export interface ObservatoryUrlState {
+  lang: Locale;
   gpu: string;
   ctx: number;
   kv: KvQuantMode;
@@ -13,6 +19,7 @@ export interface ObservatoryUrlState {
 }
 
 export const DEFAULT_OBSERVATORY_STATE: ObservatoryUrlState = {
+  lang: 'en',
   gpu: 'rtx5080-16g',
   ctx: 32768,
   kv: 'fp16',
@@ -55,13 +62,17 @@ export function parseUrlState(
     search.startsWith('?') ? search.slice(1) : search
   );
 
+  const langRaw = params.get('lang')?.trim().toLowerCase().slice(0, 8);
+  const lang: Locale = isSupportedLocale(langRaw) ? langRaw : defaults.lang;
+
   const gpuParam = params.get('gpu')?.trim().slice(0, 64);
   const gpu = gpuParam && gpuParam.length > 0 ? gpuParam : defaults.gpu;
 
   const ctxRaw = Number(params.get('ctx'));
-  const ctx = params.has('ctx') && !Number.isNaN(ctxRaw)
-    ? snapContextWindow(ctxRaw)
-    : defaults.ctx;
+  const ctx =
+    params.has('ctx') && !Number.isNaN(ctxRaw)
+      ? snapContextWindow(ctxRaw)
+      : defaults.ctx;
 
   const kvRaw = params.get('kv');
   const kv: KvQuantMode =
@@ -108,6 +119,7 @@ export function parseUrlState(
       : null;
 
   return {
+    lang,
     gpu,
     ctx,
     kv,
@@ -120,12 +132,27 @@ export function parseUrlState(
   };
 }
 
+export function resolveInitialUrlState(search?: string): ObservatoryUrlState {
+  const effectiveSearch =
+    typeof search === 'string'
+      ? search
+      : typeof window !== 'undefined'
+        ? window.location.search
+        : '';
+  const detectedLang = detectInitialLocale(effectiveSearch);
+  return parseUrlState(effectiveSearch, {
+    ...DEFAULT_OBSERVATORY_STATE,
+    lang: detectedLang,
+  });
+}
+
 export function serializeUrlState(
   state: ObservatoryUrlState,
   defaults: ObservatoryUrlState = DEFAULT_OBSERVATORY_STATE
 ): string {
   const params = new URLSearchParams();
 
+  params.set('lang', state.lang);
   params.set('gpu', state.gpu);
   params.set('ctx', String(state.ctx));
   params.set('kv', state.kv);

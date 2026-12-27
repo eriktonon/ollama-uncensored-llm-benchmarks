@@ -90,7 +90,7 @@ html,
 body {
   background-color: var(--bg-canvas);
   color: var(--ink-primary);
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Ubuntu", "DejaVu Sans", "Helvetica Neue", Arial, sans-serif;
   overflow-x: clip;
   max-width: 100vw;
   -webkit-font-smoothing: antialiased;
@@ -100,7 +100,7 @@ code,
 pre,
 kbd,
 .font-mono {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Noto Sans Mono", "DejaVu Sans Mono", "Liberation Mono", "Courier New", monospace;
 }
 
 .tabular-nums {

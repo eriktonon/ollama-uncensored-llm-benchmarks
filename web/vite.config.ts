@@ -15,17 +15,9 @@ export default defineConfig({
     cssCodeSplit: false,
     rollupOptions: {
       output: {
-        manualChunks(id) {
-          if (
-            id.includes('ComparisonDrawer') ||
-            id.includes('ConfigCopyModal') ||
-            id.includes('MultimodalSuite') ||
-            id.includes('MultimodalAbLightbox')
-          ) {
-            return 'observatory-overlays';
-          }
-          return undefined;
-        },
+        entryFileNames: 'assets/[name]-[hash].js',
+        chunkFileNames: 'assets/observatory-overlays-[name]-[hash].js',
+        assetFileNames: 'assets/[name]-[hash].[ext]',
       },
     },
   },

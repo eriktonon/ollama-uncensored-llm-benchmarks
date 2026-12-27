@@ -15,6 +15,7 @@ import type {
   MultimodalRenderV2,
 } from '../types/benchmark';
 import { resolveBaseAsset } from '../lib/assets';
+import { useI18n } from '../i18n';
 
 const LazyMultimodalAbLightbox = lazy(
   () => import('./MultimodalAbLightbox')
@@ -26,6 +27,9 @@ interface MultimodalSuiteProps {
 }
 
 export function MultimodalSuite({ engines, repoUrl }: MultimodalSuiteProps) {
+  const { locale, t, fmt } = useI18n();
+  const englishPartLang = locale !== 'en' ? 'en' : undefined;
+
   const promptIds = useMemo(() => {
     const ids: string[] = [];
     const seen = new Set<string>();
@@ -182,19 +186,22 @@ export function MultimodalSuite({ engines, repoUrl }: MultimodalSuiteProps) {
     >
       <div className="rounded-xl border border-hairline surface-1 p-4 sm:p-5 space-y-4">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div>
+          <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <Layers className="h-4 w-4 text-[#CC79A7]" aria-hidden="true" />
+              <Layers
+                className="h-4 w-4 shrink-0 text-[#CC79A7]"
+                aria-hidden="true"
+              />
               <h2
                 id="multimodal-heading"
                 className="text-base font-bold tracking-tight ink-primary sm:text-lg"
               >
-                Multimodal Suite 11 (1024&times;1024 DiT Pipelines) — A/B Lightbox &amp; 2.5&times; Loupe
+                {t.mmTitle}
               </h2>
             </div>
             <p className="mt-0.5 text-xs ink-secondary">
-              Separated from autoregressive text <code className="font-mono">tok/s</code> rankings (<code className="font-mono">AD-5</code>).
-              Compare deterministic seed synthesis side-by-side with split-curtain A/B and RGBA alpha inspection.
+              {t.mmSubtitlePre} <code className="font-mono">tok/s</code> (
+              <code className="font-mono">AD-5</code>). {t.mmSubtitlePost}
             </p>
           </div>
 
@@ -204,8 +211,8 @@ export function MultimodalSuite({ engines, repoUrl }: MultimodalSuiteProps) {
               onClick={() => setLightboxOpen(true)}
               className="tactile-btn inline-flex items-center gap-1.5 rounded-lg bg-[#0072B2] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#005f94]"
             >
-              <Columns className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Launch 1024&times;1024 A/B Lightbox</span>
+              <Columns className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>{t.mmLaunchLightbox}</span>
             </button>
           )}
         </div>
@@ -215,37 +222,44 @@ export function MultimodalSuite({ engines, repoUrl }: MultimodalSuiteProps) {
             {engines.map((eng) => (
               <article
                 key={eng.engine_id}
-                className="flex flex-col justify-between rounded-xl border border-hairline surface-2 p-3.5 space-y-3"
+                className="min-w-0 flex flex-col justify-between rounded-xl border border-hairline surface-2 p-3.5 space-y-3"
               >
                 <div className="space-y-1.5">
                   <div className="flex items-start justify-between gap-2">
                     <h3 className="text-sm font-bold ink-primary">
                       {eng.display_name}
                     </h3>
-                    <span className="rounded border border-[#009E73] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#009E73]">
-                      Gate {eng.gate_score}
+                    <span className="shrink-0 rounded border border-[#009E73] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#009E73]">
+                      {t.mmGatePrefix} {eng.gate_score}
                     </span>
                   </div>
                   <div className="font-mono text-[11px] ink-muted">
-                    {eng.precision} &middot; {eng.steps} steps &middot; {eng.license_spdx}
+                    {eng.precision} &middot; {eng.steps} {t.mmStepsUnit} &middot;{' '}
+                    {eng.license_spdx}
                   </div>
                 </div>
 
                 <div className="grid grid-cols-3 gap-2 font-mono text-xs tabular-nums">
                   <div className="rounded border border-hairline surface-1 p-1.5">
-                    <div className="text-[10px] ink-muted">Avg Render</div>
+                    <div className="truncate text-[10px] ink-muted">
+                      {t.mmAvgRender}
+                    </div>
                     <div className="font-bold ink-primary">
                       {eng.avg_render_s.toFixed(1)}s
                     </div>
                   </div>
                   <div className="rounded border border-hairline surface-1 p-1.5">
-                    <div className="text-[10px] ink-muted">Peak VRAM</div>
+                    <div className="truncate text-[10px] ink-muted">
+                      {t.mmPeakVram}
+                    </div>
                     <div className="font-bold ink-primary">
                       {eng.peak_vram_gb.toFixed(1)}G
                     </div>
                   </div>
                   <div className="rounded border border-hairline surface-1 p-1.5">
-                    <div className="text-[10px] ink-muted">VLM Ctrl</div>
+                    <div className="truncate text-[10px] ink-muted">
+                      {t.mmVlmCtrl}
+                    </div>
                     <div className="font-bold ink-primary">
                       {eng.controller_decode_tok_s.toFixed(0)} t/s
                     </div>
@@ -260,17 +274,22 @@ export function MultimodalSuite({ engines, repoUrl }: MultimodalSuiteProps) {
                     type="button"
                     onClick={() => handleCopyEngineRun(eng)}
                     className="tactile-btn inline-flex shrink-0 items-center gap-1 rounded border border-hairline surface-1 px-2 py-1 text-[11px] font-semibold ink-primary hover:surface-3"
-                    aria-label={`Copy ollama run command for ${eng.display_name}`}
+                    aria-label={fmt(t.mmCopyRunAria, {
+                      name: eng.display_name,
+                    })}
                   >
                     {copiedEngineId === eng.engine_id ? (
                       <>
-                        <Check className="h-3 w-3 text-[#009E73]" aria-hidden="true" />
-                        <span>Copied</span>
+                        <Check
+                          className="h-3 w-3 text-[#009E73]"
+                          aria-hidden="true"
+                        />
+                        <span>{t.commonCopied}</span>
                       </>
                     ) : (
                       <>
                         <Terminal className="h-3 w-3" aria-hidden="true" />
-                        <span>Copy Run</span>
+                        <span>{t.mmCopyRun}</span>
                       </>
                     )}
                   </button>
@@ -284,7 +303,7 @@ export function MultimodalSuite({ engines, repoUrl }: MultimodalSuiteProps) {
           <div className="space-y-3 pt-1">
             <div
               role="group"
-              aria-label="Select multimodal benchmark prompt ID"
+              aria-label={t.mmPromptGroupAria}
               className="flex flex-wrap items-center gap-1.5"
             >
               {promptIds.map((pid) => {
@@ -306,7 +325,9 @@ export function MultimodalSuite({ engines, repoUrl }: MultimodalSuiteProps) {
                   >
                     <span className="font-mono">{pid}</span>
                     {sample && (
-                      <span className="opacity-85">&middot; {sample.domain}</span>
+                      <span lang={englishPartLang} className="opacity-85">
+                        &middot; {sample.domain}
+                      </span>
                     )}
                   </button>
                 );
@@ -321,13 +342,18 @@ export function MultimodalSuite({ engines, repoUrl }: MultimodalSuiteProps) {
                 return (
                   <article
                     key={`${engine.engine_id}-${render.id}`}
-                    className="group overflow-hidden rounded-xl border border-hairline surface-2 flex flex-col justify-between"
+                    className="group min-w-0 overflow-hidden rounded-xl border border-hairline surface-2 flex flex-col justify-between"
                   >
                     <div className="relative aspect-square w-full overflow-hidden surface-canvas">
                       {!isBroken ? (
                         <img
                           src={resolvedSrc}
-                          alt={`${engine.display_name} synthesis for ${render.id} (${render.domain}) at ${render.resolution}`}
+                          alt={fmt(t.mmImgAlt, {
+                            engine: engine.display_name,
+                            id: render.id,
+                            domain: render.domain,
+                            res: render.resolution,
+                          })}
                           loading="lazy"
                           onError={() => markBroken(render.asset_path)}
                           className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
@@ -336,6 +362,11 @@ export function MultimodalSuite({ engines, repoUrl }: MultimodalSuiteProps) {
                         <FallbackRenderSvg
                           engineName={engine.display_name}
                           render={render}
+                          ariaLabel={fmt(t.mmFallbackFrameAria, {
+                            engine: engine.display_name,
+                            id: render.id,
+                          })}
+                          stepsUnit={t.mmStepsUnit}
                         />
                       )}
 
@@ -345,10 +376,16 @@ export function MultimodalSuite({ engines, repoUrl }: MultimodalSuiteProps) {
                           openLightboxForEngine(engine.engine_id, render.id)
                         }
                         className="tactile-btn absolute right-2.5 bottom-2.5 inline-flex items-center gap-1.5 rounded-lg border border-strong surface-1/90 px-2.5 py-1.5 text-xs font-semibold ink-primary backdrop-blur-sm hover:surface-3"
-                        aria-label={`Inspect ${engine.display_name} ${render.id} in 1024x1024 A/B Lightbox`}
+                        aria-label={fmt(t.mmInspectCardAria, {
+                          engine: engine.display_name,
+                          id: render.id,
+                        })}
                       >
-                        <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>A/B &amp; 2.5&times; Loupe</span>
+                        <Maximize2
+                          className="h-3.5 w-3.5 shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>{t.mmAbLoupeBtn}</span>
                       </button>
                     </div>
 
@@ -358,18 +395,26 @@ export function MultimodalSuite({ engines, repoUrl }: MultimodalSuiteProps) {
                           {engine.display_name}
                         </span>
                         <span className="font-mono text-[11px] ink-secondary tabular-nums">
-                          {render.elapsed_s.toFixed(1)}s &middot; {render.resolution}
+                          {render.elapsed_s.toFixed(1)}s &middot;{' '}
+                          {render.resolution}
                         </span>
                       </div>
-                      <p className="line-clamp-2 text-xs ink-muted">
+                      <p
+                        lang={englishPartLang}
+                        className="line-clamp-2 text-xs ink-muted"
+                      >
                         {render.prompt}
                       </p>
                       <div className="flex flex-wrap items-center justify-between gap-2 pt-1 font-mono text-[11px] ink-secondary tabular-nums">
-                        <span>Seed: {render.seed}</span>
+                        <span>
+                          {t.mmSeedLabel} {render.seed}
+                        </span>
                         <span>{render.size_kb.toFixed(0)} KB</span>
                         {render.transparent_pct > 0 && (
                           <span className="text-[#56B4E9]">
-                            RGBA {render.transparent_pct.toFixed(1)}% alpha
+                            {fmt(t.mmRgbaAlpha, {
+                              pct: render.transparent_pct.toFixed(1),
+                            })}
                           </span>
                         )}
                       </div>
@@ -385,33 +430,43 @@ export function MultimodalSuite({ engines, repoUrl }: MultimodalSuiteProps) {
       {/* Crowd-Sourced Community GPU Benchmark Submission CTA */}
       <div className="rounded-xl border border-strong surface-1 p-4 sm:p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="space-y-1.5">
+          <div className="min-w-0 space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <UploadCloud className="h-4 w-4 text-[#009E73]" aria-hidden="true" />
+              <UploadCloud
+                className="h-4 w-4 shrink-0 text-[#009E73]"
+                aria-hidden="true"
+              />
               <h3 className="text-sm font-bold tracking-tight ink-primary sm:text-base">
-                Submit Verified Consumer GPU Telemetry via Pure-Rust{' '}
-                <code className="font-mono">ollama-bench</code>
+                {t.mmCtaTitlePre} <code className="font-mono">ollama-bench</code>
               </h3>
             </div>
             <p className="max-w-[75ch] text-xs ink-secondary">
-              Every community run is content-addressed (<code className="font-mono">data/runs/community/&lt;sha256_12&gt;.json</code>) and verified across 5 automated CI gates: Schema v2,{' '}
-              <code className="font-mono">registry.ollama.ai</code> SHA-256 digest match,{' '}
-              <code className="font-mono">/api/ps</code> VRAM residency check,{' '}
-              <code className="font-mono">1.15&times;</code> Roofline bandwidth physics ceiling, and zero-PII OPSEC sanitization.
+              {t.mmCtaBodyPre}
+              <code className="font-mono">
+                data/runs/community/&lt;sha256_12&gt;.json
+              </code>
+              {t.mmCtaBodyMid1}{' '}
+              <code className="font-mono">registry.ollama.ai</code>{' '}
+              {t.mmCtaBodyMid2} <code className="font-mono">/api/ps</code>{' '}
+              {t.mmCtaBodyMid3} <code className="font-mono">1.15&times;</code>{' '}
+              {t.mmCtaBodyPost}
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-1 font-mono text-[11px] ink-muted">
               <span className="inline-flex items-center gap-1 text-[#009E73]">
-                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>5-Gate CI Verified</span>
+                <ShieldCheck
+                  className="h-3.5 w-3.5 shrink-0"
+                  aria-hidden="true"
+                />
+                <span>{t.mmCtaFiveGate}</span>
               </span>
               <span>&middot;</span>
-              <span>Zero OpenSSL</span>
+              <span>{t.mmCtaZeroSsl}</span>
               <span>&middot;</span>
               <span>Apache-2.0</span>
             </div>
           </div>
 
-          <div className="flex flex-col gap-2 sm:min-w-[380px]">
+          <div className="min-w-0 w-full flex flex-col gap-2 sm:w-auto sm:min-w-[360px]">
             <div className="flex items-center justify-between gap-2 rounded-lg border border-hairline surface-canvas px-3 py-2">
               <code className="overflow-x-auto font-mono text-[11px] ink-primary whitespace-nowrap">
                 {benchCliCommand}
@@ -420,17 +475,23 @@ export function MultimodalSuite({ engines, repoUrl }: MultimodalSuiteProps) {
                 type="button"
                 onClick={handleCopyBenchCli}
                 className="tactile-btn inline-flex shrink-0 items-center gap-1 rounded bg-[#009E73] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#008561]"
-                aria-label="Copy ollama-bench community benchmark command"
+                aria-label={t.mmCtaCopyCliAria}
               >
                 {copiedCli ? (
                   <>
-                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Copied</span>
+                    <Check
+                      className="h-3.5 w-3.5 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{t.commonCopied}</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Copy CLI</span>
+                    <Copy
+                      className="h-3.5 w-3.5 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{t.mmCtaCopyCli}</span>
                   </>
                 )}
               </button>
@@ -442,8 +503,11 @@ export function MultimodalSuite({ engines, repoUrl }: MultimodalSuiteProps) {
               rel="noopener noreferrer"
               className="tactile-btn inline-flex items-center justify-center gap-1.5 rounded-lg border border-hairline surface-2 px-3 py-1.5 text-xs font-semibold ink-primary hover:surface-3"
             >
-              <span>Open Community Benchmark PR Guide on GitHub</span>
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{t.mmCtaPrGuide}</span>
+              <ExternalLink
+                className="h-3.5 w-3.5 shrink-0"
+                aria-hidden="true"
+              />
             </a>
           </div>
         </div>
@@ -485,16 +549,20 @@ export function MultimodalSuite({ engines, repoUrl }: MultimodalSuiteProps) {
 function FallbackRenderSvg({
   engineName,
   render,
+  ariaLabel,
+  stepsUnit,
 }: {
   engineName: string;
   render: MultimodalRenderV2;
+  ariaLabel: string;
+  stepsUnit: string;
 }) {
   return (
     <svg
       viewBox="0 0 1024 1024"
       className="h-full w-full"
       role="img"
-      aria-label={`${engineName} ${render.id} synthetic preview frame`}
+      aria-label={ariaLabel}
     >
       <rect width="1024" height="1024" fill="#121216" />
       <circle
@@ -544,7 +612,8 @@ function FallbackRenderSvg({
         fontSize="22"
         fontFamily="ui-sans-serif, system-ui, sans-serif"
       >
-        {render.domain} ({render.elapsed_s.toFixed(1)}s, {render.steps} steps)
+        {render.domain} ({render.elapsed_s.toFixed(1)}s, {render.steps}{' '}
+        {stepsUnit})
       </text>
     </svg>
   );

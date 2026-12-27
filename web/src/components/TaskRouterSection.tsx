@@ -20,6 +20,7 @@ import {
   type RankedRouterCandidate,
 } from '../lib/router';
 import { FitBadge } from './FitBadge';
+import { useI18n } from '../i18n';
 
 interface TaskRouterSectionProps {
   scenarios: ScenarioDefV2[];
@@ -54,6 +55,8 @@ export function TaskRouterSection({
   onToggleCompare,
   onOpenConfig,
 }: TaskRouterSectionProps) {
+  const { t, fmt, scenarioShort, scenarioTitle, presetTitle } = useI18n();
+
   const matchedPreset =
     selectedDomains.length > 0
       ? routingPresets.find((p) => setsEqual(p.domains, selectedDomains)) ?? null
@@ -85,6 +88,8 @@ export function TaskRouterSection({
     }
   };
 
+  const speedWeight = 100 - accuracyWeight;
+
   return (
     <section
       id="task-router"
@@ -93,30 +98,37 @@ export function TaskRouterSection({
     >
       <div className="rounded-xl border border-hairline surface-1 p-4 sm:p-5 space-y-4">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div>
+          <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <Compass className="h-4 w-4 text-[#009E73]" aria-hidden="true" />
+              <Compass
+                className="h-4 w-4 shrink-0 text-[#009E73]"
+                aria-hidden="true"
+              />
               <h2
                 id="task-router-heading"
                 className="text-base font-bold tracking-tight ink-primary sm:text-lg"
               >
-                Multi-Domain Task Router &amp; Hardware-Tailored Top-3 Podium
+                {t.routerTitle}
               </h2>
             </div>
             <p className="mt-0.5 text-xs ink-secondary">
-              Select execution domains (<code className="font-mono">D01..D10</code>) or task presets (<code className="font-mono">S01..S21</code>) to compute Pareto-ranked matches playable on{' '}
+              {t.routerSubtitlePre}
+              <code className="font-mono">D01..D10</code>
+              {t.routerSubtitleMid}
+              <code className="font-mono">S01..S21</code>
+              {t.routerSubtitlePost}{' '}
               <strong className="ink-primary">{selectedGpu.name}</strong>.
             </p>
           </div>
 
           {/* Preset Dropdown & Accuracy-vs-Speed Weight Slider */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
-            <div className="min-w-[240px]">
+            <div className="min-w-0 w-full sm:w-auto sm:min-w-[240px] sm:max-w-[340px]">
               <label
                 htmlFor="routing-preset-select"
                 className="mb-1 block text-xs font-semibold ink-secondary"
               >
-                Workload Routing Preset
+                {t.routerPresetLabel}
               </label>
               <select
                 id="routing-preset-select"
@@ -126,28 +138,33 @@ export function TaskRouterSection({
               >
                 <option value="">
                   {selectedDomains.length === 0
-                    ? 'All 10 RouterBench Domains (Balanced)'
-                    : `Custom Multi-Domain Selection (${selectedDomains.length})`}
+                    ? t.routerAllBalancedOption
+                    : fmt(t.routerCustomDomainsOption, {
+                        count: selectedDomains.length,
+                      })}
                 </option>
                 {routingPresets.map((preset) => (
                   <option key={preset.id} value={preset.id}>
-                    {preset.id} — {preset.title}
+                    {preset.id} — {presetTitle(preset.id, preset.title)}
                   </option>
                 ))}
               </select>
             </div>
 
-            <div className="min-w-[220px]">
-              <div className="mb-1 flex items-center justify-between text-xs">
+            <div className="min-w-0 w-full sm:w-auto sm:min-w-[220px]">
+              <div className="mb-1 flex flex-wrap items-center justify-between gap-1 text-xs">
                 <label
                   htmlFor="accuracy-speed-slider"
                   className="inline-flex items-center gap-1 font-semibold ink-secondary"
                 >
-                  <Sliders className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Accuracy vs Speed</span>
+                  <Sliders className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{t.routerAccVsSpeedLabel}</span>
                 </label>
                 <span className="font-mono text-xs font-semibold ink-primary tabular-nums">
-                  {accuracyWeight}% Acc / {100 - accuracyWeight}% Tok/s
+                  {fmt(t.routerAccVsSpeedReadout, {
+                    acc: accuracyWeight,
+                    spd: speedWeight,
+                  })}
                 </span>
               </div>
               <input
@@ -158,7 +175,10 @@ export function TaskRouterSection({
                 step={5}
                 value={accuracyWeight}
                 onChange={(e) => onChangeAccuracyWeight(Number(e.target.value))}
-                aria-label={`Router weighting: ${accuracyWeight} percent accuracy versus ${100 - accuracyWeight} percent decode speed`}
+                aria-label={fmt(t.routerAccSliderAria, {
+                  acc: accuracyWeight,
+                  spd: speedWeight,
+                })}
                 className="h-2 w-full cursor-pointer accent-[#009E73]"
               />
             </div>
@@ -168,7 +188,7 @@ export function TaskRouterSection({
         {/* Multi-Select Domain Chips */}
         <div
           role="group"
-          aria-label="RouterBench Execution Domains D01 through D10"
+          aria-label={t.routerDomainsGroupAria}
           className="flex flex-wrap items-center gap-1.5"
         >
           <button
@@ -181,19 +201,21 @@ export function TaskRouterSection({
                 : 'border-hairline surface-2 ink-secondary hover:ink-primary'
             }`}
           >
-            All Domains ({scenarios.length})
+            {fmt(t.routerAllDomainsBtn, { count: scenarios.length })}
           </button>
 
           {scenarios.map((sc) => {
             const active = selectedDomains.includes(sc.id);
             const codePrefix = sc.id.split('_')[0] ?? sc.id;
+            const locShort = scenarioShort(sc.id, sc.short);
+            const locTitle = scenarioTitle(sc.id, sc.title);
             return (
               <button
                 key={sc.id}
                 type="button"
                 aria-pressed={active}
                 onClick={() => handleToggleDomain(sc.id)}
-                title={`${sc.title} (Ref: ${sc.sota_ref})`}
+                title={`${locTitle} (Ref: ${sc.sota_ref})`}
                 className={`tactile-btn inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold ${
                   active
                     ? 'border-[#56B4E9] bg-[#0072B2] text-white'
@@ -203,7 +225,7 @@ export function TaskRouterSection({
                 <span className="font-mono text-[11px] opacity-85">
                   {codePrefix}
                 </span>
-                <span>{sc.short}</span>
+                <span>{locShort}</span>
               </button>
             );
           })}
@@ -211,23 +233,24 @@ export function TaskRouterSection({
 
         {matchedPreset && (
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-hairline surface-2 px-3 py-2 text-xs ink-secondary">
-            <div>
+            <div className="min-w-0">
               <strong className="ink-primary">
-                {matchedPreset.id} &middot; {matchedPreset.title}
+                {matchedPreset.id} &middot;{' '}
+                {presetTitle(matchedPreset.id, matchedPreset.title)}
               </strong>
-              <span className="ml-2 font-mono text-[11px] ink-muted">
+              <span className="ml-2 font-mono text-[11px] ink-muted break-all">
                 [{matchedPreset.domains.join(', ')}]
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-3 font-mono text-[11px]">
               <span>
-                Foundry 80G Ref:{' '}
+                {t.routerFoundry80gRef}{' '}
                 <strong className="ink-primary">
                   {matchedPreset.recommended_datacenter}
                 </strong>
               </span>
               <span>
-                16G Consumer Ref:{' '}
+                {t.routerConsumer16gRef}{' '}
                 <strong className="ink-primary">
                   {matchedPreset.recommended_consumer_16g}
                 </strong>
@@ -243,17 +266,15 @@ export function TaskRouterSection({
           role="status"
           className="rounded-xl border border-hairline surface-1 p-6 text-center text-sm ink-secondary"
         >
-          No models in the catalog fit within the current{' '}
-          <strong className="ink-primary">VRAM ceiling</strong>. Increase VRAM,
-          lower context window (<code className="font-mono">num_ctx</code>), or
-          enable <code className="font-mono">Q8_0</code> KV-Cache.
+          {t.routerEmptyPre}{' '}
+          <strong className="ink-primary">{t.routerEmptyStrong}</strong>.{' '}
+          {t.routerEmptyPost}
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-          {/* #1 Best Overall Match — Hero Bento Card (6 cols) */}
           <PodiumBentoCard
-            rankLabel="#1 Best Overall Match"
-            rankSubtitle="Highest composite domain accuracy & throughput for your GPU"
+            rankLabel={t.podiumRank1Title}
+            rankSubtitle={t.podiumRank1Sub}
             candidate={podium.bestOverall}
             isPrimary
             className="lg:col-span-6"
@@ -266,11 +287,10 @@ export function TaskRouterSection({
             onOpenConfig={onOpenConfig}
           />
 
-          {/* #2 Speed Pareto Leader (3 cols) */}
           {podium.speedLeader && (
             <PodiumBentoCard
-              rankLabel="#2 Speed Pareto Leader"
-              rankSubtitle="Peak decode throughput within accuracy floor"
+              rankLabel={t.podiumRank2Title}
+              rankSubtitle={t.podiumRank2Sub}
               candidate={podium.speedLeader}
               isPrimary={false}
               className="lg:col-span-3"
@@ -284,11 +304,10 @@ export function TaskRouterSection({
             />
           )}
 
-          {/* #3 Compact Efficiency Pick (3 cols) */}
           {podium.compactEfficiency && (
             <PodiumBentoCard
-              rankLabel="#3 Compact Efficiency Pick"
-              rankSubtitle="Maximum domain score per gigabyte of VRAM"
+              rankLabel={t.podiumRank3Title}
+              rankSubtitle={t.podiumRank3Sub}
               candidate={podium.compactEfficiency}
               isPrimary={false}
               className="lg:col-span-3"
@@ -332,18 +351,29 @@ function PodiumBentoCard({
   onToggleCompare,
   onOpenConfig,
 }: PodiumBentoCardProps) {
-  const { evaluated, domainScore, effectiveTokS, compositeScore, efficiencyRatio } =
-    candidate;
+  const { t, fmt } = useI18n();
+  const {
+    evaluated,
+    domainScore,
+    effectiveTokS,
+    compositeScore,
+    efficiencyRatio,
+  } = candidate;
   const { model } = evaluated;
 
   const vramRatioPct = Math.min(
     100,
-    Math.max(4, Math.round((evaluated.requiredVramGb / Math.max(1, evaluated.usableVramGb)) * 100))
+    Math.max(
+      4,
+      Math.round(
+        (evaluated.requiredVramGb / Math.max(1, evaluated.usableVramGb)) * 100
+      )
+    )
   );
 
   return (
     <article
-      className={`flex flex-col justify-between rounded-xl border surface-1 p-4 sm:p-5 ${
+      className={`min-w-0 flex flex-col justify-between rounded-xl border surface-1 p-4 sm:p-5 ${
         isPrimary ? 'border-strong' : 'border-hairline'
       } ${className}`}
     >
@@ -383,8 +413,8 @@ function PodiumBentoCard({
           </span>
           {model.quality.hallucination_rate_pct === 0 && (
             <span className="inline-flex items-center gap-1 rounded border border-[#009E73] surface-2 px-1.5 py-0.5 text-[#009E73]">
-              <ShieldCheck className="h-3 w-3" aria-hidden="true" />
-              <span>0.0% Halluc</span>
+              <ShieldCheck className="h-3 w-3 shrink-0" aria-hidden="true" />
+              <span>{t.podiumZeroHallucShort}</span>
             </span>
           )}
           {model.think_len_zero_patched && (
@@ -397,18 +427,22 @@ function PodiumBentoCard({
         {/* Key Numeric Readouts */}
         <div
           className={`grid gap-2 pt-1 tabular-nums ${
-            isPrimary ? 'grid-cols-4' : 'grid-cols-2'
+            isPrimary ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-2'
           }`}
         >
           <div className="rounded-lg border border-hairline surface-2 p-2">
-            <div className="text-[11px] ink-muted">Domain Score</div>
+            <div className="truncate text-[11px] ink-muted">
+              {t.podiumDomainScore}
+            </div>
             <div className="font-mono text-sm font-bold ink-primary sm:text-base">
               {domainScore.toFixed(1)}
             </div>
           </div>
           <div className="rounded-lg border border-hairline surface-2 p-2">
-            <div className="text-[11px] ink-muted">
-              {evaluated.measuredTokS !== null ? 'Decode Speed' : 'Est. Roofline'}
+            <div className="truncate text-[11px] ink-muted">
+              {evaluated.measuredTokS !== null
+                ? t.podiumDecodeSpeed
+                : t.podiumEstRoofline}
             </div>
             <div className="font-mono text-sm font-bold ink-primary sm:text-base">
               {effectiveTokS.toFixed(1)}{' '}
@@ -418,13 +452,17 @@ function PodiumBentoCard({
           {isPrimary && (
             <>
               <div className="rounded-lg border border-hairline surface-2 p-2">
-                <div className="text-[11px] ink-muted">Router Index</div>
+                <div className="truncate text-[11px] ink-muted">
+                  {t.podiumRouterIndex}
+                </div>
                 <div className="font-mono text-sm font-bold ink-primary sm:text-base">
                   {compositeScore.toFixed(1)}
                 </div>
               </div>
               <div className="rounded-lg border border-hairline surface-2 p-2">
-                <div className="text-[11px] ink-muted">Score / GB</div>
+                <div className="truncate text-[11px] ink-muted">
+                  {t.podiumScorePerGb}
+                </div>
                 <div className="font-mono text-sm font-bold ink-primary sm:text-base">
                   {efficiencyRatio.toFixed(1)}
                 </div>
@@ -435,15 +473,17 @@ function PodiumBentoCard({
 
         {/* Pure-SVG VRAM Footprint Meter (Zero inline CSS style) */}
         <div className="space-y-1 pt-1">
-          <div className="flex items-center justify-between font-mono text-xs tabular-nums">
+          <div className="flex flex-wrap items-center justify-between gap-1 font-mono text-xs tabular-nums">
             <span className="inline-flex items-center gap-1 ink-secondary">
-              <Gauge className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Required VRAM</span>
+              <Gauge className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>{t.podiumRequiredVram}</span>
             </span>
             <span className="font-semibold ink-primary">
               {evaluated.requiredVramGb.toFixed(2)} GB{' '}
               <span className="font-normal ink-muted">
-                / {evaluated.usableVramGb.toFixed(1)} GB usable
+                {fmt(t.podiumUsableSuffix, {
+                  usable: evaluated.usableVramGb.toFixed(1),
+                })}
               </span>
             </span>
           </div>
@@ -452,7 +492,7 @@ function PodiumBentoCard({
             preserveAspectRatio="none"
             className="h-2 w-full rounded-full surface-2"
             role="img"
-            aria-label={`VRAM utilization: ${vramRatioPct}% of usable ceiling`}
+            aria-label={fmt(t.podiumVramMeterAria, { pct: vramRatioPct })}
           >
             <rect
               x="0"
@@ -467,14 +507,14 @@ function PodiumBentoCard({
       </div>
 
       {/* Action Footer */}
-      <div className="mt-4 flex items-center gap-2 pt-2 border-t border-hairline">
+      <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-hairline pt-2">
         <button
           type="button"
           onClick={() => onOpenConfig(model.model_id)}
           className="tactile-btn inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#0072B2] px-3 py-2 text-xs font-semibold text-white hover:bg-[#005f94]"
         >
-          <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>1-Click Config</span>
+          <Terminal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span>{t.btnOneClickConfig}</span>
         </button>
         <button
           type="button"
@@ -485,14 +525,13 @@ function PodiumBentoCard({
               ? 'border-[#56B4E9] bg-[#082438] text-[#72C8FA]'
               : 'border-hairline surface-2 ink-secondary hover:ink-primary'
           }`}
-          aria-label={
-            inCompare
-              ? `Remove ${model.short_name} from comparison`
-              : `Add ${model.short_name} to comparison`
-          }
+          aria-label={fmt(
+            inCompare ? t.ariaRemoveCompare : t.ariaAddCompare,
+            { name: model.short_name }
+          )}
         >
-          <GitCompare className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>{inCompare ? 'Selected' : 'Compare'}</span>
+          <GitCompare className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span>{inCompare ? t.btnSelected : t.btnCompare}</span>
         </button>
       </div>
     </article>
