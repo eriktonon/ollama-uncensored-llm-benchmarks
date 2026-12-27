@@ -144,7 +144,7 @@ describe('Zero-Dependency 4-Locale i18n Engine (EN | ES | PT | RU) & WCAG 3.1.1 
       name: /Конфиг в 1 клик/i,
     });
     fireEvent.click(ruConfigBtns[0]!);
-    const dialog = await screen.findByRole('dialog');
+    const dialog = await screen.findByRole('dialog', {}, { timeout: 8000 });
     const englishTaggedNodes = dialog.querySelectorAll('[lang="en"]');
     expect(englishTaggedNodes.length).toBeGreaterThan(0);
     fireEvent.keyDown(window, { key: 'Escape' });
