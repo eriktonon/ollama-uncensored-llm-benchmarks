@@ -10,9 +10,17 @@ import { computeTaskRouterPodium } from './lib/router';
 import {
   DEFAULT_OBSERVATORY_STATE,
   parseUrlState,
+  resolveInitialUrlState,
   syncStateToBrowserUrl,
   type ObservatoryUrlState,
 } from './lib/urlState';
+import {
+  I18nProvider,
+  LOCALE_STORAGE_KEY,
+  TRANSLATIONS,
+  type Locale,
+} from './i18n';
+import { formatTemplate } from './i18n/types';
 import {
   ErrorBoundary,
   FetchErrorPanel,
@@ -23,6 +31,7 @@ import { GpuCalculatorBar } from './components/GpuCalculatorBar';
 import { TaskRouterSection } from './components/TaskRouterSection';
 import { ParetoScatterPlot } from './components/ParetoScatterPlot';
 import { LeaderboardMatrix } from './components/LeaderboardMatrix';
+
 const LazyComparisonDrawer = lazy(
   () => import('./components/ComparisonDrawer')
 );
@@ -65,7 +74,7 @@ export function App({ initialBundle }: AppProps) {
   const [theme, setTheme] = useState<'dark' | 'light'>(detectInitialTheme);
   const [urlState, setUrlState] = useState<ObservatoryUrlState>(() =>
     typeof window !== 'undefined'
-      ? parseUrlState(window.location.search)
+      ? resolveInitialUrlState(window.location.search)
       : DEFAULT_OBSERVATORY_STATE
   );
 
@@ -74,10 +83,11 @@ export function App({ initialBundle }: AppProps) {
   const [includeOffloadRuns, setIncludeOffloadRuns] = useState<boolean>(false);
   const [compareDrawerOpen, setCompareDrawerOpen] = useState<boolean>(() =>
     typeof window !== 'undefined'
-      ? parseUrlState(window.location.search).compare.length >= 2
+      ? resolveInitialUrlState(window.location.search).compare.length >= 2
       : false
   );
 
+  const activeDict = TRANSLATIONS[urlState.lang] ?? TRANSLATIONS.en;
   const dataUrl = resolveBaseAsset('data/benchmarks.canonical.v2.json');
 
   // Apply Dark / Light OKLCH theme attribute on <html>
@@ -98,6 +108,21 @@ export function App({ initialBundle }: AppProps) {
     }
   }, [theme]);
 
+  // WCAG 3.1.1 Language of Page: synchronize <html lang>, document.title, and localStorage
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = urlState.lang;
+      document.title = activeDict.documentTitle;
+    }
+    if (typeof window !== 'undefined') {
+      try {
+        window.localStorage?.setItem(LOCALE_STORAGE_KEY, urlState.lang);
+      } catch {
+        // Ignore storage restrictions
+      }
+    }
+  }, [urlState.lang, activeDict.documentTitle]);
+
   // Fetch ./data/benchmarks.canonical.v2.json at runtime when initialBundle is not injected
   useEffect(() => {
     if (initialBundle) {
@@ -117,7 +142,11 @@ export function App({ initialBundle }: AppProps) {
           throw new Error(`HTTP ${res.status} ${res.statusText}`);
         }
         const json = (await res.json()) as CanonicalBundleV2;
-        if (!json || !Array.isArray(json.models) || !Array.isArray(json.gpu_presets)) {
+        if (
+          !json ||
+          !Array.isArray(json.models) ||
+          !Array.isArray(json.gpu_presets)
+        ) {
           throw new Error('Malformed CanonicalBundleV2 JSON payload.');
         }
         setBundle(json);
@@ -142,7 +171,12 @@ export function App({ initialBundle }: AppProps) {
   // Listen to browser Back / Forward popstate navigation
   useEffect(() => {
     const handlePopState = () => {
-      setUrlState(parseUrlState(window.location.search));
+      setUrlState((prev) =>
+        parseUrlState(window.location.search, {
+          ...DEFAULT_OBSERVATORY_STATE,
+          lang: prev.lang,
+        })
+      );
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -195,6 +229,10 @@ export function App({ initialBundle }: AppProps) {
     []
   );
 
+  const handleChangeLocale = useCallback((nextLang: Locale) => {
+    setUrlState((prev) => ({ ...prev, lang: nextLang }));
+  }, []);
+
   const handleToggleCompare = useCallback((modelId: string) => {
     setUrlState((prev) => {
       if (prev.compare.includes(modelId)) {
@@ -222,7 +260,6 @@ export function App({ initialBundle }: AppProps) {
       setCompareDrawerOpen(true);
       return;
     }
-    // Seed with Top-2 router podium picks if user hits Compare (C) before selecting 2 models
     const podium = computeTaskRouterPodium(
       evaluatedModels,
       urlState.domains,
@@ -301,180 +338,195 @@ export function App({ initialBundle }: AppProps) {
   }, [evaluatedModels, urlState.model]);
 
   return (
-    <ErrorBoundary>
-      <div className="min-h-screen surface-canvas ink-primary flex flex-col">
-        <a href="#main-content" className="skip-link">
-          Skip to main content
-        </a>
+    <I18nProvider
+      locale={urlState.lang}
+      onChangeLocale={handleChangeLocale}
+    >
+      <ErrorBoundary
+        title={activeDict.errorBoundaryTitle}
+        fallbackMessage={activeDict.errorBoundaryFallback}
+        reloadLabel={activeDict.errorBoundaryReload}
+      >
+        <div className="min-h-screen surface-canvas ink-primary flex flex-col">
+          <a href="#main-content" className="skip-link">
+            {activeDict.skipToMain}
+          </a>
 
-        {loading && <ObservatorySkeleton />}
+          {loading && <ObservatorySkeleton />}
 
-        {!loading && fetchError && (
-          <FetchErrorPanel
-            errorMessage={fetchError}
-            dataUrl={dataUrl}
-            onRetry={() => setReloadNonce((n) => n + 1)}
-          />
-        )}
-
-        {!loading && !fetchError && bundle && selectedGpu && (
-          <>
-            <HeaderBar
-              bundle={bundle}
-              theme={theme}
-              onToggleTheme={() =>
-                setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
-              }
-              compareCount={selectedCompareEvaluated.length}
-              onOpenCompare={handleOpenOrSeedCompare}
+          {!loading && fetchError && (
+            <FetchErrorPanel
+              errorMessage={fetchError}
+              dataUrl={dataUrl}
+              onRetry={() => setReloadNonce((n) => n + 1)}
             />
+          )}
 
-            {/* Module 1: Sticky "Fits My GPU" Hardware & KV-Cache Calculator */}
-            <GpuCalculatorBar
-              gpuPresets={bundle.gpu_presets}
-              selectedGpu={selectedGpu}
-              onSelectGpuId={(gpuId) => updateUrlField('gpu', gpuId)}
-              customVramGb={urlState.customVramGb}
-              onChangeCustomVramGb={(vram) =>
-                updateUrlField('customVramGb', vram)
-              }
-              selectedCtx={urlState.ctx}
-              onChangeCtx={(ctx) => updateUrlField('ctx', ctx)}
-              kvQuant={urlState.kv}
-              onChangeKvQuant={(kv: KvQuantMode) => updateUrlField('kv', kv)}
-              appleWiredBoost88={urlState.metal88}
-              onToggleAppleWiredBoost88={(enabled) =>
-                updateUrlField('metal88', enabled)
-              }
-              hideIncompatible={hideIncompatible}
-              onToggleHideIncompatible={setHideIncompatible}
-              evaluatedModels={evaluatedModels}
-            />
-
-            <main
-              id="main-content"
-              tabIndex={-1}
-              className="mx-auto w-full max-w-[1440px] flex-1 space-y-6 px-4 py-6 sm:px-6 pb-24"
-            >
-              {/* Module 2: Multi-Domain Task Router & Top-3 Bento Podium */}
-              <TaskRouterSection
-                scenarios={bundle.scenarios}
-                routingPresets={bundle.routing_presets}
-                selectedDomains={urlState.domains}
-                onChangeDomains={(domains) => updateUrlField('domains', domains)}
-                accuracyWeight={accuracyWeight}
-                onChangeAccuracyWeight={setAccuracyWeight}
-                evaluatedModels={evaluatedModels}
-                selectedGpu={selectedGpu}
-                compareList={urlState.compare}
-                onToggleCompare={handleToggleCompare}
-                onOpenConfig={(modelId) => updateUrlField('model', modelId)}
-              />
-
-              {/* Module 3: Keyboard-Accessible SVG Pareto Frontier Scatter Plot */}
-              <ParetoScatterPlot
-                evaluatedModels={evaluatedModels}
-                usableVramGb={usableVramGb}
-                includeOffloadRuns={includeOffloadRuns}
-                onToggleIncludeOffloadRuns={setIncludeOffloadRuns}
-                compareList={urlState.compare}
-                onToggleCompare={handleToggleCompare}
-                onOpenConfig={(modelId) => updateUrlField('model', modelId)}
-              />
-
-              {/* Module 4: Master Leaderboard & 39x10 OKLCH Cividis Matrix Tabs */}
-              <LeaderboardMatrix
-                evaluatedModels={evaluatedModels}
-                scenarios={bundle.scenarios}
-                activeTab={urlState.tab}
-                onChangeTab={(tab: ObservatoryTab) => updateUrlField('tab', tab)}
-                hideIncompatible={hideIncompatible}
-                compareList={urlState.compare}
-                onToggleCompare={handleToggleCompare}
-                onOpenConfig={(modelId) => updateUrlField('model', modelId)}
-              />
-
-              {/* Module 6: Multimodal Suite 11 (1024x1024) A/B Lightbox & 2.5x Loupe */}
-              <Suspense
-                fallback={
-                  <div className="h-48 animate-pulse rounded-xl border border-hairline surface-1" />
+          {!loading && !fetchError && bundle && selectedGpu && (
+            <>
+              <HeaderBar
+                bundle={bundle}
+                theme={theme}
+                onToggleTheme={() =>
+                  setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
                 }
+                compareCount={selectedCompareEvaluated.length}
+                onOpenCompare={handleOpenOrSeedCompare}
+              />
+
+              {/* Module 1: Sticky "Fits My GPU" Hardware & KV-Cache Calculator */}
+              <GpuCalculatorBar
+                gpuPresets={bundle.gpu_presets}
+                selectedGpu={selectedGpu}
+                onSelectGpuId={(gpuId) => updateUrlField('gpu', gpuId)}
+                customVramGb={urlState.customVramGb}
+                onChangeCustomVramGb={(vram) =>
+                  updateUrlField('customVramGb', vram)
+                }
+                selectedCtx={urlState.ctx}
+                onChangeCtx={(ctx) => updateUrlField('ctx', ctx)}
+                kvQuant={urlState.kv}
+                onChangeKvQuant={(kv: KvQuantMode) => updateUrlField('kv', kv)}
+                appleWiredBoost88={urlState.metal88}
+                onToggleAppleWiredBoost88={(enabled) =>
+                  updateUrlField('metal88', enabled)
+                }
+                hideIncompatible={hideIncompatible}
+                onToggleHideIncompatible={setHideIncompatible}
+                evaluatedModels={evaluatedModels}
+              />
+
+              <main
+                id="main-content"
+                tabIndex={-1}
+                className="mx-auto w-full max-w-[1440px] flex-1 space-y-6 px-4 py-6 pb-24 sm:px-6"
               >
-                <LazyMultimodalSuite
-                  engines={bundle.multimodal_suite.engines}
-                  repoUrl={bundle.repo_url}
-                />
-              </Suspense>
-            </main>
-
-            <footer className="border-t border-hairline surface-1 py-5 text-xs ink-secondary">
-              <div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-                <div className="font-mono tabular-nums">
-                  Canonical Bundle v{bundle.schema_version} &middot; Generated{' '}
-                  {bundle.generated_at_utc} &middot; License Apache-2.0
-                </div>
-                <div className="flex flex-wrap items-center gap-3">
-                  <span>
-                    Shortcuts:{' '}
-                    <kbd className="rounded border border-hairline surface-2 px-1 font-mono text-[11px]">
-                      /
-                    </kbd>{' '}
-                    Search &middot;{' '}
-                    <kbd className="rounded border border-hairline surface-2 px-1 font-mono text-[11px]">
-                      C
-                    </kbd>{' '}
-                    Compare &middot;{' '}
-                    <kbd className="rounded border border-hairline surface-2 px-1 font-mono text-[11px]">
-                      Esc
-                    </kbd>{' '}
-                    Dismiss
-                  </span>
-                  <a
-                    href={bundle.repo_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-semibold text-[#56B4E9] hover:underline"
-                  >
-                    GitHub Repository
-                  </a>
-                </div>
-              </div>
-            </footer>
-
-            {/* Module 5a: 2-to-4 Model Comparison Drawer */}
-            {(selectedCompareEvaluated.length > 0 || compareDrawerOpen) && (
-              <Suspense fallback={null}>
-                <LazyComparisonDrawer
-                  selectedEvaluated={selectedCompareEvaluated}
+                {/* Module 2: Multi-Domain Task Router & Top-3 Bento Podium */}
+                <TaskRouterSection
                   scenarios={bundle.scenarios}
-                  isOpen={compareDrawerOpen}
-                  onOpen={() => setCompareDrawerOpen(true)}
-                  onClose={() => setCompareDrawerOpen(false)}
-                  onRemoveModel={handleToggleCompare}
-                  onClearAll={() => {
-                    updateUrlField('compare', []);
-                    setCompareDrawerOpen(false);
-                  }}
+                  routingPresets={bundle.routing_presets}
+                  selectedDomains={urlState.domains}
+                  onChangeDomains={(domains) =>
+                    updateUrlField('domains', domains)
+                  }
+                  accuracyWeight={accuracyWeight}
+                  onChangeAccuracyWeight={setAccuracyWeight}
+                  evaluatedModels={evaluatedModels}
+                  selectedGpu={selectedGpu}
+                  compareList={urlState.compare}
+                  onToggleCompare={handleToggleCompare}
                   onOpenConfig={(modelId) => updateUrlField('model', modelId)}
                 />
-              </Suspense>
-            )}
 
-            {/* Module 5b: 1-Click 5-Format Config Copy Popover/Modal */}
-            {activeConfigModel && (
-              <Suspense fallback={null}>
-                <LazyConfigCopyModal
-                  evaluatedModel={activeConfigModel}
-                  selectedCtx={urlState.ctx}
-                  kvQuant={urlState.kv}
-                  onClose={() => updateUrlField('model', null)}
+                {/* Module 3: Keyboard-Accessible SVG Pareto Frontier Scatter Plot */}
+                <ParetoScatterPlot
+                  evaluatedModels={evaluatedModels}
+                  usableVramGb={usableVramGb}
+                  includeOffloadRuns={includeOffloadRuns}
+                  onToggleIncludeOffloadRuns={setIncludeOffloadRuns}
+                  compareList={urlState.compare}
+                  onToggleCompare={handleToggleCompare}
+                  onOpenConfig={(modelId) => updateUrlField('model', modelId)}
                 />
-              </Suspense>
-            )}
-          </>
-        )}
-      </div>
-    </ErrorBoundary>
+
+                {/* Module 4: Master Leaderboard & 39x10 OKLCH Cividis Matrix Tabs */}
+                <LeaderboardMatrix
+                  evaluatedModels={evaluatedModels}
+                  scenarios={bundle.scenarios}
+                  activeTab={urlState.tab}
+                  onChangeTab={(tab: ObservatoryTab) =>
+                    updateUrlField('tab', tab)
+                  }
+                  hideIncompatible={hideIncompatible}
+                  compareList={urlState.compare}
+                  onToggleCompare={handleToggleCompare}
+                  onOpenConfig={(modelId) => updateUrlField('model', modelId)}
+                />
+
+                {/* Module 6: Multimodal Suite 11 (1024x1024) A/B Lightbox & 2.5x Loupe */}
+                <Suspense
+                  fallback={
+                    <div className="h-48 animate-pulse rounded-xl border border-hairline surface-1" />
+                  }
+                >
+                  <LazyMultimodalSuite
+                    engines={bundle.multimodal_suite.engines}
+                    repoUrl={bundle.repo_url}
+                  />
+                </Suspense>
+              </main>
+
+              <footer className="border-t border-hairline surface-1 py-5 text-xs ink-secondary">
+                <div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+                  <div className="font-mono tabular-nums">
+                    {formatTemplate(activeDict.footerMeta, {
+                      version: bundle.schema_version,
+                      timestamp: bundle.generated_at_utc,
+                    })}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span>
+                      {activeDict.footerShortcutsLabel}{' '}
+                      <kbd className="rounded border border-hairline surface-2 px-1 font-mono text-[11px]">
+                        /
+                      </kbd>{' '}
+                      {activeDict.footerShortcutSearch} &middot;{' '}
+                      <kbd className="rounded border border-hairline surface-2 px-1 font-mono text-[11px]">
+                        C
+                      </kbd>{' '}
+                      {activeDict.footerShortcutCompare} &middot;{' '}
+                      <kbd className="rounded border border-hairline surface-2 px-1 font-mono text-[11px]">
+                        Esc
+                      </kbd>{' '}
+                      {activeDict.footerShortcutDismiss}
+                    </span>
+                    <a
+                      href={bundle.repo_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-[#56B4E9] hover:underline"
+                    >
+                      {activeDict.footerGithubRepo}
+                    </a>
+                  </div>
+                </div>
+              </footer>
+
+              {/* Module 5a: 2-to-4 Model Comparison Drawer */}
+              {(selectedCompareEvaluated.length > 0 || compareDrawerOpen) && (
+                <Suspense fallback={null}>
+                  <LazyComparisonDrawer
+                    selectedEvaluated={selectedCompareEvaluated}
+                    scenarios={bundle.scenarios}
+                    isOpen={compareDrawerOpen}
+                    onOpen={() => setCompareDrawerOpen(true)}
+                    onClose={() => setCompareDrawerOpen(false)}
+                    onRemoveModel={handleToggleCompare}
+                    onClearAll={() => {
+                      updateUrlField('compare', []);
+                      setCompareDrawerOpen(false);
+                    }}
+                    onOpenConfig={(modelId) => updateUrlField('model', modelId)}
+                  />
+                </Suspense>
+              )}
+
+              {/* Module 5b: 1-Click 5-Format Config Copy Popover/Modal */}
+              {activeConfigModel && (
+                <Suspense fallback={null}>
+                  <LazyConfigCopyModal
+                    evaluatedModel={activeConfigModel}
+                    selectedCtx={urlState.ctx}
+                    kvQuant={urlState.kv}
+                    onClose={() => updateUrlField('model', null)}
+                  />
+                </Suspense>
+              )}
+            </>
+          )}
+        </div>
+      </ErrorBoundary>
+    </I18nProvider>
   );
 }
 

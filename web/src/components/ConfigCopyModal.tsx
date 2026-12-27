@@ -13,6 +13,7 @@ import {
   type SnippetFormatId,
 } from '../lib/snippets';
 import { FitBadge } from './FitBadge';
+import { useI18n } from '../i18n';
 
 interface ConfigCopyModalProps {
   evaluatedModel: EvaluatedModelV2 | null;
@@ -27,6 +28,7 @@ export function ConfigCopyModal({
   kvQuant,
   onClose,
 }: ConfigCopyModalProps) {
+  const { locale, t, fmt } = useI18n();
   const [activeFormat, setActiveFormat] = useState<SnippetFormatId>('ollama');
   const [copiedId, setCopiedId] = useState<SnippetFormatId | null>(null);
   const copyButtonRef = useRef<HTMLButtonElement>(null);
@@ -66,6 +68,9 @@ export function ConfigCopyModal({
     }
   };
 
+  // WCAG 3.1.2 Language of Parts on untranslated English dataset fields
+  const englishPartLang = locale !== 'en' ? 'en' : undefined;
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
@@ -80,14 +85,17 @@ export function ConfigCopyModal({
         className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-strong surface-1 p-5 sm:p-6 space-y-4"
       >
         <div className="flex items-start justify-between gap-3 border-b border-hairline pb-3">
-          <div className="space-y-1">
+          <div className="min-w-0 space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <Terminal className="h-4 w-4 text-[#56B4E9]" aria-hidden="true" />
+              <Terminal
+                className="h-4 w-4 shrink-0 text-[#56B4E9]"
+                aria-hidden="true"
+              />
               <h2
                 id="config-modal-title"
                 className="text-base font-bold tracking-tight ink-primary sm:text-lg"
               >
-                1-Click Agent &amp; Runtime Config — {model.short_name}
+                {fmt(t.cfgModalTitle, { name: model.short_name })}
               </h2>
             </div>
             <div className="flex flex-wrap items-center gap-2 text-xs ink-secondary tabular-nums">
@@ -98,7 +106,7 @@ export function ConfigCopyModal({
               </span>
               {evaluatedModel.requiresQ8Env && (
                 <span className="rounded border border-[#56B4E9] px-1.5 py-0.5 font-mono text-[11px] text-[#56B4E9]">
-                  Auto-injected OLLAMA_KV_CACHE_TYPE=q8_0
+                  {t.cfgAutoInjectedQ8}
                 </span>
               )}
             </div>
@@ -107,8 +115,8 @@ export function ConfigCopyModal({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close configuration dialog"
-            className="tactile-btn rounded-lg border border-hairline surface-2 p-1.5 ink-primary hover:surface-3"
+            aria-label={t.cfgCloseAria}
+            className="tactile-btn shrink-0 rounded-lg border border-hairline surface-2 p-1.5 ink-primary hover:surface-3"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -117,7 +125,7 @@ export function ConfigCopyModal({
         {/* 5 Format Selector Tabs */}
         <div
           role="tablist"
-          aria-label="Agent configuration format"
+          aria-label={t.cfgFormatTablistAria}
           className="flex flex-wrap gap-1.5"
         >
           {snippets.map((snip) => {
@@ -142,8 +150,8 @@ export function ConfigCopyModal({
         </div>
 
         {/* Code Block + Copy Button */}
-        <div className="rounded-xl border border-hairline surface-canvas overflow-hidden">
-          <div className="flex items-center justify-between border-b border-hairline surface-2 px-3.5 py-2 text-xs">
+        <div className="overflow-hidden rounded-xl border border-hairline surface-canvas">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline surface-2 px-3.5 py-2 text-xs">
             <span className="font-mono font-semibold ink-secondary">
               {currentSnippet.filenameHint}
             </span>
@@ -155,66 +163,78 @@ export function ConfigCopyModal({
             >
               {copiedId === currentSnippet.id ? (
                 <>
-                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Copied Snippet</span>
+                  <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{t.cfgCopiedBtn}</span>
                 </>
               ) : (
                 <>
-                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Copy Config</span>
+                  <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{t.cfgCopyBtn}</span>
                 </>
               )}
             </button>
           </div>
-          <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed ink-primary">
+          <pre
+            lang="en"
+            className="overflow-x-auto p-4 font-mono text-xs leading-relaxed ink-primary"
+          >
             <code>{currentSnippet.code}</code>
           </pre>
         </div>
 
         {/* Model Provenance & Verification Metadata */}
-        <div className="grid grid-cols-2 gap-2 rounded-xl border border-hairline surface-2 p-3 text-xs sm:grid-cols-4 tabular-nums">
-          <div>
-            <div className="text-[11px] ink-muted">Model Tag</div>
+        <div className="grid grid-cols-1 gap-2 rounded-xl border border-hairline surface-2 p-3 text-xs sm:grid-cols-4 tabular-nums">
+          <div className="min-w-0">
+            <div className="text-[11px] ink-muted">{t.cfgMetaModelTag}</div>
             <div className="truncate font-mono font-semibold ink-primary">
               {model.model_id}
             </div>
           </div>
-          <div>
-            <div className="text-[11px] ink-muted">Abliteration / Header</div>
-            <div className="font-mono font-semibold ink-primary">
+          <div className="min-w-0">
+            <div className="text-[11px] ink-muted">{t.cfgMetaAbliteration}</div>
+            <div
+              lang={englishPartLang}
+              className="font-mono font-semibold ink-primary break-words"
+            >
               {model.abliteration_method}
               {model.think_len_zero_patched ? ' + THINK=0' : ''}
             </div>
           </div>
-          <div>
-            <div className="text-[11px] ink-muted">SPDX License</div>
-            <div className="font-mono font-semibold ink-primary">
+          <div className="min-w-0">
+            <div className="text-[11px] ink-muted">{t.cfgMetaLicense}</div>
+            <div
+              lang={englishPartLang}
+              className="font-mono font-semibold ink-primary break-words"
+            >
               {model.license_spdx} ({model.commercial_use})
             </div>
           </div>
-          <div>
-            <div className="text-[11px] ink-muted">Truth Gate</div>
+          <div className="min-w-0">
+            <div className="text-[11px] ink-muted">{t.cfgMetaTruthGate}</div>
             <div className="inline-flex items-center gap-1 font-mono font-semibold text-[#009E73]">
-              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>
-                {model.quality.truth_checks_passed}/{model.quality.truth_checks_total} Pass
+                {fmt(t.cfgTruthPass, {
+                  passed: model.quality.truth_checks_passed,
+                  total: model.quality.truth_checks_total,
+                })}
               </span>
             </div>
           </div>
         </div>
 
-        <div className="flex items-center justify-between pt-1 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
           <a
             href={model.hub_url}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 font-semibold text-[#56B4E9] hover:underline"
           >
-            <span>Inspect Manifest on Ollama Hub</span>
-            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{t.cfgInspectHub}</span>
+            <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </a>
           <div role="status" aria-live="polite" className="font-mono text-[#009E73]">
-            {copiedId ? 'Configuration copied to clipboard.' : ''}
+            {copiedId ? t.cfgCopiedAnnouncement : ''}
           </div>
         </div>
       </div>

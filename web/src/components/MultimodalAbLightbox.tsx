@@ -5,6 +5,7 @@ import type {
   MultimodalRenderV2,
 } from '../types/benchmark';
 import { resolveBaseAsset } from '../lib/assets';
+import { useI18n } from '../i18n';
 
 export interface MultimodalAbLightboxProps {
   engines: MultimodalEngineV2[];
@@ -57,6 +58,8 @@ export default function MultimodalAbLightbox({
   onCopyPromptSeed,
   onClose,
 }: MultimodalAbLightboxProps) {
+  const { locale, t, fmt } = useI18n();
+  const englishPartLang = locale !== 'en' ? 'en' : undefined;
   const closeRef = useRef<HTMLButtonElement>(null);
   const svgCanvasRef = useRef<SVGSVGElement>(null);
   const [draggingSplit, setDraggingSplit] = useState(false);
@@ -149,16 +152,18 @@ export default function MultimodalAbLightbox({
         className="max-h-[94vh] w-full max-w-6xl overflow-y-auto rounded-2xl border border-strong surface-1 p-4 sm:p-6 space-y-4"
       >
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-3">
-          <div>
+          <div className="min-w-0">
             <h2
               id="multimodal-lightbox-title"
               className="text-base font-bold tracking-tight ink-primary sm:text-lg"
             >
-              1024&times;1024 Split-Curtain A/B &amp; 2.5&times; Synchronized Loupe
+              {t.lbxTitle}
             </h2>
             <p className="text-xs ink-secondary">
-              Prompt <strong className="font-mono ink-primary">{renderA.id}</strong> &middot;{' '}
-              {renderA.domain} &middot; Seed{' '}
+              {t.lbxPromptMeta}{' '}
+              <strong className="font-mono ink-primary">{renderA.id}</strong>{' '}
+              &middot; <span lang={englishPartLang}>{renderA.domain}</span>{' '}
+              &middot; {t.lbxSeedMeta}{' '}
               <code className="font-mono">{renderA.seed}</code>
             </p>
           </div>
@@ -174,8 +179,8 @@ export default function MultimodalAbLightbox({
                   : 'border-hairline surface-2 ink-secondary hover:ink-primary'
               }`}
             >
-              <Search className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>2.5&times; Sync Loupe</span>
+              <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>{t.lbxSyncLoupeBtn}</span>
             </button>
 
             <button
@@ -188,8 +193,8 @@ export default function MultimodalAbLightbox({
                   : 'border-hairline surface-2 ink-secondary hover:ink-primary'
               }`}
             >
-              <Grid className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>RGBA Checkerboard</span>
+              <Grid className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>{t.lbxCheckerBtn}</span>
             </button>
 
             <button
@@ -199,13 +204,16 @@ export default function MultimodalAbLightbox({
             >
               {copiedPrompt ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-[#009E73]" aria-hidden="true" />
-                  <span>Copied Seed JSON</span>
+                  <Check
+                    className="h-3.5 w-3.5 shrink-0 text-[#009E73]"
+                    aria-hidden="true"
+                  />
+                  <span>{t.lbxCopiedSeedBtn}</span>
                 </>
               ) : (
                 <>
-                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Copy Prompt &amp; Seed</span>
+                  <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{t.lbxCopyPromptBtn}</span>
                 </>
               )}
             </button>
@@ -214,7 +222,7 @@ export default function MultimodalAbLightbox({
               ref={closeRef}
               type="button"
               onClick={onClose}
-              aria-label="Close 1024x1024 multimodal lightbox"
+              aria-label={t.lbxCloseAria}
               className="tactile-btn rounded-lg border border-hairline surface-2 p-1.5 ink-primary hover:surface-3"
             >
               <X className="h-4 w-4" aria-hidden="true" />
@@ -223,12 +231,12 @@ export default function MultimodalAbLightbox({
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-12 sm:items-end">
-          <div className="sm:col-span-3">
+          <div className="min-w-0 sm:col-span-3">
             <label
               htmlFor="lightbox-prompt-select"
               className="mb-1 block text-xs font-semibold ink-secondary"
             >
-              Shared Prompt Suite
+              {t.lbxSharedPromptLabel}
             </label>
             <select
               id="lightbox-prompt-select"
@@ -244,12 +252,12 @@ export default function MultimodalAbLightbox({
             </select>
           </div>
 
-          <div className="sm:col-span-3">
+          <div className="min-w-0 sm:col-span-3">
             <label
               htmlFor="lightbox-engine-a"
               className="mb-1 block text-xs font-semibold text-[#56B4E9]"
             >
-              Left Curtain (Engine A)
+              {t.lbxLeftEngineA}
             </label>
             <select
               id="lightbox-engine-a"
@@ -265,12 +273,12 @@ export default function MultimodalAbLightbox({
             </select>
           </div>
 
-          <div className="sm:col-span-3">
+          <div className="min-w-0 sm:col-span-3">
             <label
               htmlFor="lightbox-engine-b"
               className="mb-1 block text-xs font-semibold text-[#E69F00]"
             >
-              Right Curtain (Engine B)
+              {t.lbxRightEngineB}
             </label>
             <select
               id="lightbox-engine-b"
@@ -286,13 +294,13 @@ export default function MultimodalAbLightbox({
             </select>
           </div>
 
-          <div className="sm:col-span-3">
-            <div className="mb-1 flex items-center justify-between text-xs">
+          <div className="min-w-0 sm:col-span-3">
+            <div className="mb-1 flex flex-wrap items-center justify-between gap-1 text-xs">
               <label
                 htmlFor="ab-split-slider"
                 className="font-semibold ink-secondary"
               >
-                A/B Split Curtain
+                {t.lbxSplitCurtainLabel}
               </label>
               <span className="font-mono font-bold ink-primary tabular-nums">
                 {splitPct}% / {100 - splitPct}%
@@ -306,7 +314,7 @@ export default function MultimodalAbLightbox({
               step={1}
               value={splitPct}
               onChange={(e) => onChangeSplitPct(Number(e.target.value))}
-              aria-label={`A/B split curtain position: ${splitPct} percent`}
+              aria-label={fmt(t.lbxSplitSliderAria, { pct: splitPct })}
               className="h-2 w-full cursor-pointer accent-[#56B4E9]"
             />
           </div>
@@ -324,7 +332,10 @@ export default function MultimodalAbLightbox({
                 viewBox="0 0 1024 1024"
                 className="h-auto w-full cursor-crosshair select-none touch-none"
                 role="img"
-                aria-label={`1024 by 1024 A/B split curtain comparing ${engineA.display_name} on the left and ${engineB.display_name} on the right`}
+                aria-label={fmt(t.lbxSvgAria, {
+                  engineA: engineA.display_name,
+                  engineB: engineB.display_name,
+                })}
                 onPointerDown={(e) => {
                   setDraggingSplit(true);
                   updatePointerCoordinates(e.clientX, e.clientY, true);
@@ -479,11 +490,11 @@ export default function MultimodalAbLightbox({
           </div>
 
           {loupeEnabled && (
-            <div className="lg:col-span-5 flex flex-col justify-between space-y-3">
+            <div className="min-w-0 lg:col-span-5 flex flex-col justify-between space-y-3">
               <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-1.5">
+                <div className="min-w-0 space-y-1.5">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-bold text-[#56B4E9] truncate">
+                    <span className="truncate font-bold text-[#56B4E9]">
                       A: {engineA.display_name}
                     </span>
                     <span className="font-mono text-[11px] ink-muted tabular-nums">
@@ -495,7 +506,11 @@ export default function MultimodalAbLightbox({
                       viewBox={`${cropX.toFixed(1)} ${cropY.toFixed(1)} ${loupeWindow} ${loupeWindow}`}
                       className="h-full w-full"
                       role="img"
-                      aria-label={`2.5x magnified loupe for ${engineA.display_name} at (${focusCoords.x}, ${focusCoords.y})`}
+                      aria-label={fmt(t.lbxLoupeAria, {
+                        engine: engineA.display_name,
+                        x: focusCoords.x,
+                        y: focusCoords.y,
+                      })}
                     >
                       <rect
                         x="0"
@@ -529,14 +544,16 @@ export default function MultimodalAbLightbox({
                     </svg>
                   </div>
                   <div className="font-mono text-[11px] ink-secondary tabular-nums">
-                    {renderA.elapsed_s.toFixed(1)}s &middot; {renderA.steps} steps &middot;{' '}
-                    {renderA.transparent_pct.toFixed(1)}% alpha
+                    {renderA.elapsed_s.toFixed(1)}s &middot; {renderA.steps}{' '}
+                    {t.mmStepsUnit} &middot;{' '}
+                    {renderA.transparent_pct.toFixed(1)}
+                    {t.lbxAlphaSuffix}
                   </div>
                 </div>
 
-                <div className="space-y-1.5">
+                <div className="min-w-0 space-y-1.5">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-bold text-[#E69F00] truncate">
+                    <span className="truncate font-bold text-[#E69F00]">
                       B: {engineB.display_name}
                     </span>
                     <span className="font-mono text-[11px] ink-muted tabular-nums">
@@ -548,7 +565,11 @@ export default function MultimodalAbLightbox({
                       viewBox={`${cropX.toFixed(1)} ${cropY.toFixed(1)} ${loupeWindow} ${loupeWindow}`}
                       className="h-full w-full"
                       role="img"
-                      aria-label={`2.5x magnified loupe for ${engineB.display_name} at (${focusCoords.x}, ${focusCoords.y})`}
+                      aria-label={fmt(t.lbxLoupeAria, {
+                        engine: engineB.display_name,
+                        x: focusCoords.x,
+                        y: focusCoords.y,
+                      })}
                     >
                       <rect
                         x="0"
@@ -582,16 +603,20 @@ export default function MultimodalAbLightbox({
                     </svg>
                   </div>
                   <div className="font-mono text-[11px] ink-secondary tabular-nums">
-                    {renderB.elapsed_s.toFixed(1)}s &middot; {renderB.steps} steps &middot;{' '}
-                    {renderB.transparent_pct.toFixed(1)}% alpha
+                    {renderB.elapsed_s.toFixed(1)}s &middot; {renderB.steps}{' '}
+                    {t.mmStepsUnit} &middot;{' '}
+                    {renderB.transparent_pct.toFixed(1)}
+                    {t.lbxAlphaSuffix}
                   </div>
                 </div>
               </div>
 
               <div className="rounded-xl border border-hairline surface-2 p-3 space-y-2.5 text-xs">
                 <div className="font-mono text-[11px] font-semibold ink-primary tabular-nums">
-                  Synchronized Inspection Coordinate: ({focusCoords.x}px,{' '}
-                  {focusCoords.y}px)
+                  {fmt(t.lbxSyncCoordTitle, {
+                    x: focusCoords.x,
+                    y: focusCoords.y,
+                  })}
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <div>
@@ -599,7 +624,7 @@ export default function MultimodalAbLightbox({
                       htmlFor="loupe-x-slider"
                       className="block text-[11px] ink-muted"
                     >
-                      Loupe X ({focusCoords.x}px)
+                      {fmt(t.lbxLoupeX, { x: focusCoords.x })}
                     </label>
                     <input
                       id="loupe-x-slider"
@@ -621,7 +646,7 @@ export default function MultimodalAbLightbox({
                       htmlFor="loupe-y-slider"
                       className="block text-[11px] ink-muted"
                     >
-                      Loupe Y ({focusCoords.y}px)
+                      {fmt(t.lbxLoupeY, { y: focusCoords.y })}
                     </label>
                     <input
                       id="loupe-y-slider"
@@ -642,9 +667,12 @@ export default function MultimodalAbLightbox({
 
                 <div className="border-t border-hairline pt-2 space-y-1">
                   <div className="font-semibold ink-primary">
-                    Deterministic Benchmark Prompt
+                    {t.lbxDeterministicPromptTitle}
                   </div>
-                  <p className="text-xs leading-relaxed ink-secondary">
+                  <p
+                    lang={englishPartLang}
+                    className="text-xs leading-relaxed ink-secondary"
+                  >
                     {renderA.prompt}
                   </p>
                 </div>
